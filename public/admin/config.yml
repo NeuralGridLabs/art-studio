@@ -1,0 +1,64 @@
+backend:
+  name: github
+  repo: NeuralGridLabs/art-studio
+  branch: main
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: artworks
+    label: Artworks
+    folder: src/content/artworks
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Artist
+        name: artist
+        widget: relation
+        collection: artists
+        search_fields: [name]
+        value_field: "{{slug}}"
+        display_fields: [name]
+      - { label: Image, name: image, widget: image }
+      - { label: Alt, name: alt, widget: string, required: false }
+      - { label: Year, name: year, widget: number, value_type: int, required: false }
+      - { label: Medium, name: medium, widget: string }
+      - { label: Dimensions, name: dimensions, widget: string }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Description, name: body, widget: markdown }
+
+  - name: artists
+    label: Artists
+    folder: src/content/artists
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Photo, name: photo, widget: image, required: false }
+      - { label: Location, name: location, widget: string, required: false }
+      - { label: Bio, name: body, widget: markdown }
+
+  - name: site
+    label: Site settings
+    files:
+      - name: settings
+        label: Site settings
+        file: src/content/site.json
+        format: json
+        fields:
+          - label: Main
+            name: main
+            widget: object
+            fields:
+              - { label: ID, name: id, widget: hidden, default: main }
+              - { label: Title, name: title, widget: string }
+              - { label: Tagline, name: tagline, widget: string }
+              - { label: About, name: about, widget: text }
+              - { label: Email, name: email, widget: string }
+              - { label: Instagram, name: instagram, widget: string }

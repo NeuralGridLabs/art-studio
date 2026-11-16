@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import siteData from '../content/site.json';
+
+interface Props {
+  title?: string;
+}
+
+const { title } = Astro.props;
+const site = siteData.main;
+const pageTitle = title ? `${title} | ${site.title}` : site.title;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-title" href="/">{site.title}</a>
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/works">Works</a></li>
+            <li><a href="/artists">Artists</a></li>
+            <li><a href="/about">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>&copy; {new Date().getFullYear()} {site.title}</p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.instagram}>Instagram</a></p>
+    </footer>
+  </body>
+</html>

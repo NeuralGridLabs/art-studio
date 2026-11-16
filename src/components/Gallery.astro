@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+
+interface Props {
+  artworks: CollectionEntry<'artworks'>[];
+}
+
+const { artworks } = Astro.props;
+const items = await Promise.all(
+  artworks.map(async (artwork) => ({
+    artwork,
+    artist: await getEntry(artwork.data.artist),
+  }))
+);
+---
+{items.length === 0 ? (
+  <p>No works to display.</p>
+) : (
+  <ul class="gallery">
+    {items.map(({ artwork, artist }) => (
+      <li class="gallery-item">
+        <figure>
+          <a class="image-link" href={`/artworks/${artwork.id}`}>
+            <img src={artwork.data.image} alt={artwork.data.alt ?? artwork.data.title} loading="lazy" />
+          </a>
+          <figcaption class="gallery-label">
+            <p class="label-title"><a href={`/artworks/${artwork.id}`}>{artwork.data.title}</a></p>
+            <p class="label-meta">
+              {artist ? <a href={`/artists/${artist.id}`}>{artist.data.name}</a> : 'Unknown artist'}
+              {artwork.data.year ? `, ${artwork.data.year}` : ''}
+              {` · ${artwork.data.medium}`}
+            </p>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+)}

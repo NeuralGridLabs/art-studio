@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const artists = await getCollection('artists');
+---
+<Base title="Artists">
+  <h1>Artists</h1>
+  {artists.length === 0 ? (
+    <p>No artists yet.</p>
+  ) : (
+    <ul class="artists-list">
+      {artists.map((artist) => (
+        <li>
+          <a href={`/artists/${artist.id}`}>
+            <span class="artist-name">{artist.data.name}</span>
+            {artist.data.location && <span class="artist-location">{artist.data.location}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>

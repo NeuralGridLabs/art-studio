@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import siteData from '../content/site.json';
+
+const site = siteData.main;
+const artworks = await getCollection('artworks', ({ data }) => data.featured);
+---
+<Base>
+  <section class="hero">
+    <h1 class="studio-name">{site.title}</h1>
+    <p class="tagline">{site.tagline}</p>
+  </section>
+  <section>
+    <h2 class="section-title">Featured Works</h2>
+    <Gallery artworks={artworks} />
+  </section>
+</Base>

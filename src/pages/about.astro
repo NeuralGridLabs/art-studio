@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import siteData from '../content/site.json';
+
+const site = siteData.main;
+const paragraphs = site.about.split(/\n\s*\n/);
+---
+<Base title="About">
+  <h1>About</h1>
+  {paragraphs.map((p) => <p>{p}</p>)}
+  <h2>Contact</h2>
+  <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <p>Instagram: <a href={site.instagram}>{site.instagram}</a></p>
+</Base>

@@ -1,0 +1,35 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const artworks = await getCollection('artworks');
+  return artworks.map((artwork) => ({
+    params: { id: artwork.id },
+    props: { artwork },
+  }));
+}
+
+const { artwork } = Astro.props;
+const { Content } = await render(artwork);
+const artist = await getEntry(artwork.data.artist);
+---
+<Base title={artwork.data.title}>
+  <article class="artwork-page">
+    <figure class="artwork-image">
+      <img src={artwork.data.image} alt={artwork.data.alt ?? artwork.data.title} />
+    </figure>
+    <aside class="artwork-panel">
+      <h1>{artwork.data.title}</h1>
+      {artist && <p class="artist-link">By <a href={`/artists/${artist.id}`}>{artist.data.name}</a></p>}
+      <ul class="artwork-details">
+        {artwork.data.year && <li><strong>Year:</strong> {artwork.data.year}</li>}
+        <li><strong>Medium:</strong> {artwork.data.medium}</li>
+        <li><strong>Dimensions:</strong> {artwork.data.dimensions}</li>
+      </ul>
+      <div class="artwork-description prose">
+        <Content />
+      </div>
+    </aside>
+  </article>
+</Base>
