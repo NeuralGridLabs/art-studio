@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import siteData from '../../content/site.json';
+
+const site = siteData.main;
+const projects = await getCollection('projects');
+
+const byYear = new Map<string, typeof projects>();
+for (const project of projects) {
+  const year = String(project.data.year);
+  const list = byYear.get(year) ?? [];
+  list.push(project);
+  byYear.set(year, list);
+}
+const years = [...byYear.keys()].sort((a, b) => Number(b) - Number(a));
+const clients = [...new Set(projects.map((project) => project.data.client))].sort();
+---
+
+<Base title="Projects" description="Selected art, exhibition and communication projects made with partners in Nepal and beyond.">
+  <div class="container page-head section-head centered" style="border-bottom:1px solid var(--hairline);">
+    <span class="eyebrow">Selected work</span>
+    <h1>Projects</h1>
+    <p class="section-intro">Art made with partners including UNHCR, WHO and GIZ. Filter by year, status or client.</p>
+  </div>
+
+  <div class="project-toolbar" data-project-toolbar>
+    <div class="container">
+      <div class="project-toolbar-row">
+        <label class="project-search">
+          <span class="sr-only">Search projects</span>
+          <input type="search" placeholder="Search projects by title or client" autocomplete="off" data-project-search />
+        </label>
+
+        <div class="project-status" role="group" aria-label="Filter by status">
+          <button class="chip is-active" type="button" data-project-status="" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-project-status="current" aria-pressed="false">Current</button>
+          <button class="chip" type="button" data-project-status="completed" aria-pressed="false">Completed</button>
+        </div>
+        <p class="artist-count" data-project-count aria-live="polite">{projects.length} projects</p>
+      </div>
+      <div class="artist-letters" role="group" aria-label="Filter by year and client">
+        <button class="chip is-active" type="button" data-project-year="" aria-pressed="true">All years</button>
+        {years.map((year) => (
+          <button class="chip" type="button" data-project-year={year} aria-pressed="false">{year}</button>
+        ))}
+        <span class="utility-sep" aria-hidden="true"></span>
+        <select class="project-client" data-project-client aria-label="Filter by client">
+          <option value="">All clients</option>
+          {clients.map((client) => <option value={client}>{client}</option>)}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="studio-container project-directory" style="padding-bottom:clamp(3rem,6vw,5rem)">
+    {years.map((year, yi) => {
+      const items = byYear.get(year) ?? [];
+      return (
+        <section class="project-room" data-project-group data-year={year} style={yi === years.length - 1 ? 'border-bottom:0' : ''}>
+          <div class="room-entrance">
+            <span class="reg-mark" aria-hidden="true"></span>
+            <span class="eyebrow" style="display:inline; margin:0;">Room {String(yi + 1).padStart(2, '0')} · {items.length} {items.length === 1 ? 'project' : 'projects'}</span>
+            <h2>{year}</h2>
+          </div>
+          <div class="grid12" style="margin-top:1.5rem;">
+            {items.map((project) => (
+              <div class="col-span-4 frame-settle" data-project-card data-project-title={project.data.title} data-project-client={project.data.client} data-project-status={project.data.status} data-project-year={project.data.year}>
+                <a class="doorway-card" href={`/projects/${project.id}`}>
+                  <div class="doorway-arch">
+                    <img
+                      src={project.data.cover}
+                      alt=""
+                      width="700"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                      data-fade
+                    />
+                    <div class="spotlight" aria-hidden="true"></div>
+                    <span class="doorway-number">{project.data.status === 'current' ? 'Now showing' : 'Archive'}</span>
+                  </div>
+                  <div class="work-info">
+                    <p class="work-artist">{project.data.client}</p>
+                    <h3 class="work-title">{project.data.title}</h3>
+                    <span class="badge">{project.data.status}</span>
+                  </div>
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+    <div class="empty-state" data-project-empty hidden>
+      <h2>No projects found</h2>
+      <p class="muted">Try another year, client or status.</p>
+      <button class="btn" type="button" data-project-clear>Show all projects</button>
+    </div>
+  </div>
+</Base>

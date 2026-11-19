@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import siteData from '../content/site.json';
+
+const site = siteData.main;
+const exhibitions = await getCollection('exhibitions');
+const now = new Date();
+const current = exhibitions
+  .filter((item) => item.data.start <= now && item.data.end >= now)
+  .sort((a, b) => a.data.end.getTime() - b.data.end.getTime())[0];
+
+const fallback = site.announcement;
+const href = current ? `/exhibitions/${current.id}` : fallback?.href ?? '/exhibitions';
+const label = current ? 'View exhibition' : fallback?.label ?? 'Find out more';
+const date = current
+  ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(current.data.end)
+  : '';
+const key = current ? current.id : 'fallback';
+---
+<div class="announcement-bar" data-announcement data-announcement-key={key}>
+  <div class="container announcement-inner">
+    <p class="announcement-text">
+      {current ? (
+        <>
+          <span class="announcement-tag">Now showing</span>
+          <strong>{current.data.title}</strong>
+          {date && <span class="announcement-date">Open until {date}</span>}
+        </>
+      ) : (
+        <span>{fallback?.text ?? 'The studio is open for appointments.'}</span>
+      )}
+      <a href={href}>{label} <span aria-hidden="true">→</span></a>
+    </p>
+    <button class="announcement-close" type="button" data-announcement-close aria-label="Dismiss announcement">×</button>
+  </div>
+</div>

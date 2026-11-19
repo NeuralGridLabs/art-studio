@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+import { thumbFor } from '../lib/content';
+
+interface Props {
+  artwork: CollectionEntry<'artworks'>;
+  order?: number;
+}
+
+const { artwork, order = 0 } = Astro.props;
+const artist = await getEntry(artwork.data.artist);
+const colors = artwork.data.colors.map((c) => c.replace('#', '').toLowerCase()).join(' ');
+const yearText = artwork.data.year ? String(artwork.data.year) : '';
+---
+<article
+  class="work-card frame-settle"
+  data-work-card
+  data-slug={artwork.id}
+  data-order={order}
+  data-category={artwork.data.category}
+  data-mood={artwork.data.mood}
+  data-subject={artwork.data.subject}
+  data-colors={colors}
+  data-artist={artist?.data.name ?? ''}
+  data-year={yearText}
+  data-title={artwork.data.title}
+  data-new={artwork.data.isNew ? 'true' : 'false'}
+>
+  <a class="work-media" href={`/artworks/${artwork.id}`} aria-label={`View ${artwork.data.title}`}>
+    <div class="frame oak" style="border-width: 7px; margin: 0.5rem;">
+      <img
+        src={thumbFor(artwork)}
+        alt={artwork.data.alt ?? artwork.data.title}
+        width={artwork.data.width}
+        height={artwork.data.height}
+        loading="lazy"
+        decoding="async"
+        data-fade
+        transition:name={`work-image-${artwork.id}`}
+      />
+      <div class="spotlight" aria-hidden="true"></div>
+    </div>
+    <div class="work-view-cue"><span class="view-cue-text">View</span></div>
+  </a>
+  <button
+    class="save-btn"
+    type="button"
+    data-save-work={artwork.id}
+    data-title={artwork.data.title}
+    aria-pressed="false"
+    aria-label={`Save ${artwork.data.title}`}
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg>
+  </button>
+  <div class="work-info">
+    <p class="work-artist">
+      {artist ? <a href={`/artists/${artist.id}`}>{artist.data.name}</a> : 'Unknown artist'}
+    </p>
+    <h3 class="work-title"><a href={`/artworks/${artwork.id}`}><em>{artwork.data.title}</em></a></h3>
+    <p class="wall-label-inline">{artwork.data.year ? `${artwork.data.year} · ` : ''}{artwork.data.medium} · {artwork.data.dimensions}</p>
+  </div>
+</article>

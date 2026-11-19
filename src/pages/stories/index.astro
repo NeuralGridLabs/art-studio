@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, sortByDateDesc } from '../../lib/content';
+
+const stories = sortByDateDesc(await getCollection('stories'));
+---
+
+<Base title="Stories" description="Notes from the studio on looking, making, collecting and living with art.">
+  <div class="container page-head">
+    <h1>Stories</h1>
+    <p>Notes on looking slowly, making things, and the small decisions that shape a room. Written from the studio and the gallery floor.</p>
+  </div>
+
+  <div class="container" style="padding-bottom:clamp(3rem,6vw,5rem)">
+    <div class="card-grid">
+      {stories.map((story) => (
+        <a class="editorial-card" href={`/stories/${story.id}`}>
+          <div class="card-media">
+            <img src={story.data.cover} alt="" width="1200" height="750" loading="lazy" decoding="async" data-fade />
+          </div>
+          <p class="eyebrow">{formatDate(story.data.date)} · {story.data.author}</p>
+          <h3><em>{story.data.title}</em></h3>
+          <p>{story.data.excerpt}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

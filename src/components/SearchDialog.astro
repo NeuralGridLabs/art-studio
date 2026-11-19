@@ -1,0 +1,39 @@
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <h2 class="sr-only" id="search-title">Search the collection</h2>
+  <div class="search-form">
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input
+      type="search"
+      name="q"
+      placeholder="Search works, artists, stories…"
+      autocomplete="off"
+      spellcheck="false"
+      aria-label="Search works, artists and stories"
+      data-search-input
+    />
+    <button class="search-close" type="button" data-search-close aria-label="Close search">✕</button>
+  </div>
+
+  <div class="search-recents" data-search-recents hidden>
+    <div class="search-recents-head">
+      <h3>Recent searches</h3>
+      <button type="button" data-search-clear-recents>Clear</button>
+    </div>
+    <div class="search-recent-list" data-search-recent-list></div>
+  </div>
+
+  <div class="search-skeleton" data-search-skeleton aria-hidden="true" hidden>
+    <span class="skeleton skeleton-line"></span>
+    <span class="skeleton skeleton-line"></span>
+    <span class="skeleton skeleton-line"></span>
+    <span class="skeleton skeleton-line"></span>
+  </div>
+
+  <ul class="search-results" data-search-results aria-label="Search results"></ul>
+  <p class="search-empty" data-search-empty hidden>No matches yet. Try a medium, mood or artist.</p>
+  <div class="search-hint">
+    <span>↑ ↓ to navigate</span>
+    <span>↵ to open</span>
+    <span>esc to close</span>
+  </div>
+</dialog>

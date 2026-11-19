@@ -3,12 +3,103 @@ import Base from '../layouts/Base.astro';
 import siteData from '../content/site.json';
 
 const site = siteData.main;
-const paragraphs = site.about.split(/\n\s*\n/);
+const intro = site.about.split(/\n{2,}/).filter(Boolean)[0] ?? site.about;
+const disciplines = site.disciplines ?? [];
+const mapQuery = site.address.replace(/^TO CONFIRM\s*[—–-]\s*/i, '').trim();
+const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 ---
-<Base title="About">
-  <h1>About</h1>
-  {paragraphs.map((p) => <p>{p}</p>)}
-  <h2>Contact</h2>
-  <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
-  <p>Instagram: <a href={site.instagram}>{site.instagram}</a></p>
+
+<Base title="About" description="About the Art Studio at GraFX in Lalitpur, Nepal.">
+  <div class="container page-head section-head centered" style="border-bottom:1px solid var(--hairline);">
+    <span class="eyebrow">The studio · Lalitpur</span>
+    <h1>About the studio</h1>
+    <p class="section-intro">{site.metaDescription}</p>
+  </div>
+
+  <section class="section about-intro">
+    <div class="studio-container">
+      <div class="section-head centered">
+        <span class="eyebrow">01 / Looking longer, by design</span>
+        <h2>A place where art and public life meet</h2>
+      </div>
+      <div class="grid12 about-feature">
+        <div class="col-span-6">
+          <div class="frame oak" style="border-width: 8px;">
+            <img
+              src="/uploads/interior-of-saint-peter-s-rome.webp"
+              alt="Interior of Saint Peter's, Rome"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              data-fade
+            />
+            <div class="spotlight" aria-hidden="true"></div>
+          </div>
+          <p class="frame-label"><em>A room for looking</em><br /><span class="muted">The studio · Lalitpur, Nepal</span></p>
+        </div>
+        <div class="col-span-6 about-copy">
+          <p class="drop-cap" style="font-size:1.02rem; line-height:1.7;">{intro}</p>
+          <div class="detail-actions" style="margin-top:1.5rem; justify-content:center;">
+            <a class="btn" href="/contact">Plan a visit</a>
+            <a class="btn btn--ghost" href="/works">See the work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section warm-room">
+    <div class="studio-container">
+      <div class="section-head centered">
+        <span class="eyebrow">02 / How we work</span>
+        <h2>Five ways in</h2>
+        <p class="section-intro">Each discipline is its own room. Together they make the studio.</p>
+      </div>
+      <div class="note-grid">
+        {disciplines.map((discipline, index) => (
+          <article class="note-card">
+            <div class="note-head">
+              <span class="note-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{discipline.name}</h3>
+            </div>
+            <p>{discipline.description}</p>
+            {discipline.preview && (
+              <div class="note-preview">
+                <div class="frame white">
+                  <img src={discipline.preview} alt="" loading="lazy" decoding="async" width="400" height="300" />
+                </div>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cool-room">
+    <div class="studio-container">
+      <div class="section-head centered">
+        <span class="eyebrow">03 / Visit</span>
+        <h2>Come and see the work</h2>
+      </div>
+      <div class="about-visit">
+        <article class="visit-card">
+          <span class="eyebrow">Find us</span>
+          <h3>{site.address}</h3>
+          <a class="section-link" href={directions} target="_blank" rel="noopener">Directions <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="visit-card">
+          <span class="eyebrow">Hours</span>
+          <h3>{site.hoursNote}</h3>
+          <a class="section-link" href="/contact">Plan a visit <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="visit-card visit-card--accent">
+          <span class="eyebrow">Contact</span>
+          <h3><a href={`mailto:${site.email}`}>{site.email}</a></h3>
+          <a class="section-link" href="/exhibitions">What is on <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
 </Base>

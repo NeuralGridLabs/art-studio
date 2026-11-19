@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ArtworkCard from '../components/ArtworkCard.astro';
+import ArtistCard from '../components/ArtistCard.astro';
+import { artistRefId } from '../lib/content';
+
+const [works, artists] = await Promise.all([getCollection('artworks'), getCollection('artists')]);
+const worksByArtist = new Map<string, typeof works>();
+for (const work of works) {
+  const id = artistRefId(work.data.artist);
+  const list = worksByArtist.get(id) ?? [];
+  list.push(work);
+  worksByArtist.set(id, list);
+}
+const sortedArtists = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+
+<Base title="Saved" description="The works and artists you have saved on this device.">
+  <div class="container page-head" data-saved-page>
+    <h1>Saved</h1>
+    <p>Works and artists you have saved. Saved lists stay in this browser on this device — no account needed.</p>
+    <noscript>
+      <p class="notice">Saving works needs JavaScript. You can still browse the full collection from the <a href="/works">works page</a>.</p>
+    </noscript>
+  </div>
+
+  <section class="section" aria-labelledby="saved-works-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="saved-works-title">Works <span class="muted" data-saved-works-count>0</span></h2>
+        <a class="section-link" href="/works">Find more works →</a>
+      </div>
+
+      <div class="works-masonry">
+        {works.map((work) => (
+          <div data-saved-work-item data-slug={work.id}>
+            <ArtworkCard artwork={work} />
+          </div>
+        ))}
+      </div>
+
+      <div class="empty-state" data-saved-works-empty hidden>
+        <h2>No saved works yet</h2>
+        <p class="muted">Tap the heart on any work to keep it here for later.</p>
+        <a class="btn" href="/works">Browse works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="saved-artists-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="saved-artists-title">Artists <span class="muted" data-saved-artists-count>0</span></h2>
+        <a class="section-link" href="/artists">Find more artists →</a>
+      </div>
+
+      <div class="artists-grid">
+        {sortedArtists.map((artist) => (
+          <div data-saved-artist-item data-slug={artist.id}>
+            <ArtistCard artist={artist} works={worksByArtist.get(artist.id) ?? []} />
+          </div>
+        ))}
+      </div>
+
+      <div class="empty-state" data-saved-artists-empty hidden>
+        <h2>No saved artists yet</h2>
+        <p class="muted">Save an artist from their profile to keep track of their work.</p>
+        <a class="btn" href="/artists">Browse artists</a>
+      </div>
+    </div>
+  </section>
+</Base>

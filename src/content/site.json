@@ -1,10 +1,57 @@
 {
   "main": {
     "id": "main",
-    "title": "Slow Light Studio",
-    "tagline": "Contemporary works exploring light, form, and quiet moments.",
-    "about": "Slow Light Studio is a small collective space for painters and makers.\n\nWe focus on thoughtful work, material honesty, and the quiet conversations between artists and their surroundings.",
-    "email": "hello@slowlight.studio",
-    "instagram": "https://instagram.com/slowlightstudio"
+    "title": "ArtStudio by GraFX",
+    "tagline": "Art is the centre of our practice",
+    "about": "GraFX is an art and visual communication studio based in Lalitpur, Nepal. Our artists, designers, editors, animators and filmmakers turn research, public information and human stories into illustration, films, publications, identities and exhibitions. Our portfolio draws on more than a decade of creative practice through our partnership with Anweshan.",
+    "contactStart": "If you have a story that needs a visual form, a report that needs to become readable, an animation that must explain a process or an exhibition that needs a clear curatorial idea, tell us what the work needs to do and who it needs to reach. We will bring together the right combination of artists, designers, editors, filmmakers and production specialists.",
+    "metaDescription": "GraFX is a Nepal-based art and visual communication studio creating illustration, animation, films, publications, identities and exhibitions for complex and important stories.",
+    "address": "TO CONFIRM — Talchikhel, Lalitpur, Nepal",
+    "phone": "TO CONFIRM — phone number",
+    "hoursNote": "TO CONFIRM — opening hours",
+    "hours": [
+      { "day": "Mon", "open": "TO CONFIRM", "close": "TO CONFIRM" },
+      { "day": "Tue", "open": "TO CONFIRM", "close": "TO CONFIRM" },
+      { "day": "Wed", "open": "TO CONFIRM", "close": "TO CONFIRM" },
+      { "day": "Thu", "open": "TO CONFIRM", "close": "TO CONFIRM" },
+      { "day": "Fri", "open": "TO CONFIRM", "close": "TO CONFIRM" },
+      { "day": "Sat", "open": "TO CONFIRM", "close": "TO CONFIRM" },
+      { "day": "Sun", "open": "closed", "close": "closed" }
+    ],
+    "announcement": {
+      "text": "TO CONFIRM — current exhibition announcement",
+      "href": "/exhibitions",
+      "label": "See the programme"
+    },
+    "email": "info@grafxint.com",
+    "website": "https://www.grafxint.com",
+    "instagram": "https://instagram.com/grafxint",
+    "disciplines": [
+      {
+        "name": "Illustration and visual worlds",
+        "description": "We create original illustration, icon systems, characters, environments and visual styles for publications, campaigns, animation and digital use. The style is developed for the subject and audience, with attention to cultural context and how the artwork will be reproduced.",
+        "preview": "/uploads/self-portrait.webp"
+      },
+      {
+        "name": "Exhibitions and curation",
+        "description": "We shape exhibitions from concept to installation. Our work can include curatorial research, image selection, sequencing, captions, spatial planning, identity, printing, framing, installation, opening support and documentation. We design the path an audience follows as carefully as the individual pieces they see.",
+        "preview": "/uploads/the-tub.webp"
+      },
+      {
+        "name": "Art direction",
+        "description": "We define the visual language that holds a project together. This includes the central idea, colour, typography, illustration style, photography treatment, composition and production guidance. Art direction is available for campaigns, publications, films, institutions and long-running programmes.",
+        "preview": "/uploads/still-life.webp"
+      },
+      {
+        "name": "Motion and character",
+        "description": "We bring illustration into movement through 2D animation, line animation, motion graphics, explainers and short social films. Our process can include concept development, script review, storyboarding, character and asset design, animation, sound, subtitles and final versions for different platforms.",
+        "preview": "/uploads/seascape.webp"
+      },
+      {
+        "name": "Photography and visual archives",
+        "description": "We photograph people, programmes, events and places with an editorial eye. We also help organisations review and organise existing photographs, identify the strongest stories, improve captions and develop the material into exhibitions, books and digital collections.",
+        "preview": "/uploads/remembrance-of-italy.webp"
+      }
+    ]
   }
 }

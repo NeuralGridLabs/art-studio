@@ -7,8 +7,27 @@ media_folder: public/uploads
 public_folder: /uploads
 
 collections:
+  - name: projects
+    label: Projects
+    folder: src/content/projects
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Client, name: client, widget: string }
+      - { label: Year, name: year, widget: number, value_type: int, required: true }
+      - label: Status
+        name: status
+        widget: select
+        options: [completed, current]
+        default: completed
+      - { label: Cover image, name: cover, widget: image, required: true }
+      - { label: Body, name: body, widget: markdown }
+
   - name: artworks
-    label: Artworks
+    label: Artworks (Gallery)
     folder: src/content/artworks
     create: true
     extension: md
@@ -24,11 +43,35 @@ collections:
         value_field: "{{slug}}"
         display_fields: [name]
       - { label: Image, name: image, widget: image }
-      - { label: Alt, name: alt, widget: string, required: false }
+      - { label: Thumbnail, name: thumb, widget: image, required: false }
+      - { label: Alt text, name: alt, widget: string, required: false }
       - { label: Year, name: year, widget: number, value_type: int, required: false }
       - { label: Medium, name: medium, widget: string }
       - { label: Dimensions, name: dimensions, widget: string }
+      - label: Category
+        name: category
+        widget: select
+        options: [Painting, Photography, Sculpture, Prints, Works on Paper, Drawing, Textile, Ceramics]
+      - label: Mood
+        name: mood
+        widget: select
+        options: [Calm, Bold, Romantic, Transcendent]
+      - label: Subject
+        name: subject
+        widget: select
+        options: [Landscape, Cityscape, Seascape, Interior, Portrait, Abstract]
+      - label: Colours
+        name: colors
+        widget: list
+        required: false
+        default: []
+        hint: Hex values, e.g. #2438c9
+      - { label: Image width (px), name: width, widget: number, value_type: int }
+      - { label: Image height (px), name: height, widget: number, value_type: int }
+      - { label: Credit, name: credit, widget: string }
+      - { label: Source URL, name: source, widget: string, required: false }
       - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: New, name: isNew, widget: boolean, default: false }
       - { label: Description, name: body, widget: markdown }
 
   - name: artists
@@ -42,7 +85,47 @@ collections:
       - { label: Name, name: name, widget: string }
       - { label: Photo, name: photo, widget: image, required: false }
       - { label: Location, name: location, widget: string, required: false }
-      - { label: Bio, name: body, widget: markdown }
+      - { label: Nationality, name: nationality, widget: string, required: false }
+      - { label: Born, name: born, widget: string, required: false }
+      - { label: Biography, name: body, widget: markdown }
+
+  - name: exhibitions
+    label: Exhibitions
+    folder: src/content/exhibitions
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Start date, name: start, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { label: End date, name: end, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Cover image, name: cover, widget: image }
+      - label: Works
+        name: works
+        widget: relation
+        collection: artworks
+        multiple: true
+        search_fields: [title]
+        value_field: "{{slug}}"
+        display_fields: [title]
+      - { label: Text, name: body, widget: markdown }
+
+  - name: stories
+    label: Stories
+    folder: src/content/stories
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { label: Author, name: author, widget: string }
+      - { label: Cover image, name: cover, widget: image }
+      - { label: Excerpt, name: excerpt, widget: text }
+      - { label: Body, name: body, widget: markdown }
 
   - name: site
     label: Site settings
@@ -59,6 +142,17 @@ collections:
               - { label: ID, name: id, widget: hidden, default: main }
               - { label: Title, name: title, widget: string }
               - { label: Tagline, name: tagline, widget: string }
-              - { label: About, name: about, widget: text }
+              - { label: About (50 words), name: about, widget: text }
+              - { label: Contact intro, name: contactStart, widget: text }
+              - { label: Meta description (25 words), name: metaDescription, widget: text }
+              - { label: Address, name: address, widget: text }
               - { label: Email, name: email, widget: string }
+              - { label: Website, name: website, widget: string }
               - { label: Instagram, name: instagram, widget: string }
+              - label: Disciplines
+                name: disciplines
+                widget: list
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Description, name: description, widget: text }
+                  - { label: Preview image, name: preview, widget: image, required: false }

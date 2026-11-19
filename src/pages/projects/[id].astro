@@ -1,0 +1,81 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import siteData from '../../content/site.json';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const site = siteData.main;
+const { Content } = await render(project);
+const allProjects = await getCollection('projects');
+const others = allProjects.filter((p) => p.id !== project.id).slice(0, 3);
+---
+<Base title={project.data.title} description={`${project.data.client} · ${project.data.year}. ${project.data.title}`}>
+  <div class="container artwork-layout">
+    <div>
+      <figure class="artwork-open" style="border:0; background:transparent; cursor:default">
+        <img
+          src={project.data.cover}
+          alt=""
+          width={1200}
+          height={1600}
+          loading="eager"
+          decoding="async"
+          data-fade
+          transition:name={`project-image-${project.id}`}
+        />
+        <figcaption style="margin-top:0.75rem; font-size:0.78rem; color:var(--muted)">
+          Placeholder image — public-domain art used as a stand-in until final assets are supplied.
+        </figcaption>
+      </figure>
+    </div>
+
+    <aside class="artwork-detail">
+      <p class="eyebrow">{project.data.status === 'current' ? 'Current project' : 'Completed project'} · {project.data.year}</p>
+      <h1>{project.data.title}</h1>
+      <p class="artwork-artist" style="margin:0 0 1.1rem">{project.data.client}</p>
+
+      <ul class="detail-list">
+        <li><span class="k">Client</span><span class="v">{project.data.client}</span></li>
+        <li><span class="k">Year</span><span class="v">{project.data.year}</span></li>
+        <li><span class="k">Status</span><span class="v">{project.data.status}</span></li>
+      </ul>
+
+      <div class="detail-actions">
+        <a class="btn" href={`mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry: ${project.data.title}`)}`}>Start a conversation</a>
+        <span class="share-status" data-share-status role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="prose">
+        <Content />
+      </div>
+    </aside>
+  </div>
+
+  {others.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Related projects</h2>
+        </div>
+        <div class="rail-track" data-rail-block>
+          {others.map((other) => (
+            <a class="work-card" href={`/projects/${other.id}`} style="text-decoration:none; display:block">
+              <div class="work-media" style="border:var(--border)">
+                <img src={other.data.cover} alt="" width="700" height="900" loading="lazy" decoding="async" data-fade />
+              </div>
+              <div class="work-info">
+                <p class="work-artist">{other.data.client}</p>
+                <h3 class="work-title">{other.data.title}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

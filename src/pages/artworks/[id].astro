@@ -1,35 +1,141 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Rail from '../../components/Rail.astro';
+import ArtworkCard from '../../components/ArtworkCard.astro';
+import ViewAtScale from '../../components/ViewAtScale.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import siteData from '../../content/site.json';
+import { artistRefId, sourceLabel } from '../../lib/content';
 
 export async function getStaticPaths() {
-  const artworks = await getCollection('artworks');
-  return artworks.map((artwork) => ({
-    params: { id: artwork.id },
-    props: { artwork },
-  }));
+  const works = await getCollection('artworks');
+  return works.map((work) => ({ params: { id: work.id }, props: { work } }));
 }
 
-const { artwork } = Astro.props;
-const { Content } = await render(artwork);
-const artist = await getEntry(artwork.data.artist);
+const { work } = Astro.props;
+const site = siteData.main;
+const artist = await getEntry(work.data.artist);
+const allWorks = await getCollection('artworks');
+const { Content } = await render(work);
+
+const byArtist = allWorks
+  .filter((entry) => entry.id !== work.id && artistRefId(entry.data.artist) === artistRefId(work.data.artist))
+  .slice(0, 8);
+const byMood = allWorks
+  .filter((entry) => entry.id !== work.id && entry.data.mood === work.data.mood)
+  .slice(0, 8);
+
+const enquiry = `mailto:${site.email}?subject=${encodeURIComponent(`Enquiry about ${work.data.title}`)}&body=${encodeURIComponent(
+  `Hello,\n\nI would like to ask about "${work.data.title}"${artist ? ` by ${artist.data.name}` : ''}.\n\n`,
+)}`;
+const caption = `${work.data.title}${artist ? ` — ${artist.data.name}` : ''}`;
 ---
-<Base title={artwork.data.title}>
-  <article class="artwork-page">
-    <figure class="artwork-image">
-      <img src={artwork.data.image} alt={artwork.data.alt ?? artwork.data.title} />
-    </figure>
-    <aside class="artwork-panel">
-      <h1>{artwork.data.title}</h1>
-      {artist && <p class="artist-link">By <a href={`/artists/${artist.id}`}>{artist.data.name}</a></p>}
-      <ul class="artwork-details">
-        {artwork.data.year && <li><strong>Year:</strong> {artwork.data.year}</li>}
-        <li><strong>Medium:</strong> {artwork.data.medium}</li>
-        <li><strong>Dimensions:</strong> {artwork.data.dimensions}</li>
+
+<Base title={work.data.title} description={work.data.alt ?? `${work.data.title}${artist ? ` by ${artist.data.name}` : ''}`}>
+  <div class="container artwork-layout">
+    <div>
+      <div style="text-align:center;">
+        <button
+          class="artwork-open"
+          type="button"
+          data-lightbox-open
+          data-full={work.data.image}
+          data-alt={work.data.alt ?? work.data.title}
+          data-caption={caption}
+          aria-label={`Open ${work.data.title} in the zoomable viewer`}
+        >
+          <span class="frame oak" style="border-width: 10px; display: inline-block;">
+            <img
+              src={work.data.image}
+              alt={work.data.alt ?? work.data.title}
+              width={work.data.width}
+              height={work.data.height}
+              loading="eager"
+              decoding="async"
+              transition:name={`work-image-${work.id}`}
+              data-view-cursor
+            />
+            <span class="spotlight" aria-hidden="true"></span>
+          </span>
+        </button>
+        <p class="frame-label" style="text-align:left; max-width:32rem; margin:0.75rem auto 0;">
+          <span class="reg-mark" aria-hidden="true"></span><em>{work.data.title}</em><br />
+          <span style="font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">
+            {artist ? artist.data.name + ' · ' : ''}{work.data.year ? work.data.year + ' · ' : ''}{work.data.medium} · {work.data.dimensions}
+          </span>
+        </p>
+      </div>
+      <p class="credit" style="margin-top:0.75rem">
+        Click the image to open it in the viewer. Zoom with the controls, the scroll wheel, or double-click.
+      </p>
+    </div>
+
+    <aside class="artwork-detail">
+      <p class="eyebrow">{work.data.category} · {work.data.subject}</p>
+      <h1>{work.data.title}</h1>
+      {artist && <p class="artwork-artist"><a href={`/artists/${artist.id}`}>{artist.data.name}</a></p>}
+
+      <ul class="detail-list">
+        {work.data.year && <li><span class="k">Year</span><span class="v">{work.data.year}</span></li>}
+        <li><span class="k">Medium</span><span class="v">{work.data.medium}</span></li>
+        <li><span class="k">Dimensions</span><span class="v">{work.data.dimensions}</span></li>
+        <li><span class="k">Mood</span><span class="v"><a href={`/works?mood=${encodeURIComponent(work.data.mood)}`}>{work.data.mood}</a></span></li>
+        <li><span class="k">Subject</span><span class="v"><a href={`/works?subject=${encodeURIComponent(work.data.subject)}`}>{work.data.subject}</a></span></li>
       </ul>
-      <div class="artwork-description prose">
+
+      <div class="detail-actions">
+        <button
+          class="save-btn save-btn--inline"
+          type="button"
+          data-save-work={work.id}
+          data-title={work.data.title}
+          data-label="Save work"
+          aria-pressed="false"
+          aria-label={`Save ${work.data.title}`}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg>
+          <span data-save-label>Save work</span>
+        </button>
+        <button class="btn btn--ghost" type="button" data-share>Copy link</button>
+        <a class="btn" href={enquiry}>Ask about this work</a>
+        <span class="share-status" data-share-status role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="prose">
         <Content />
       </div>
+
+      <p class="credit">
+        {work.data.credit}
+        {work.data.source && (
+          <>
+            <br />
+            <a href={work.data.source} target="_blank" rel="noopener noreferrer">Source: {sourceLabel(work.data.source)}</a>
+          </>
+        )}
+      </p>
+
+      <ViewAtScale artwork={work} />
     </aside>
-  </article>
+  </div>
+
+  {byArtist.length > 0 && artist && (
+    <Rail title={`More by ${artist.data.name}`} href={`/artists/${artist.id}`} linkLabel="Artist profile" label={`works by ${artist.data.name}`}>
+      {byArtist.map((entry) => <ArtworkCard artwork={entry} />)}
+    </Rail>
+  )}
+
+  {byMood.length > 0 && (
+    <Rail
+      title={`${work.data.mood} works`}
+      href={`/works?mood=${encodeURIComponent(work.data.mood)}`}
+      linkLabel={`All ${work.data.mood.toLowerCase()} works`}
+      label={`works with a ${work.data.mood.toLowerCase()} mood`}
+    >
+      {byMood.map((entry) => <ArtworkCard artwork={entry} />)}
+    </Rail>
+  )}
+
+  <Lightbox />
 </Base>

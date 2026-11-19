@@ -1,0 +1,93 @@
+import type { CollectionEntry } from 'astro:content';
+
+export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+export function thumbFor(artwork: CollectionEntry<'artworks'>): string {
+  return artwork.data.thumb ?? artwork.data.image.replace(/\.webp$/i, '-thumb.webp');
+}
+
+export function formatDate(date: Date): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
+
+export function formatMonthYear(date: Date): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
+
+export type ExhibitionStatus = 'current' | 'past' | 'upcoming';
+
+export function exhibitionStatus(
+  start: Date,
+  end: Date,
+  now: Date = new Date(),
+): ExhibitionStatus {
+  if (now < start) return 'upcoming';
+  if (now > end) return 'past';
+  return 'current';
+}
+
+export function sortByDateDesc<T extends { data: { date: Date } }>(items: T[]): T[] {
+  return [...items].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}
+
+export function sortByStartDesc<T extends { data: { start: Date } }>(items: T[]): T[] {
+  return [...items].sort((a, b) => b.data.start.getTime() - a.data.start.getTime());
+}
+
+export function artistRefId(ref: unknown): string {
+  if (typeof ref === 'string') return ref;
+  if (ref && typeof ref === 'object' && 'id' in ref) {
+    const id = (ref as { id?: unknown }).id;
+    return typeof id === 'string' ? id : '';
+  }
+  return '';
+}
+
+export function artistLetter(name: string): string {
+  const letter = name.trim().charAt(0).toUpperCase();
+  return /[A-Z]/.test(letter) ? letter : '#';
+}
+
+export function artworkAspectStyle(width: number, height: number): string {
+  return `aspect-ratio:${width} / ${height}`;
+}
+
+export function uniqueColors(artworks: CollectionEntry<'artworks'>[]): string[] {
+  const counts = new Map<string, number>();
+  for (const art of artworks) {
+    for (const color of art.data.colors) {
+      const key = color.toLowerCase();
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([color]) => color);
+}
+
+export function parseDimensions(value: string): { width: number; height: number } | null {
+  const match = value.match(/([\d.]+)\s*(?:x|×|\u00d7)\s*([\d.]+)/i);
+  if (!match) return null;
+  const width = Number.parseFloat(match[1]);
+  const height = Number.parseFloat(match[2]);
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    return null;
+  }
+  return { width, height };
+}
+
+export function sourceLabel(url?: string): string {
+  if (!url) return 'Open-access collection';
+  if (url.includes('metmuseum.org')) return 'The Met Open Access (CC0)';
+  if (url.includes('artic.edu')) return 'Art Institute of Chicago (CC0)';
+  return 'Open-access collection';
+}

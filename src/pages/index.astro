@@ -1,19 +1,219 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Gallery from '../components/Gallery.astro';
 import siteData from '../content/site.json';
+import { getCollection } from 'astro:content';
 
 const site = siteData.main;
-const artworks = await getCollection('artworks', ({ data }) => data.featured);
+const projects = await getCollection('projects');
+const works = await getCollection('artworks');
+
+const projectsByYear = [...projects]
+  .sort((a, b) => Number(b.data.year) - Number(a.data.year) || b.data.title.localeCompare(a.data.title));
+
+const wallWorks = works.slice(0, 8);
 ---
-<Base>
-  <section class="hero">
-    <h1 class="studio-name">{site.title}</h1>
-    <p class="tagline">{site.tagline}</p>
+
+<Base description={site.metaDescription}>
+  <!-- Hero: centered wordmark, intro, buttons; picture rail + skirting board -->
+  <div class="hero" data-hero-wall>
+    <div class="picture-rail" aria-hidden="true"></div>
+    <div class="hero-wall" aria-hidden="true">
+      {wallWorks.map((work, i) => {
+        const scales = [1, 0.72, 0.55, 0.85, 0.6, 0.9, 0.5, 0.75];
+        const scale = scales[i] ?? 0.7;
+        const positions = [
+          { left: '4%', top: '8%', rotate: '-1.5deg' },
+          { left: '58%', top: '2%', rotate: '2deg' },
+          { left: '78%', top: '34%', rotate: '-2.5deg' },
+          { left: '2%', top: '42%', rotate: '1.5deg' },
+          { left: '62%', top: '56%', rotate: '-1deg' },
+          { left: '4%', top: '70%', rotate: '3deg' },
+          { left: '50%', top: '76%', rotate: '-2deg' },
+          { left: '82%', top: '14%', rotate: '1deg' },
+        ];
+        const p = positions[i] ?? { left: '50%', top: '50%', rotate: '0' };
+        const w = Math.round(320 * scale);
+        const h = Math.round(420 * scale);
+        return (
+          <figure class="wall-piece" data-drift={0.35 + (i % 4) * 0.2} data-rotate={Number(p.rotate.slice(0, -3))} style={{ left: p.left, top: p.top, width: `${w}px`, height: `${h}px` }}>
+            <img src={work.data.image} alt="" width={w} height={h} loading="lazy" decoding="async" />
+          </figure>
+        );
+      })}
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="skirting" aria-hidden="true"></div>
+    <div class="hero-inner centered">
+      <span class="hero-eyebrow">{site.title}</span>
+      <h1 class="hero-title">Art is the centre of our practice</h1>
+      <p class="hero-intro">Art gives complex public information a human scale — and an image that stays with people after the words have passed.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/works">Browse the collection</a>
+        <a class="btn btn--ghost" href="/about">About the studio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slow marquee of the disciplines (gallery banner) -->
+  <div class="marquee-wrap">
+    <span class="marquee-hint" aria-hidden="true">The studio</span>
+    <div class="marquee-track" data-marquee>
+      {site.disciplines.map((d) => (
+        <span class="marquee-item">{d.name}</span>
+      ))}
+      {site.disciplines.map((d) => (
+        <span class="marquee-item">{d.name}</span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Studio story: editorial magazine spread, wide + horizontal -->
+  <section class="section" id="story">
+    <div class="studio-container">
+      <div class="section-head centered" style="margin-bottom: clamp(2rem,4vw,3rem);">
+        <span class="eyebrow">01 / The Art Studio</span>
+        <h2>The studio story</h2>
+        <p class="section-intro">How we work, why we work, and what the studio is for.</p>
+      </div>
+
+      <div class="grid12 story-spread">
+        <!-- Main reading column: two-column magazine text -->
+        <div class="col-span-9 story-main story-columns pencil-grid">
+          <p class="drop-cap">We work across illustration, photography, motion, publication and space. We begin with the subject, not a house style: a health flyer, a report or an exhibition each needs its own visual language.</p>
+
+          <p>That approach has led to commissions with WHO, UNHCR, GIZ and partners in Nepal. Each asked art to do a different job — always visually strong, technically responsible and respectful of the people at its centre.</p>
+
+          <p>The next chapter is more original art, artist collaborations and contemporary exhibitions rooted in Nepal.</p>
+        </div>
+
+        <!-- Sidebar: sticky section note, pull quotes, floating frames, studio details -->
+        <aside class="col-span-3 story-sidebar">
+          <div class="story-sticky">
+            <div class="story-note">
+              <span class="reg-mark" aria-hidden="true"></span>
+              <span class="eyebrow" style="display:inline">Section 01</span>
+              <p class="hand-note">the making of a studio</p>
+            </div>
+
+            <aside class="pull-quote">
+              <p>“A disease-prevention flyer should not look like a policy report. A story about displacement should not be treated like a commercial campaign.”</p>
+              <cite>GraFX working method</cite>
+            </aside>
+
+            <figure class="frame frame-settle black" style="border-width: 6px; max-width: 22rem;">
+              <img src={wallWorks[0].data.image} alt="" loading="lazy" decoding="async" />
+              <div class="spotlight" aria-hidden="true"></div>
+            </figure>
+            <p class="frame-label"><em>{wallWorks[0].data.title}</em><br /><span style="font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted)">{wallWorks[0].data.medium}</span></p>
+
+            <div class="swatch-strip" aria-label="Studio palette">
+              <span class="s" style="background:#e9e2d6"></span>
+              <span class="s" style="background:#c9b8a3"></span>
+              <span class="s" style="background:#b79a76"></span>
+              <span class="s" style="background:#d8d6cf"></span>
+              <span class="s" style="background:#b9c2bc"></span>
+              <span class="s" style="background:#3f5565"></span>
+              <span class="s" style="background:#b7795b"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2 class="section-title">Featured Works</h2>
-    <Gallery artworks={artworks} />
+
+  <!-- Disciplines: numbered index 01–05, preview follows cursor on desktop -->
+  <section class="section cool-room disciplines" id="disciplines">
+    <div class="studio-container">
+      <div class="section-head centered">
+        <span class="eyebrow">02 / What the Art Studio does</span>
+        <h2>Disciplines</h2>
+        <p class="section-intro">Five ways the studio works, each with its own room.</p>
+      </div>
+      <ul class="discipline-list">
+        {site.disciplines.map((d, i) => {
+          const n = String(i + 1).padStart(2, '0');
+          return (
+            <li class="discipline-row" data-discipline data-preview={d.preview ?? ''}>
+              <a class="discipline-field" href={`#d-${i}`}>
+                <span class="discipline-number">{n}</span>
+                <h3 class="discipline-title">{d.name}</h3>
+                <p class="discipline-desc">{d.description}</p>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="discipline-preview-wrap" data-discipline-preview>
+        <img data-discipline-preview-img alt="" />
+        <p class="discipline-preview-caption" data-discipline-preview-caption></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Walk through the room: pinned horizontal scroll of projects -->
+  <section class="section room-section" id="room">
+    <div class="studio-container">
+      <div class="section-head centered">
+        <span class="eyebrow">03 / Current and past projects</span>
+        <h2>Walk through the room</h2>
+        <p class="section-intro">Selected projects, shown as room entrances.</p>
+        <a class="section-link" href="/projects">View all projects →</a>
+      </div>
+      <div class="room-controls" aria-label="Project gallery controls">
+        <button class="room-arrow" type="button" data-room-prev aria-label="Previous projects">←</button>
+        <button class="room-arrow" type="button" data-room-next aria-label="Next projects">→</button>
+      </div>
+      <div class="room-sticky">
+        <div class="room-viewport" data-room-viewport>
+          <div class="room-track">
+            {projectsByYear.map((project) => (
+              <a class="room-piece room-reveal" href={`/projects/${project.id}`} aria-label={`Project: ${project.data.title}, ${project.data.client}, ${project.data.year}`}>
+                <img
+                  src={project.data.cover}
+                  alt=""
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                  data-fade
+                />
+                <p class="room-caption">
+                  <strong>{project.data.title}</strong><br />
+                  <span>{project.data.client} · {project.data.year}</span>
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+        <p class="room-scroll-hint">Drag sideways or use the arrows</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery: salon-style hang of framed works -->
+  <section class="section warm-room" id="gallery">
+    <div class="studio-container">
+      <div class="section-head centered">
+        <span class="eyebrow">04 / The gallery wall</span>
+        <h2>Gallery</h2>
+        <p class="section-intro">Works hung salon-style, framed, matted and lit.</p>
+        <a class="section-link" href="/works">Browse the collection →</a>
+      </div>
+      <div class="grid12" style="margin-top: 1rem;">
+        {works.slice(0, 12).map((work, i) => {
+          const frameClass = i % 3 === 0 ? 'oak' : (i % 3 === 1 ? 'black' : 'white');
+          const rotate = i % 4 === 0 ? '-1deg' : (i % 4 === 1 ? '1deg' : '0');
+          return (
+            <figure class="col-span-4 frame-settle" style={{ transform: `rotate(${rotate})` }}>
+              <div class="frame {frameClass}" style="border-width: 6px;">
+                <img src={work.data.thumb ?? work.data.image.replace(/\.webp$/i, '-thumb.webp')} alt="" width="600" height="800" loading="lazy" decoding="async" data-fade />
+                <div class="spotlight" aria-hidden="true"></div>
+              </div>
+              <p class="frame-label"><em>{work.data.title}</em><br /><span style="font-family: var(--font-ui); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);">{work.data.year ? work.data.year + ' · ' : ''}{work.data.medium}</span></p>
+            </figure>
+          );
+        })}
+      </div>
+    </div>
   </section>
 </Base>

@@ -1,11 +1,231 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Gallery from '../components/Gallery.astro';
+import ArtworkCard from '../components/ArtworkCard.astro';
+import { artistRefId, uniqueColors, thumbFor } from '../lib/content';
+import siteData from '../content/site.json';
 
-const artworks = await getCollection('artworks');
+const site = siteData.main;
+const [works, artists] = await Promise.all([getCollection('artworks'), getCollection('artists')]);
+const artistName = new Map(artists.map((artist) => [artist.id, artist.data.name]));
+
+const categories = [...new Set(works.map((work) => work.data.category))].sort();
+const moods = ['Calm', 'Bold', 'Romantic', 'Transcendent'].filter((mood) =>
+  works.some((work) => work.data.mood === mood),
+);
+const subjects = ['Landscape', 'Cityscape', 'Seascape', 'Interior', 'Portrait', 'Abstract'].filter(
+  (subject) => works.some((work) => work.data.subject === subject),
+);
+const artistOptions = [...new Set(works.map((work) => artistName.get(artistRefId(work.data.artist)) ?? ''))]
+  .filter(Boolean)
+  .sort((a, b) => a.localeCompare(b));
+const colors = uniqueColors(works).map((color) => color.replace('#', ''));
+
+const years = works.map((work) => work.data.year).filter((year): year is number => Boolean(year));
+const yearMin = Math.min(...years);
+const yearMax = Math.max(...years);
+
+const sortedWorks = [...works].sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
-<Base title="Works">
-  <h1>Works</h1>
-  <Gallery artworks={artworks} />
+<Base title="Works" description="Browse every work in the collection by category, mood, subject, colour, artist and year.">
+  <div data-works-page data-year-min={yearMin} data-year-max={yearMax}>
+    <div class="container page-head section-head centered" style="border-bottom:1px solid var(--hairline);">
+      <span class="eyebrow">The collection</span>
+      <h1>Works</h1>
+      <p class="section-intro">Every work, grouped by category, mood and subject. Choose a room below or refine the grid.</p>
+      <div class="view-toggle" role="group" aria-label="View as">
+        <button type="button" data-view="grid" class="is-active">Grid</button>
+        <button type="button" data-view="index">Index</button>
+      </div>
+    </div>
+
+    <div class="works-toolbar">
+      <div class="container">
+        <div class="filters">
+          <div class="field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" data-filter="category">
+              <option value="">All categories</option>
+              {categories.map((category) => <option value={category}>{category}</option>)}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-artist">Artist</label>
+            <select id="filter-artist" data-filter="artist">
+              <option value="">All artists</option>
+              {artistOptions.map((name) => <option value={name}>{name}</option>)}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-sort">Sort</label>
+            <select id="filter-sort" data-filter="sort">
+              <option value="curated">Curated order</option>
+              <option value="new">Newest arrivals</option>
+              <option value="year">Year, newest first</option>
+              <option value="title">Title, A–Z</option>
+              <option value="artist">Artist, A–Z</option>
+            </select>
+          </div>
+
+          <div class="field filter-color">
+            <span class="field-label" id="colour-label">Colour</span>
+            <div class="swatches" role="group" aria-labelledby="colour-label">
+              <button
+                class="swatch swatch--all"
+                type="button"
+                data-filter-color=""
+                aria-pressed="true"
+                aria-label="Any colour"
+                title="Any colour"
+              >All</button>
+              {colors.map((color) => (
+                <button
+                  class="swatch"
+                  type="button"
+                  data-filter-color={color}
+                  aria-pressed="false"
+                  aria-label={`Filter by colour #${color}`}
+                  title={`#${color}`}
+                  style={`background:#${color}`}
+                ></button>
+              ))}
+            </div>
+          </div>
+
+          <div class="field field--range">
+            <span class="field-label">Year</span>
+            <div class="year-range">
+              <input
+                type="range"
+                min={yearMin}
+                max={yearMax}
+                step="1"
+                value={yearMin}
+                data-year-min
+                aria-label={`Earliest year, ${yearMin}`}
+              />
+              <span aria-hidden="true">–</span>
+              <input
+                type="range"
+                min={yearMin}
+                max={yearMax}
+                step="1"
+                value={yearMax}
+                data-year-max
+                aria-label={`Latest year, ${yearMax}`}
+              />
+            </div>
+            <span class="year-readout" data-year-readout>{yearMin}–{yearMax}</span>
+          </div>
+
+          <div class="facet-row">
+            <div class="field chips-field">
+              <span class="field-label" id="mood-label">Mood</span>
+              <div class="chip-row" role="group" aria-labelledby="mood-label">
+                {moods.map((mood) => (
+                  <button class="chip" type="button" data-filter-chip data-group="mood" data-value={mood} aria-pressed="false">
+                    {mood}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <span class="facet-divider" aria-hidden="true"></span>
+
+            <div class="field chips-field">
+              <span class="field-label" id="subject-label">Subject</span>
+              <div class="chip-row" role="group" aria-labelledby="subject-label">
+                {subjects.map((subject) => (
+                  <button class="chip" type="button" data-filter-chip data-group="subject" data-value={subject} aria-pressed="false">
+                    {subject}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="results-row">
+        <p class="results-count" data-results-count aria-live="polite">{works.length} works</p>
+        <button class="clear-btn" type="button" data-clear-filters>Clear filters</button>
+      </div>
+
+      <!-- Grid view -->
+      <div class="works-grid" data-works-grid data-view-grid>
+        {sortedWorks.map((work, i) => <ArtworkCard artwork={work} order={i} />)}
+      </div>
+
+      <!-- Index view -->
+      <div data-view-index hidden>
+        <table class="works-table">
+          <caption>Works index</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="thumb"></th>
+              <th scope="col">Title</th>
+              <th scope="col">Artist</th>
+              <th scope="col">Year</th>
+              <th scope="col">Medium</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sortedWorks.map((work) => {
+              const artist = artistName.get(artistRefId(work.data.artist)) ?? '';
+              const thumb = thumbFor(work);
+              return (
+                <tr>
+                  <td class="thumb">
+                    <img src={thumb} alt="" width="300" height="400" loading="lazy" decoding="async" data-fade />
+                  </td>
+                  <td class="title"><a href={`/artworks/${work.id}`}>{work.data.title}</a></td>
+                  <td>{artist}</td>
+                  <td>{work.data.year ?? '—'}</td>
+                  <td>{work.data.medium}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" data-empty-state hidden>
+        <h2>Nothing matches yet</h2>
+        <p class="muted">Try loosening a filter, or start again with the whole collection.</p>
+        <a class="btn" href="/works">Clear filters</a>
+      </div>
+    </div>
+
+    <section class="section collection-sections" aria-labelledby="collection-sections-title">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow">Browse by room</span>
+          <h2 id="collection-sections-title">Collection sections</h2>
+          <p class="section-intro">Each room gathers a different kind of making.</p>
+        </div>
+        <div class="section-grid">
+          {categories.map((category, i) => {
+            const items = works.filter((work) => work.data.category === category);
+            const cover = items[0];
+            return (
+              <a class="section-card" href={`/works?category=${encodeURIComponent(category)}`}>
+                <span class="section-card-media">
+                  <img src={thumbFor(cover)} alt="" loading="lazy" decoding="async" width="500" height="620" />
+                </span>
+                <span class="section-card-body">
+                  <span class="section-card-num">{String(i + 1).padStart(2, '0')}</span>
+                  <strong>{category}</strong>
+                  <span class="muted">{items.length} {items.length === 1 ? 'work' : 'works'} <span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+    </div>
 </Base>

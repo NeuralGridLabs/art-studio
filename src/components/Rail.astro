@@ -1,0 +1,32 @@
+---
+interface Props {
+  title: string;
+  href?: string;
+  linkLabel?: string;
+  trackClass?: string;
+  label: string;
+}
+
+const { title, href, linkLabel = 'View all', trackClass = '', label } = Astro.props;
+---
+<section class="section rail-block" data-rail-block>
+  <div class="container">
+    <div class="section-head">
+      <h2>{title}</h2>
+      <div class="head-actions">
+        {href && <a class="section-link" href={href}>{linkLabel} →</a>}
+        <button class="rail-btn" type="button" data-rail-prev aria-label={`Scroll ${label} left`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail-next aria-label={`Scroll ${label} right`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="rail">
+      <div class={`rail-track ${trackClass}`} data-rail-track tabindex="0" aria-label={label}>
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

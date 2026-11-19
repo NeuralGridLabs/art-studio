@@ -1,31 +1,120 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Gallery from '../../components/Gallery.astro';
+import ArtworkCard from '../../components/ArtworkCard.astro';
+import ArtistCard from '../../components/ArtistCard.astro';
+import Rail from '../../components/Rail.astro';
+import { artistRefId } from '../../lib/content';
 
 export async function getStaticPaths() {
   const artists = await getCollection('artists');
-  return artists.map((artist) => ({
-    params: { id: artist.id },
-    props: { artist },
-  }));
+  return artists.map((artist) => ({ params: { id: artist.id }, props: { artist } }));
 }
 
 const { artist } = Astro.props;
+const [allWorks, allArtists] = await Promise.all([getCollection('artworks'), getCollection('artists')]);
+const artistWorks = allWorks
+  .filter((work) => artistRefId(work.data.artist) === artist.id)
+  .sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0));
 const { Content } = await render(artist);
-const artworks = await getCollection('artworks', ({ data }) => data.artist.id === artist.id);
+
+const facts = [
+  artist.data.nationality,
+  artist.data.born ? `b. ${artist.data.born}` : null,
+  artist.data.location,
+].filter(Boolean) as string[];
+
+const summary = artist.body?.trim().split(/\n{2,}/)[0] ?? '';
+const related = allArtists
+  .filter((entry) => entry.id !== artist.id)
+  .slice(0, 4)
+  .map((entry) => ({
+    artist: entry,
+    works: allWorks.filter((work) => artistRefId(work.data.artist) === entry.id),
+  }));
 ---
-<Base title={artist.data.name}>
-  <article class="artist-profile">
-    <h1>{artist.data.name}</h1>
-    {artist.data.location && <p class="location">{artist.data.location}</p>}
-    {artist.data.photo && <img class="portrait" src={artist.data.photo} alt={`Portrait of ${artist.data.name}`} />}
-    <div class="prose">
-      <Content />
+
+<Base title={artist.data.name} description={summary || `Works and biography of ${artist.data.name}.`}>
+  <header class="artist-header">
+    <div class="container">
+      <p class="eyebrow">Artist</p>
+      <h1>{artist.data.name}</h1>
+      {facts.length > 0 && (
+        <ul class="artist-facts">
+          {facts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      )}
+      <div class="artist-actions">
+        <button
+          class="save-btn save-btn--inline"
+          type="button"
+          data-save-artist={artist.id}
+          data-name={artist.data.name}
+          aria-pressed="false"
+          aria-label={`Save ${artist.data.name}`}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg>
+          <span data-save-label>Save artist</span>
+        </button>
+        {artist.data.location && <span class="muted" style="align-self:center;font-size:0.85rem">{artist.data.location}</span>}
+      </div>
     </div>
-  </article>
-  <section>
-    <h2 class="section-title">Works</h2>
-    <Gallery artworks={artworks} />
-  </section>
+  </header>
+
+  <div class="container" data-tabs>
+    <div class="tablist" role="tablist" aria-label={`${artist.data.name} sections`}>
+      <button class="tab" type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">Overview</button>
+      <button class="tab" type="button" role="tab" id="tab-works" aria-controls="panel-works" aria-selected="false" tabindex="-1">Works ({artistWorks.length})</button>
+      <button class="tab" type="button" role="tab" id="tab-biography" aria-controls="panel-biography" aria-selected="false" tabindex="-1">Biography</button>
+    </div>
+
+    <section class="tabpanel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+      {summary && <div class="prose"><p>{summary}</p></div>}
+      {artistWorks.length > 0 && (
+        <>
+          <div class="section-head" style="margin-top:2rem">
+            <h2>Selected works</h2>
+            <span class="muted" style="font-size:0.85rem">See the Works tab for everything</span>
+          </div>
+          <div class="works-grid">
+            {artistWorks.slice(0, 6).map((work) => <ArtworkCard artwork={work} />)}
+          </div>
+        </>
+      )}
+    </section>
+
+    <section class="tabpanel" id="panel-works" role="tabpanel" aria-labelledby="tab-works" tabindex="0" hidden>
+      {artistWorks.length > 0 ? (
+        <div class="works-masonry">
+          {artistWorks.map((work) => <ArtworkCard artwork={work} />)}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <h2>No works online yet</h2>
+          <p class="muted">New work is added to the collection regularly.</p>
+        </div>
+      )}
+    </section>
+
+    <section class="tabpanel" id="panel-biography" role="tabpanel" aria-labelledby="tab-biography" tabindex="0" hidden>
+      <div class="prose">
+        <Content />
+      </div>
+      {facts.length > 0 && (
+        <ul class="detail-list" style="max-width:32rem">
+          {artist.data.nationality && <li><span class="k">Nationality</span><span class="v">{artist.data.nationality}</span></li>}
+          {artist.data.born && <li><span class="k">Born</span><span class="v">{artist.data.born}</span></li>}
+          {artist.data.location && <li><span class="k">Based in</span><span class="v">{artist.data.location}</span></li>}
+        </ul>
+      )}
+    </section>
+  </div>
+
+  <div style="padding-bottom:clamp(2rem,4vw,4rem)"></div>
+
+  {related.length > 0 && (
+    <Rail title="Related artists" href="/artists" linkLabel="All artists" label="related artists">
+      {related.map((entry) => <ArtistCard artist={entry.artist} works={entry.works} />)}
+    </Rail>
+  )}
 </Base>

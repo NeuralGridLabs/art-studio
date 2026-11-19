@@ -1,0 +1,291 @@
+---
+import { getCollection } from 'astro:content';
+import siteData from '../content/site.json';
+import { artistRefId } from '../lib/content';
+
+const site = siteData.main;
+const [works, artists, exhibitions, stories] = await Promise.all([
+  getCollection('artworks'),
+  getCollection('artists'),
+  getCollection('exhibitions'),
+  getCollection('stories'),
+]);
+
+const categories = [...new Set(works.map((work) => work.data.category))].sort();
+const moods = [...new Set(works.map((work) => work.data.mood))].sort();
+const subjects = [...new Set(works.map((work) => work.data.subject))].sort();
+const now = new Date();
+const currentEx = exhibitions.filter((item) => item.data.start <= now && item.data.end >= now);
+const upcomingEx = exhibitions
+  .filter((item) => item.data.start > now)
+  .sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
+const latestStories = [...stories]
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 4);
+const newWorks = works.filter((work) => work.data.isNew || work.data.featured).slice(0, 4);
+const thumbFor = (work: (typeof works)[number]) => work.data.thumb ?? work.data.image;
+const portraitFor = (artist: (typeof artists)[number]) => {
+  const match = works.find((work) => artistRefId(work.data.artist) === artist.id);
+  return artist.data.photo ?? (match ? thumbFor(match) : '');
+};
+const featuredArtists = artists.slice(0, 4);
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const usedLetters = new Set(artists.map((artist) => artist.data.name.charAt(0).toUpperCase()));
+const shortDate = (date: Date) =>
+  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header" data-site-header>
+  <div class="container header-bar">
+    <a class="wordmark" href="/" aria-label={`${site.title} home`}>
+      ArtStudio<span class="wordmark-accent"> by GraFX</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" href="/about" aria-current={isCurrent('/about') ? 'page' : undefined}>About</a>
+        </li>
+
+        <li class="nav-item has-mega">
+          <button class="nav-link mega-toggle" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-works">
+            Works <span class="mega-caret" aria-hidden="true">⌄</span>
+          </button>
+          <div class="mega-panel" id="mega-works" data-mega-panel hidden>
+            <div class="container mega-inner">
+              <div class="mega-col">
+                <h2>By category</h2>
+                <ul class="mega-list">
+                  {categories.map((category) => (
+                    <li><a href={`/works?category=${encodeURIComponent(category)}`}>{category}</a></li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mega-col">
+                <h2>By mood</h2>
+                <ul class="mega-list">
+                  {moods.map((mood) => (
+                    <li><a href={`/works?mood=${encodeURIComponent(mood)}`}>{mood}</a></li>
+                  ))}
+                </ul>
+                <h2>By subject</h2>
+                <ul class="mega-list">
+                  {subjects.map((subject) => (
+                    <li><a href={`/works?subject=${encodeURIComponent(subject)}`}>{subject}</a></li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mega-col mega-feature">
+                <h2>Recently added</h2>
+                <ul class="mega-tiles">
+                  {newWorks.map((work) => (
+                    <li>
+                      <a href={`/artworks/${work.id}`}>
+                        <img src={thumbFor(work)} alt="" loading="lazy" decoding="async" width="120" height="120" />
+                        <span>{work.data.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mega-col mega-col--end">
+                <p class="mega-note">Paintings, prints, photographs, textiles and objects — grouped so you can browse by what you notice first.</p>
+                <a class="mega-foot" href="/works">View all works <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/projects" aria-current={isCurrent('/projects') ? 'page' : undefined}>Projects</a>
+        </li>
+
+        <li class="nav-item has-mega">
+          <button class="nav-link mega-toggle" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-artists">
+            Artists <span class="mega-caret" aria-hidden="true">⌄</span>
+          </button>
+          <div class="mega-panel" id="mega-artists" data-mega-panel hidden>
+            <div class="container mega-inner mega-inner--two">
+              <div class="mega-col mega-col--wide">
+                <h2>Find an artist</h2>
+                <div class="alphabet" role="group" aria-label="Filter artists by initial">
+                  {alphabet.map((letter) => (
+                    <button
+                      class="alpha-btn"
+                      type="button"
+                      data-mega-letter={letter}
+                      disabled={!usedLetters.has(letter)}
+                      aria-pressed="false"
+                    >{letter}</button>
+                  ))}
+                </div>
+                <ul class="mega-artist-list" data-mega-artist-list>
+                  {artists.map((artist) => (
+                    <li data-mega-artist-letter={artist.data.name.charAt(0).toUpperCase()}>
+                      <a href={`/artists/${artist.id}`}>
+                        <img src={portraitFor(artist)} alt="" loading="lazy" decoding="async" width="56" height="56" />
+                        <span>{artist.data.name}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mega-col mega-feature">
+                <h2>In the studio</h2>
+                <ul class="mega-tiles">
+                  {featuredArtists.map((artist) => (
+                    <li>
+                      <a href={`/artists/${artist.id}`}>
+                        <img src={portraitFor(artist)} alt="" loading="lazy" decoding="async" width="120" height="120" />
+                        <span>{artist.data.name}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a class="mega-foot" href="/artists">View all artists <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item has-mega">
+          <button class="nav-link mega-toggle" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-stories">
+            Stories <span class="mega-caret" aria-hidden="true">⌄</span>
+          </button>
+          <div class="mega-panel" id="mega-stories" data-mega-panel hidden>
+            <div class="container mega-inner mega-inner--two">
+              <div class="mega-col mega-col--wide">
+                <h2>From the studio</h2>
+                <ul class="mega-tiles mega-tiles--wide">
+                  {latestStories.map((story) => (
+                    <li>
+                      <a href={`/stories/${story.id}`}>
+                        <img src={story.data.cover} alt="" loading="lazy" decoding="async" width="160" height="100" />
+                        <span>{story.data.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mega-col mega-feature">
+                <p class="mega-note">Notes on making, materials and the people behind the collection.</p>
+                <a class="mega-foot" href="/stories">View all stories <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item has-mega">
+          <button class="nav-link mega-toggle" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-visit">
+            Visit <span class="mega-caret" aria-hidden="true">⌄</span>
+          </button>
+          <div class="mega-panel" id="mega-visit" data-mega-panel hidden>
+            <div class="container mega-inner">
+              <div class="mega-col">
+                <h2>Find us</h2>
+                <p class="mega-note">{site.address}</p>
+                <ul class="mega-list">
+                  <li><a href={`/contact#directions`}>Directions and contact <span aria-hidden="true">↗</span></a></li>
+                  <li><span class="mega-placeholder">{site.phone}</span></li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <h2>Opening hours</h2>
+                <p class="mega-note">{site.hoursNote}</p>
+                <ul class="mega-list">
+                  {currentEx.length ? currentEx.map((item) => (
+                    <li><a href={`/exhibitions/${item.id}`}>{item.data.title}<small>Until {shortDate(item.data.end)}</small></a></li>
+                  )) : upcomingEx.length ? (
+                    <li><a href={`/exhibitions/${upcomingEx[0].id}`}>{upcomingEx[0].data.title}<small>From {shortDate(upcomingEx[0].data.start)}</small></a></li>
+                  ) : (
+                    <li><span class="mega-placeholder">Programme TO CONFIRM</span></li>
+                  )}
+                </ul>
+              </div>
+              <div class="mega-col">
+                <h2>Programme</h2>
+                <ul class="mega-list">
+                  <li><a href="/exhibitions">All exhibitions</a></li>
+                  <li><a href="/stories">Studio stories</a></li>
+                  <li><span class="mega-placeholder">Workshops TO CONFIRM</span></li>
+                </ul>
+              </div>
+              <div class="mega-col mega-feature">
+                <h2>Plan a visit</h2>
+                <p class="mega-note">Appointments and project enquiries are welcome. Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+                <a class="mega-foot" href="/contact">Visit and contact <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="Search works and projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      </button>
+      <a class="icon-btn saved-link" href="/saved" aria-label="Saved works">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg>
+        <span class="saved-count" data-saved-count data-empty="true">0</span>
+      </a>
+      <button class="icon-btn mobile-toggle" type="button" data-mobile-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav>
+    <div class="mobile-nav-head">
+      <span class="eyebrow">Menu</span>
+      <button class="mobile-nav-close" type="button" data-mobile-close aria-label="Close menu">×</button>
+    </div>
+    <div class="mobile-acc-list">
+      <div class="mobile-acc-link"><a href="/about">About</a></div>
+      <details class="mobile-acc" open>
+        <summary>Works</summary>
+        <div class="mobile-acc-content">
+          <a href="/works">View all works</a>
+          {categories.map((category) => <a href={`/works?category=${encodeURIComponent(category)}`}>{category}</a>)}
+          {moods.map((mood) => <a href={`/works?mood=${encodeURIComponent(mood)}`}>{mood}</a>)}
+        </div>
+      </details>
+      <div class="mobile-acc-link"><a href="/projects">Projects</a></div>
+      <details class="mobile-acc">
+        <summary>Artists</summary>
+        <div class="mobile-acc-content">
+          <a href="/artists">View all artists</a>
+          {artists.map((artist) => <a href={`/artists/${artist.id}`}>{artist.data.name}</a>)}
+        </div>
+      </details>
+      <details class="mobile-acc">
+        <summary>Stories</summary>
+        <div class="mobile-acc-content">
+          <a href="/stories">View all stories</a>
+          {latestStories.map((story) => <a href={`/stories/${story.id}`}>{story.data.title}</a>)}
+        </div>
+      </details>
+      <details class="mobile-acc">
+        <summary>Visit</summary>
+        <div class="mobile-acc-content">
+          <a href="/contact">Visit and contact <span aria-hidden="true">→</span></a>
+          <a href="/exhibitions">All exhibitions</a>
+          <span class="mobile-placeholder">{site.address}</span>
+          <span class="mobile-placeholder">{site.hoursNote}</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </details>
+    </div>
+    <nav class="mobile-quick" aria-label="More">
+      <a href="/saved">Saved</a>
+      <a href="/admin" rel="nofollow">Content manager</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,64 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArtworkCard from '../../components/ArtworkCard.astro';
+import { exhibitionStatus, formatDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const exhibitions = await getCollection('exhibitions');
+  return exhibitions.map((entry) => ({ params: { id: entry.id }, props: { exhibition: entry } }));
+}
+
+const { exhibition } = Astro.props;
+const { Content } = await render(exhibition);
+const status = exhibitionStatus(exhibition.data.start, exhibition.data.end);
+const works = (
+  await Promise.all(exhibition.data.works.map((reference) => getEntry(reference)))
+).filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+
+const statusLabel = status === 'current' ? 'Now on view' : status === 'upcoming' ? 'Coming soon' : 'Past exhibition';
+---
+
+<Base title={exhibition.data.title} description={exhibition.data.summary}>
+  <div class="container" style="padding-block:clamp(1.5rem,3vw,2.5rem)">
+    <div class="split-banner">
+      <div class="split-media">
+        <img
+          src={exhibition.data.cover}
+          alt={exhibition.data.title}
+          width="1200"
+          height="900"
+          loading="eager"
+          decoding="async"
+          data-fade
+        />
+      </div>
+      <div class="split-body">
+        <p class="eyebrow"><span class:list={['badge', { 'badge--accent': status === 'current' }]}>{statusLabel}</span></p>
+        <h1>{exhibition.data.title}</h1>
+        <p class="split-dates">{formatDate(exhibition.data.start)} – {formatDate(exhibition.data.end)}</p>
+        <p>{exhibition.data.summary}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-block:clamp(2rem,4vw,3.5rem)">
+    <div class="prose">
+      <Content />
+    </div>
+  </div>
+
+  {works.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Works in this exhibition</h2>
+          <span class="muted" style="font-size:0.85rem">{works.length} works</span>
+        </div>
+        <div class="works-masonry">
+          {works.map((work) => <ArtworkCard artwork={work} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
