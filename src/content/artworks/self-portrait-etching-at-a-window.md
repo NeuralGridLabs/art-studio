@@ -16,6 +16,7 @@ height: 1929
 credit: "Amanda S. Johnson and Marion J. Livingston Endowment and Clarence Buckingham Collection"
 source: "https://www.artic.edu/artworks/181616"
 featured: true
+heroFocus: "50% 30%"
 isNew: false
 ---
 

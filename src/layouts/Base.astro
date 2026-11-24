@@ -5,9 +5,6 @@ import siteData from '../content/site.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchDialog from '../components/SearchDialog.astro';
-import AnnouncementBar from '../components/AnnouncementBar.astro';
-import UtilityBar from '../components/UtilityBar.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PageChrome from '../components/PageChrome.astro';
 
 interface Props {
@@ -18,7 +15,7 @@ interface Props {
 const { title, description } = Astro.props;
 const site = siteData.main;
 const pageTitle = title ? `${title} | ${site.title}` : `${site.title} — ${site.tagline}`;
-const pageDescription = description ?? site.metaDescription ?? site.tagline;
+const pageDescription = description ?? site.metaDescription;
 ---
 <!doctype html>
 <html lang="en">
@@ -27,7 +24,6 @@ const pageDescription = description ?? site.metaDescription ?? site.tagline;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
       (function () {
-        document.documentElement.classList.add('js');
         try {
           var stored = localStorage.getItem('theme');
           var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -41,17 +37,11 @@ const pageDescription = description ?? site.metaDescription ?? site.tagline;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
     <ClientRouter />
-    <script is:inline>
-      try { Astro.viewTransitions.enabled = true; } catch (e) {}
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <AnnouncementBar />
-    <UtilityBar />
     <Header />
     <main id="main">
-      <Breadcrumbs />
       <slot />
     </main>
     <Footer />
@@ -59,16 +49,6 @@ const pageDescription = description ?? site.metaDescription ?? site.tagline;
     <SearchDialog />
     <script>
       import '../scripts/site';
-    </script>
-    <script is:inline>
-      document.addEventListener('astro:page-load', () => {
-        document.querySelectorAll('a[href]').forEach((link) => {
-          const href = link.getAttribute('href') || '';
-          if (!href.startsWith('http') && !href.startsWith('mailto') && !href.startsWith('#') && !link.hasAttribute('astro:transition')) {
-            link.setAttribute('astro:transition', '');
-          }
-        });
-      });
     </script>
   </body>
 </html>

@@ -15,6 +15,7 @@ height: 1265
 credit: "Kate S. Buckingham Endowment"
 source: "https://www.artic.edu/artworks/91304"
 featured: true
+heroFocus: "50% 45%"
 isNew: true
 ---
 

@@ -1,88 +1,48 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { ALPHABET, artistLetter, artistRefId, thumbFor } from '../../lib/content';
+import ArtistCard from '../../components/ArtistCard.astro';
+import { artistLetter, artistRefId } from '../../lib/content';
 
 const [artists, works] = await Promise.all([getCollection('artists'), getCollection('artworks')]);
 const worksByArtist = new Map<string, typeof works>();
 for (const work of works) {
   const id = artistRefId(work.data.artist);
-  const list = worksByArtist.get(id) ?? [];
-  list.push(work);
-  worksByArtist.set(id, list);
+  worksByArtist.set(id, [...(worksByArtist.get(id) ?? []), work]);
 }
-
 const sorted = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.name));
-const usedLetters = new Set(sorted.map((artist) => artistLetter(artist.data.name)));
-const metaFor = (artist: (typeof artists)[number]) =>
-  [artist.data.nationality, artist.data.born ? `b. ${artist.data.born}` : null, artist.data.location]
-    .filter(Boolean)
-    .join(' · ');
+const groups = new Map<string, typeof sorted>();
+for (const artist of sorted) {
+  const letter = artistLetter(artist.data.name);
+  groups.set(letter, [...(groups.get(letter) ?? []), artist]);
+}
+const letters = [...groups.keys()].sort();
 ---
 
-<Base title="Artists" description="Browse the artists in the collection by name, letter or work.">
-  <div class="container page-head section-head centered" style="border-bottom:1px solid var(--hairline);">
-    <span class="eyebrow">The people</span>
+<Base title="Artists" description="Meet the artists in the ArtFX collection.">
+  <div class="container page-head">
+    <span class="eyebrow">The makers</span>
     <h1>Artists</h1>
-    <p class="section-intro">The artists behind the collection. Search by name, jump by letter, or follow a work back to its maker.</p>
   </div>
 
-  <div class="artist-toolbar" data-artist-toolbar>
-    <div class="container">
-      <div class="artist-toolbar-row">
-        <label class="artist-search">
-          <span class="sr-only">Search artists</span>
-          <input type="search" placeholder="Search artists by name" autocomplete="off" data-artist-search />
-        </label>
-        <p class="artist-count" data-artist-count aria-live="polite">{artists.length} artists</p>
-      </div>
-      <div class="artist-letters" role="group" aria-label="Filter artists by initial">
-        <button class="chip is-active" type="button" data-artist-letter-filter="" aria-pressed="true">All</button>
-        {ALPHABET.map((letter) => (
-          usedLetters.has(letter)
-            ? <button class="chip" type="button" data-artist-letter-filter={letter} aria-pressed="false">{letter}</button>
-            : <span class="artist-letter-off" aria-hidden="true">{letter}</span>
-        ))}
-      </div>
+  <nav class="az-bar" aria-label="Jump to letter">
+    <div class="container az-inner">
+      {letters.map((letter) => (
+        <a href={`#letter-${letter === '#' ? 'other' : letter}`} data-az-link={letter}>{letter}</a>
+      ))}
     </div>
-  </div>
+  </nav>
 
-  <div class="container artist-directory-wrap" style="padding-bottom:clamp(3rem,6vw,5rem)">
-    <div class="artist-directory" data-artist-directory>
-      {sorted.map((artist) => {
-        const list = worksByArtist.get(artist.id) ?? [];
-        const cover = list[0];
-        const meta = metaFor(artist);
-        return (
-          <a
-            class="artist-row"
-            href={`/artists/${artist.id}`}
-            data-artist-row
-            data-name={artist.data.name}
-            data-letter={artistLetter(artist.data.name)}
-          >
-            <span class="artist-row-letter" aria-hidden="true">{artistLetter(artist.data.name)}</span>
-            <span class="artist-row-thumb">
-              {cover ? (
-                <img src={thumbFor(cover)} alt="" loading="lazy" decoding="async" width="160" height="160" />
-              ) : (
-                <span class="artist-row-initial" aria-hidden="true">{artistLetter(artist.data.name)}</span>
-              )}
-            </span>
-            <span class="artist-row-main">
-              <strong>{artist.data.name}</strong>
-              {meta && <span class="muted">{meta}</span>}
-            </span>
-            <span class="artist-row-count">{list.length} {list.length === 1 ? 'work' : 'works'}</span>
-            <span class="artist-row-arrow" aria-hidden="true">→</span>
-          </a>
-        );
-      })}
-    </div>
-    <div class="empty-state" data-artist-empty hidden>
-      <h2>No artists found</h2>
-      <p class="muted">Try another name or letter.</p>
-      <button class="btn" type="button" data-artist-clear>Show all artists</button>
-    </div>
+  <div class="container artists-groups" data-artists-groups>
+    {letters.map((letter) => (
+      <section class="artist-letter-group" id={`letter-${letter === '#' ? 'other' : letter}`} data-letter={letter}>
+        <h2 class="letter-heading">{letter}</h2>
+        <div class="artist-grid">
+          {(groups.get(letter) ?? []).map((artist) => (
+            <ArtistCard artist={artist} works={worksByArtist.get(artist.id) ?? []} />
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </Base>

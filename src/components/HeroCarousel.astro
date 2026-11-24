@@ -1,67 +1,123 @@
 ---
 interface Slide {
-  kind: string;
   image: string;
+  thumb: string;
   alt: string;
   title: string;
-  subtitle?: string;
-  meta?: string;
+  artist: string;
   href: string;
-  cta?: string;
+  focus: string;
+  category: string;
 }
 
 interface Props {
   slides: Slide[];
+  tagline: string;
 }
 
-const { slides } = Astro.props;
+const { slides, tagline } = Astro.props;
+const interval = 5500;
+const total = String(slides.length).padStart(2, '0');
+const nextSlide = slides[1] ?? slides[0];
 ---
-<section class="hero" data-carousel aria-roledescription="carousel" aria-label="Featured from the studio">
-  <div class="hero-viewport">
+<section
+  class="hero"
+  data-hero-root
+  data-carousel
+  data-interval={interval}
+  tabindex="0"
+  aria-roledescription="carousel"
+  aria-label="Featured artworks"
+>
+  <div class="hero-glow hero-glow--gold" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow--berry" aria-hidden="true"></div>
+
+  <div class="hero-top">
+    <span class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span> ArtFX · Online collection</span>
+    <div class="hero-top-right">
+      <div class="hero-up-next" aria-hidden="true">
+        <img src={nextSlide?.thumb ?? ''} alt="" data-hero-next-thumb width="72" height="90" />
+        <span>
+          <small>Up next</small>
+          <strong data-hero-next-title>{nextSlide?.title ?? ''}</strong>
+        </span>
+      </div>
+      <span class="hero-issue">Selected works / {total}</span>
+    </div>
+  </div>
+
+  <div class="hero-stage">
     {slides.map((slide, index) => (
       <div
         class:list={['hero-slide', { 'is-active': index === 0 }]}
         data-slide
-        aria-hidden={index === 0 ? 'false' : 'true'}
-        inert={index !== 0}
+        data-index={index}
+        data-thumb={slide.thumb}
+        data-category={slide.category}
         role="group"
         aria-roledescription="slide"
-        aria-label={`${index + 1} of ${slides.length}`}
+        aria-label={`${index + 1} of ${slides.length}: ${slide.title}`}
+        aria-hidden={index === 0 ? 'false' : 'true'}
+        inert={index !== 0}
+        style={`--focus:${slide.focus}; --hero-interval:${interval}ms`}
       >
-        <img src={slide.image} alt={slide.alt} width="1600" height="900" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" data-fade />
-        <div class="hero-caption">
-          <p class="eyebrow">{slide.kind}</p>
-          <h2>{slide.title}</h2>
-          {slide.subtitle && <p class="hero-sub">{slide.subtitle}</p>}
-          <a class="hero-cta" href={slide.href}>{slide.cta ?? 'Explore'} →</a>
+        <img class="hero-blur" src={slide.image} alt="" aria-hidden="true" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+        <img
+          class="hero-image"
+          src={slide.image}
+          alt={slide.alt}
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : 'auto'}
+          decoding="async"
+          data-hero-image
+        />
+        <div class="hero-tint" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="hero-left">
+            <p class="hero-wordmark">ArtFX</p>
+            <p class="hero-tagline">{tagline}</p>
+          </div>
+          <div class="hero-work">
+            <span class="hero-work-label">Now viewing</span>
+            <p class="hero-work-title">{slide.title}</p>
+            <p class="hero-work-artist">{slide.artist}</p>
+            <a class="hero-link" href={slide.href}>View work <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     ))}
   </div>
 
-  <div class="hero-dots" role="group" aria-label="Choose slide">
-    {slides.map((slide, index) => (
-      <button
-        class:list={['hero-dot', { 'is-active': index === 0 }]}
-        type="button"
-        data-carousel-dot={index}
-        aria-label={`Go to slide ${index + 1}: ${slide.title}`}
-        aria-current={index === 0 ? 'true' : undefined}
-      ></button>
-    ))}
+  <div class="hero-rail" aria-hidden="true">
+    <span>Scroll to explore</span>
+    <span class="hero-rail-line"></span>
   </div>
 
   <div class="hero-controls">
-    <button class="hero-btn" type="button" data-carousel-prev aria-label="Previous slide">
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 5 8 12l7 7"/></svg>
-    </button>
-    <button class="hero-btn hero-pause" type="button" data-carousel-pause aria-pressed="false" aria-label="Pause slideshow">
-      <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="7" y="5" width="3.5" height="14"/><rect x="13.5" y="5" width="3.5" height="14"/></svg>
-      <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" hidden><path d="M8 5v14l11-7z"/></svg>
-      <span>Pause</span>
-    </button>
-    <button class="hero-btn" type="button" data-carousel-next aria-label="Next slide">
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m9 5 7 7-7 7"/></svg>
-    </button>
+    <div class="hero-progress" role="group" aria-label="Choose artwork">
+      {slides.map((slide, index) => (
+        <button
+          class:list={['hero-bar', { 'is-active': index === 0 }]}
+          type="button"
+          data-hero-bar={index}
+          aria-label={`Show artwork ${index + 1}: ${slide.title}`}
+          aria-current={index === 0 ? 'true' : undefined}
+        >
+          <span data-hero-bar-fill></span>
+        </button>
+      ))}
+    </div>
+    <div class="hero-buttons">
+      <button class="hero-btn" type="button" data-carousel-prev aria-label="Previous artwork">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5 8 12l7 7"/></svg>
+      </button>
+      <button class="hero-btn hero-pause" type="button" data-carousel-pause aria-pressed="false" aria-label="Pause slideshow">
+        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="7" y="5" width="3.5" height="14"/><rect x="13.5" y="5" width="3.5" height="14"/></svg>
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" hidden><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="hero-btn" type="button" data-carousel-next aria-label="Next artwork">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
   </div>
 </section>

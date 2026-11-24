@@ -16,6 +16,7 @@ height: 1088
 credit: "Robert Allerton Endowment"
 source: "https://www.artic.edu/artworks/2102"
 featured: true
+heroFocus: "50% 45%"
 isNew: false
 ---
 

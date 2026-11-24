@@ -1,104 +1,108 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import siteData from '../content/site.json';
 
 const site = siteData.main;
-const intro = site.about.split(/\n{2,}/).filter(Boolean)[0] ?? site.about;
-const disciplines = site.disciplines ?? [];
-const mapQuery = site.address.replace(/^TO CONFIRM\s*[—–-]\s*/i, '').trim();
-const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+const works = await getCollection('artworks');
+const images = works.filter((work) => work.data.featured).slice(0, 3);
+
+const approach = [
+  {
+    number: '01',
+    title: 'Illustration & visual worlds',
+    copy: 'Original illustration, icon systems, characters and environments for publications, campaigns, animation and digital use.',
+  },
+  {
+    number: '02',
+    title: 'Exhibitions & curation',
+    copy: 'Concept to installation: research, image selection, sequencing, captions, identity, printing and documentation.',
+  },
+  {
+    number: '03',
+    title: 'Art direction',
+    copy: 'One visual language — idea, colour, typography, illustration, photography, composition and production guidance.',
+  },
+  {
+    number: '04',
+    title: 'Motion & character',
+    copy: '2D animation, line animation, explainers and short films, from script and storyboard to subtitles and final cuts.',
+  },
+  {
+    number: '05',
+    title: 'Photography & archives',
+    copy: 'Editorial photography and careful review of existing image archives into exhibitions, books and digital collections.',
+  },
+];
+
 ---
 
-<Base title="About" description="About the Art Studio at GraFX in Lalitpur, Nepal.">
-  <div class="container page-head section-head centered" style="border-bottom:1px solid var(--hairline);">
-    <span class="eyebrow">The studio · Lalitpur</span>
-    <h1>About the studio</h1>
-    <p class="section-intro">{site.metaDescription}</p>
-  </div>
-
-  <section class="section about-intro">
-    <div class="studio-container">
-      <div class="section-head centered">
-        <span class="eyebrow">01 / Looking longer, by design</span>
-        <h2>A place where art and public life meet</h2>
+<Base title="About" description={site.about}>
+  <section class="about-hero">
+    <div class="container about-hero-inner">
+      <div class="about-hero-copy">
+        <span class="eyebrow eyebrow--gold">About the studio</span>
+        <h1>Art is the centre of <em>our practice.</em></h1>
+        <p class="about-lead">Research can explain what is happening. Policy can define what should happen. Art helps people see why it matters.</p>
       </div>
-      <div class="grid12 about-feature">
-        <div class="col-span-6">
-          <div class="frame oak" style="border-width: 8px;">
-            <img
-              src="/uploads/interior-of-saint-peter-s-rome.webp"
-              alt="Interior of Saint Peter's, Rome"
-              width="1200"
-              height="900"
-              loading="lazy"
-              decoding="async"
-              data-fade
-            />
-            <div class="spotlight" aria-hidden="true"></div>
-          </div>
-          <p class="frame-label"><em>A room for looking</em><br /><span class="muted">The studio · Lalitpur, Nepal</span></p>
-        </div>
-        <div class="col-span-6 about-copy">
-          <p class="drop-cap" style="font-size:1.02rem; line-height:1.7;">{intro}</p>
-          <div class="detail-actions" style="margin-top:1.5rem; justify-content:center;">
-            <a class="btn" href="/contact">Plan a visit</a>
-            <a class="btn btn--ghost" href="/works">See the work</a>
-          </div>
-        </div>
+      <div class="about-hero-art" aria-hidden="true">
+        {images.map((work, index) => (
+          <a
+            class:list={['about-hero-art-piece', `about-hero-art-piece--${index + 1}`]}
+            href={`/artworks/${work.id}`}
+            aria-hidden={index === 0 ? undefined : 'true'}
+            tabindex={index === 0 ? undefined : -1}
+          >
+            <img src={work.data.image} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" width="900" height="1125" />
+          </a>
+        ))}
+        <span class="about-hero-stamp">Visual stories · Nepal</span>
       </div>
     </div>
   </section>
 
-  <section class="section warm-room">
-    <div class="studio-container">
-      <div class="section-head centered">
-        <span class="eyebrow">02 / How we work</span>
-        <h2>Five ways in</h2>
-        <p class="section-intro">Each discipline is its own room. Together they make the studio.</p>
+  <section class="section about-story">
+    <div class="container about-story-grid">
+      <div>
+        <span class="eyebrow">Who we are</span>
+        <h2>An art and visual communication studio.</h2>
       </div>
-      <div class="note-grid">
-        {disciplines.map((discipline, index) => (
-          <article class="note-card">
-            <div class="note-head">
-              <span class="note-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <h3>{discipline.name}</h3>
-            </div>
-            <p>{discipline.description}</p>
-            {discipline.preview && (
-              <div class="note-preview">
-                <div class="frame white">
-                  <img src={discipline.preview} alt="" loading="lazy" decoding="async" width="400" height="300" />
-                </div>
-              </div>
-            )}
+      <div class="about-story-copy">
+        <p>ArtFX is an art and visual communication studio based in Lalitpur, Nepal. Our artists, designers, editors, animators and filmmakers turn research, public information and human stories into illustration, films, publications, identities and exhibitions.</p>
+        <p>We work across illustration, drawing, character design, visual development, photography, motion, publication and space. We do not begin with a fixed house style. We study the subject and develop a visual language that belongs to it.</p>
+        <p>Our illustrators sit with health specialists. Our designers find structure inside long reports. Our photographers and filmmakers notice the individual person in front of the camera. This collaboration gives the studio its character.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head centered">
+        <span class="eyebrow eyebrow--gold">Art & practice</span>
+        <h2>What the studio does</h2>
+        <p class="section-note">A visual language built for the subject, the audience and the place the work will live.</p>
+      </div>
+      <div class="about-approach">
+        {approach.map((item) => (
+          <article class="approach-card">
+            <span>{item.number}</span>
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section cool-room">
-    <div class="studio-container">
-      <div class="section-head centered">
-        <span class="eyebrow">03 / Visit</span>
-        <h2>Come and see the work</h2>
+  <section class="section about-next">
+    <div class="container about-next-inner">
+      <div>
+        <span class="eyebrow">What comes next</span>
+        <h2>More original art, more artists, wider audiences.</h2>
       </div>
-      <div class="about-visit">
-        <article class="visit-card">
-          <span class="eyebrow">Find us</span>
-          <h3>{site.address}</h3>
-          <a class="section-link" href={directions} target="_blank" rel="noopener">Directions <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="visit-card">
-          <span class="eyebrow">Hours</span>
-          <h3>{site.hoursNote}</h3>
-          <a class="section-link" href="/contact">Plan a visit <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="visit-card visit-card--accent">
-          <span class="eyebrow">Contact</span>
-          <h3><a href={`mailto:${site.email}`}>{site.email}</a></h3>
-          <a class="section-link" href="/exhibitions">What is on <span aria-hidden="true">→</span></a>
-        </article>
+      <div>
+        <p>The studio welcomes cultural projects, independent exhibitions, commissioned illustration, artist collaborations, visual research and work with institutions that want to support contemporary art in Nepal.</p>
+        <a class="btn" href="/contact">Start a conversation <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

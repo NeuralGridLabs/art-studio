@@ -16,6 +16,7 @@ height: 1217
 credit: "Elizabeth Hammond Stickney Collection"
 source: "https://www.artic.edu/artworks/27"
 featured: true
+heroFocus: "50% 45%"
 isNew: false
 ---
 

@@ -15,6 +15,7 @@ height: 600
 credit: "Gift of Mrs. Carlo Foa, 1946"
 source: "https://www.metmuseum.org/art/collection/search/53577"
 featured: true
+heroFocus: "50% 50%"
 isNew: false
 ---
 

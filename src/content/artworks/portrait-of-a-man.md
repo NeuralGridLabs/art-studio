@@ -16,6 +16,7 @@ height: 2338
 credit: "Marquand Collection, Gift of Henry G. Marquand, 1889"
 source: "https://www.metmuseum.org/art/collection/search/436254"
 featured: true
+heroFocus: "50% 25%"
 isNew: false
 ---
 

@@ -8,26 +8,24 @@ interface Props {
 }
 
 const { artist, works } = Astro.props;
-const previews = works.slice(0, 3);
-const meta = [artist.data.nationality, artist.data.born ? `b. ${artist.data.born}` : null, artist.data.location]
-  .filter(Boolean)
-  .join(' · ');
+const previews = works.slice(0, 4);
 ---
-<div class="artist-card" data-artist-card data-slug={artist.id} data-name={artist.data.name}>
-  <a class="artist-thumbs" href={`/artists/${artist.id}`} aria-label={`View ${artist.data.name}`}>
-    {previews.map((work) => (
-      <img
-        src={thumbFor(work)}
-        alt={work.data.alt ?? work.data.title}
-        width={work.data.width}
-        height={work.data.height}
-        loading="lazy"
-        decoding="async"
-        data-fade
-      />
-    ))}
-    {previews.length === 0 && <span class="muted">No works yet</span>}
-  </a>
-  <h3><a href={`/artists/${artist.id}`}>{artist.data.name}</a></h3>
-  {meta && <p class="artist-meta">{meta}</p>}
-</div>
+<a class="artist-card" href={`/artists/${artist.id}`} data-artist-card data-slug={artist.id} data-name={artist.data.name}>
+  <span class="artist-media">
+    {artist.data.photo ? (
+      <img src={artist.data.photo} alt="" loading="lazy" decoding="async" width="600" height="750" />
+    ) : previews.length > 0 ? (
+      <span class="artist-collage">
+        {previews.map((work) => (
+          <img src={thumbFor(work)} alt="" loading="lazy" decoding="async" width="300" height="375" />
+        ))}
+      </span>
+    ) : (
+      <span class="artist-initial" aria-hidden="true">{artist.data.name.charAt(0)}</span>
+    )}
+  </span>
+  <span class="artist-card-info">
+    <strong>{artist.data.name}</strong>
+    <span class="muted">{works.length} {works.length === 1 ? 'work' : 'works'}</span>
+  </span>
+</a>

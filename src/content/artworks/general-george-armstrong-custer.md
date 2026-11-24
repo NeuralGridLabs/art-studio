@@ -16,6 +16,7 @@ height: 2580
 credit: "Gift of Harold Allen"
 source: "https://www.artic.edu/artworks/31707"
 featured: true
+heroFocus: "50% 22%"
 isNew: true
 ---
 

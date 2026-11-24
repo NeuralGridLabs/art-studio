@@ -16,6 +16,7 @@ height: 1278
 credit: "Helen Birch Bartlett Memorial Collection"
 source: "https://www.artic.edu/artworks/27984"
 featured: true
+heroFocus: "50% 38%"
 isNew: false
 ---
 

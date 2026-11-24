@@ -27,6 +27,21 @@ const artists = defineCollection({
   }),
 });
 
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    client: z.string(),
+    year: z.string(),
+    discipline: z.string(),
+    image: z.string(),
+    thumb: z.string().optional(),
+    alt: z.string().optional(),
+    summary: z.string(),
+    featured: z.boolean().default(false),
+  }),
+});
+
 const artworks = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/artworks' }),
   schema: z.object({
@@ -48,55 +63,8 @@ const artworks = defineCollection({
     source: z.string().optional(),
     featured: z.boolean().default(false),
     isNew: z.boolean().default(false),
+    heroFocus: z.string().default('50% 50%'),
   }),
-});
-
-const exhibitions = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/exhibitions' }),
-  schema: z.object({
-    title: z.string(),
-    start: z.coerce.date(),
-    end: z.coerce.date(),
-    summary: z.string(),
-    cover: z.string(),
-    works: z.array(reference('artworks')).default([]),
-  }),
-});
-
-const stories = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    author: z.string(),
-    cover: z.string(),
-    excerpt: z.string(),
-    body: z.string().optional(),
-  }),
-});
-
-const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
-  schema: z.object({
-    title: z.string(),
-    client: z.string(),
-    year: z.number(),
-    status: z.enum(['completed', 'current']).default('completed'),
-    cover: z.string(),
-    body: z.string(),
-  }),
-});
-
-const discipline = z.object({
-  name: z.string(),
-  description: z.string(),
-  preview: z.string().optional(),
-});
-
-const openingHour = z.object({
-  day: z.string(),
-  open: z.string(),
-  close: z.string(),
 });
 
 const site = defineCollection({
@@ -105,24 +73,11 @@ const site = defineCollection({
     title: z.string(),
     tagline: z.string(),
     about: z.string(),
-    contactStart: z.string(),
     metaDescription: z.string(),
-    address: z.string(),
-    phone: z.string().default('TO CONFIRM'),
-    hoursNote: z.string().default('TO CONFIRM'),
-    hours: z.array(openingHour).default([]),
-    announcement: z
-      .object({
-        text: z.string(),
-        href: z.string(),
-        label: z.string().default('Find out more'),
-      })
-      .optional(),
     email: z.string(),
     website: z.string(),
     instagram: z.string(),
-    disciplines: z.array(discipline).default([]),
   }),
 });
 
-export const collections = { artists, artworks, exhibitions, stories, projects, site };
+export const collections = { artists, artworks, projects, site };

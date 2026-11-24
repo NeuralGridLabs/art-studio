@@ -7,27 +7,8 @@ media_folder: public/uploads
 public_folder: /uploads
 
 collections:
-  - name: projects
-    label: Projects
-    folder: src/content/projects
-    create: true
-    extension: md
-    format: frontmatter
-    slug: "{{slug}}"
-    fields:
-      - { label: Title, name: title, widget: string }
-      - { label: Client, name: client, widget: string }
-      - { label: Year, name: year, widget: number, value_type: int, required: true }
-      - label: Status
-        name: status
-        widget: select
-        options: [completed, current]
-        default: completed
-      - { label: Cover image, name: cover, widget: image, required: true }
-      - { label: Body, name: body, widget: markdown }
-
   - name: artworks
-    label: Artworks (Gallery)
+    label: Artworks
     folder: src/content/artworks
     create: true
     extension: md
@@ -60,18 +41,19 @@ collections:
         name: subject
         widget: select
         options: [Landscape, Cityscape, Seascape, Interior, Portrait, Abstract]
-      - label: Colours
-        name: colors
-        widget: list
-        required: false
-        default: []
-        hint: Hex values, e.g. #2438c9
+      - { label: Colours, name: colors, widget: list, required: false, default: [] }
       - { label: Image width (px), name: width, widget: number, value_type: int }
       - { label: Image height (px), name: height, widget: number, value_type: int }
       - { label: Credit, name: credit, widget: string }
       - { label: Source URL, name: source, widget: string, required: false }
-      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Featured in hero, name: featured, widget: boolean, default: false }
       - { label: New, name: isNew, widget: boolean, default: false }
+      - label: Hero focus (e.g. 50% 35%)
+        name: heroFocus
+        widget: string
+        required: false
+        default: "50% 50%"
+        hint: Focal point used when the artwork fills the hero stage.
       - { label: Description, name: body, widget: markdown }
 
   - name: artists
@@ -89,43 +71,24 @@ collections:
       - { label: Born, name: born, widget: string, required: false }
       - { label: Biography, name: body, widget: markdown }
 
-  - name: exhibitions
-    label: Exhibitions
-    folder: src/content/exhibitions
+  - name: projects
+    label: Projects
+    folder: src/content/projects
     create: true
     extension: md
     format: frontmatter
     slug: "{{slug}}"
     fields:
       - { label: Title, name: title, widget: string }
-      - { label: Start date, name: start, widget: datetime, type: date, format: YYYY-MM-DD }
-      - { label: End date, name: end, widget: datetime, type: date, format: YYYY-MM-DD }
-      - { label: Summary, name: summary, widget: text }
-      - { label: Cover image, name: cover, widget: image }
-      - label: Works
-        name: works
-        widget: relation
-        collection: artworks
-        multiple: true
-        search_fields: [title]
-        value_field: "{{slug}}"
-        display_fields: [title]
-      - { label: Text, name: body, widget: markdown }
-
-  - name: stories
-    label: Stories
-    folder: src/content/stories
-    create: true
-    extension: md
-    format: frontmatter
-    slug: "{{slug}}"
-    fields:
-      - { label: Title, name: title, widget: string }
-      - { label: Date, name: date, widget: datetime, type: date, format: YYYY-MM-DD }
-      - { label: Author, name: author, widget: string }
-      - { label: Cover image, name: cover, widget: image }
-      - { label: Excerpt, name: excerpt, widget: text }
-      - { label: Body, name: body, widget: markdown }
+      - { label: Client, name: client, widget: string }
+      - { label: Date / year, name: year, widget: string }
+      - { label: Discipline, name: discipline, widget: string }
+      - { label: Image, name: image, widget: image }
+      - { label: Thumbnail, name: thumb, widget: image, required: false }
+      - { label: Alt text, name: alt, widget: string, required: false }
+      - { label: Short summary, name: summary, widget: text }
+      - { label: Featured on home, name: featured, widget: boolean, default: false }
+      - { label: Description, name: body, widget: markdown }
 
   - name: site
     label: Site settings
@@ -142,17 +105,8 @@ collections:
               - { label: ID, name: id, widget: hidden, default: main }
               - { label: Title, name: title, widget: string }
               - { label: Tagline, name: tagline, widget: string }
-              - { label: About (50 words), name: about, widget: text }
-              - { label: Contact intro, name: contactStart, widget: text }
-              - { label: Meta description (25 words), name: metaDescription, widget: text }
-              - { label: Address, name: address, widget: text }
+              - { label: About (2-3 sentences), name: about, widget: text }
+              - { label: Meta description, name: metaDescription, widget: text }
               - { label: Email, name: email, widget: string }
               - { label: Website, name: website, widget: string }
               - { label: Instagram, name: instagram, widget: string }
-              - label: Disciplines
-                name: disciplines
-                widget: list
-                fields:
-                  - { label: Name, name: name, widget: string }
-                  - { label: Description, name: description, widget: text }
-                  - { label: Preview image, name: preview, widget: image, required: false }

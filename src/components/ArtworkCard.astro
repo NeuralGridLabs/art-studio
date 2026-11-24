@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { getEntry } from 'astro:content';
-import { thumbFor } from '../lib/content';
+import { artistRefId, thumbFor } from '../lib/content';
 
 interface Props {
   artwork: CollectionEntry<'artworks'>;
@@ -10,41 +10,42 @@ interface Props {
 
 const { artwork, order = 0 } = Astro.props;
 const artist = await getEntry(artwork.data.artist);
-const colors = artwork.data.colors.map((c) => c.replace('#', '').toLowerCase()).join(' ');
-const yearText = artwork.data.year ? String(artwork.data.year) : '';
+const colors = artwork.data.colors.map((color) => color.replace('#', '').toLowerCase()).join(' ');
+const artistId = artistRefId(artwork.data.artist);
 ---
 <article
-  class="work-card frame-settle"
+  class="work-card"
   data-work-card
   data-slug={artwork.id}
   data-order={order}
   data-category={artwork.data.category}
-  data-mood={artwork.data.mood}
-  data-subject={artwork.data.subject}
+  data-artist={artistId}
+  data-artist-name={artist?.data.name ?? ''}
+  data-medium={artwork.data.medium}
+  data-year={artwork.data.year ?? ''}
   data-colors={colors}
-  data-artist={artist?.data.name ?? ''}
-  data-year={yearText}
   data-title={artwork.data.title}
-  data-new={artwork.data.isNew ? 'true' : 'false'}
 >
   <a class="work-media" href={`/artworks/${artwork.id}`} aria-label={`View ${artwork.data.title}`}>
-    <div class="frame oak" style="border-width: 7px; margin: 0.5rem;">
-      <img
-        src={thumbFor(artwork)}
-        alt={artwork.data.alt ?? artwork.data.title}
-        width={artwork.data.width}
-        height={artwork.data.height}
-        loading="lazy"
-        decoding="async"
-        data-fade
-        transition:name={`work-image-${artwork.id}`}
-      />
-      <div class="spotlight" aria-hidden="true"></div>
-    </div>
-    <div class="work-view-cue"><span class="view-cue-text">View</span></div>
+    <img
+      src={thumbFor(artwork)}
+      alt={artwork.data.alt ?? artwork.data.title}
+      width={artwork.data.width}
+      height={artwork.data.height}
+      loading="lazy"
+      decoding="async"
+      data-fade
+      transition:name={`work-image-${artwork.id}`}
+    />
+    <span class="work-overlay" aria-hidden="true">
+      <span class="overlay-meta">{artwork.data.category}{artwork.data.year ? ` · ${artwork.data.year}` : ''}</span>
+      <span class="overlay-artist">{artist?.data.name ?? 'Artist'}</span>
+      <span class="overlay-title">{artwork.data.title}</span>
+      <span class="overlay-view">View work →</span>
+    </span>
   </a>
   <button
-    class="save-btn"
+    class="heart-btn"
     type="button"
     data-save-work={artwork.id}
     data-title={artwork.data.title}
@@ -53,11 +54,8 @@ const yearText = artwork.data.year ? String(artwork.data.year) : '';
   >
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg>
   </button>
-  <div class="work-info">
-    <p class="work-artist">
-      {artist ? <a href={`/artists/${artist.id}`}>{artist.data.name}</a> : 'Unknown artist'}
-    </p>
-    <h3 class="work-title"><a href={`/artworks/${artwork.id}`}><em>{artwork.data.title}</em></a></h3>
-    <p class="wall-label-inline">{artwork.data.year ? `${artwork.data.year} · ` : ''}{artwork.data.medium} · {artwork.data.dimensions}</p>
+  <div class="work-caption">
+    <span class="work-caption-title">{artwork.data.title}</span>
+    <span class="work-caption-artist">{artist?.data.name ?? 'Artist'}</span>
   </div>
 </article>
