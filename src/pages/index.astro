@@ -6,6 +6,7 @@ import ArtworkCard from '../components/ArtworkCard.astro';
 import ArtistCard from '../components/ArtistCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import siteData from '../content/site.json';
+import heroData from '../content/hero.json';
 import { artistRefId, thumbFor } from '../lib/content';
 
 const site = siteData.main;
@@ -21,21 +22,20 @@ for (const work of works) {
   worksByArtist.set(id, [...(worksByArtist.get(id) ?? []), work]);
 }
 
-const heroPool = works.filter((work) => work.data.category === 'Painting');
-const heroWorks = (heroPool.length ? heroPool : works.filter((work) => work.data.featured))
-  .sort((a, b) => a.data.title.localeCompare(b.data.title))
-  .slice(0, 8);
-const slides = heroWorks
-  .map((work) => ({
-    image: work.data.image,
-    thumb: thumbFor(work),
-    alt: work.data.alt ?? work.data.title,
-    title: work.data.title,
-    artist: artistNames.get(artistRefId(work.data.artist)) ?? '',
-    href: `/artworks/${work.id}`,
-    focus: work.data.heroFocus,
-    category: work.data.category,
-  }));
+const slides = heroData.slides.map((slide) => {
+  const imageBase = slide.image ? `/uploads/hero/desktop/${slide.image}.webp` : '';
+  const mobileBase = slide.image ? `/uploads/hero/mobile/${slide.image}.webp` : '';
+  return {
+    image: slide.image ?? '',
+    desktopImage: slide.desktopImage || imageBase,
+    mobileImage: slide.mobileImage || mobileBase,
+    alt: slide.alt,
+    title: slide.title,
+    subtitle: slide.subtitle ?? '',
+    href: slide.link ?? '/works/',
+    linkLabel: slide.linkLabel ?? 'View works',
+  };
+});
 
 const featured = works.filter((work) => work.data.featured).slice(0, 8);
 const categoryCounts = new Map<string, number>();

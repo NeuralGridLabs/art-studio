@@ -230,6 +230,7 @@ function setupHero(on: (...args: any[]) => void) {
   const pause = $<HTMLButtonElement>('[data-carousel-pause]', hero);
   const nextThumb = $<HTMLImageElement>('[data-hero-next-thumb]', hero);
   const nextTitle = $<HTMLElement>('[data-hero-next-title]', hero);
+  const live = $<HTMLElement>('[data-hero-live]', hero);
   const interval = Number(hero.dataset.interval ?? 6000);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let index = 0;
@@ -241,10 +242,14 @@ function setupHero(on: (...args: any[]) => void) {
   let touchX = 0;
 
   const preload = (position: number) => {
-    const image = $<HTMLImageElement>('[data-hero-image]', slides[position]);
-    if (image && image.src) {
+    const slide = slides[position];
+    const image = $<HTMLImageElement>('[data-hero-image]', slide);
+    if (!slide || !image) return;
+    const source = $<HTMLSourceElement>('source', slide);
+    const href = window.matchMedia('(max-width: 768px)').matches ? (source?.srcset || image.currentSrc || image.src) : (image.currentSrc || image.src);
+    if (href) {
       const preloadImage = new Image();
-      preloadImage.src = image.src;
+      preloadImage.src = href;
     }
   };
 
@@ -269,9 +274,11 @@ function setupHero(on: (...args: any[]) => void) {
     const upcoming = slides[(index + 1) % slides.length];
     preload((index + 1) % slides.length);
     if (nextThumb && upcoming) nextThumb.src = upcoming.dataset.thumb ?? '';
+    const title = slides[index]?.dataset.title ?? slides[index]?.querySelector('.hero-work-title')?.textContent ?? '';
     if (nextTitle) {
-      nextTitle.textContent = upcoming?.querySelector('.hero-work-title')?.textContent ?? '';
+      nextTitle.textContent = upcoming?.dataset.title ?? upcoming?.querySelector('.hero-work-title')?.textContent ?? '';
     }
+    if (live) live.textContent = `Slide ${index + 1} of ${slides.length}: ${title}`;
   };
 
   const setPaused = (value: boolean) => {

@@ -1,13 +1,13 @@
 ---
 interface Slide {
   image: string;
-  thumb: string;
+  desktopImage: string;
+  mobileImage: string;
   alt: string;
   title: string;
-  artist: string;
+  subtitle: string;
   href: string;
-  focus: string;
-  category: string;
+  linkLabel: string;
 }
 
 interface Props {
@@ -27,16 +27,16 @@ const nextSlide = slides[1] ?? slides[0];
   data-interval={interval}
   tabindex="0"
   aria-roledescription="carousel"
-  aria-label="Featured artworks"
+  aria-label="Featured exhibitions"
 >
   <div class="hero-glow hero-glow--gold" aria-hidden="true"></div>
   <div class="hero-glow hero-glow--berry" aria-hidden="true"></div>
 
   <div class="hero-top">
-    <span class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span> ArtFX · Online collection</span>
+    <span class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span> ArtFX A� Online collection</span>
     <div class="hero-top-right">
       <div class="hero-up-next" aria-hidden="true">
-        <img src={nextSlide?.thumb ?? ''} alt="" data-hero-next-thumb width="72" height="90" />
+        <img src={nextSlide?.mobileImage ?? ''} alt="" data-hero-next-thumb width="72" height="90" />
         <span>
           <small>Up next</small>
           <strong data-hero-next-title>{nextSlide?.title ?? ''}</strong>
@@ -46,31 +46,52 @@ const nextSlide = slides[1] ?? slides[0];
     </div>
   </div>
 
+  <p class="sr-only" aria-live="polite" aria-atomic="true" data-hero-live>
+    {slides[0] ? `Slide 1 of ${slides.length}: ${slides[0].title}` : ''}
+  </p>
+
   <div class="hero-stage">
     {slides.map((slide, index) => (
       <div
         class:list={['hero-slide', { 'is-active': index === 0 }]}
         data-slide
         data-index={index}
-        data-thumb={slide.thumb}
-        data-category={slide.category}
+        data-thumb={slide.mobileImage}
+        data-title={slide.title}
         role="group"
         aria-roledescription="slide"
         aria-label={`${index + 1} of ${slides.length}: ${slide.title}`}
         aria-hidden={index === 0 ? 'false' : 'true'}
         inert={index !== 0}
-        style={`--focus:${slide.focus}; --hero-interval:${interval}ms`}
+        style={`--focus:50% 50%; --hero-interval:${interval}ms`}
       >
-        <img class="hero-blur" src={slide.image} alt="" aria-hidden="true" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-        <img
-          class="hero-image"
-          src={slide.image}
-          alt={slide.alt}
-          loading={index === 0 ? 'eager' : 'lazy'}
-          fetchpriority={index === 0 ? 'high' : 'auto'}
-          decoding="async"
-          data-hero-image
-        />
+        <picture class="hero-picture">
+          <source media="(max-width: 768px)" srcset={slide.mobileImage} />
+          <img
+            class="hero-blur"
+            src={slide.desktopImage}
+            alt=""
+            aria-hidden="true"
+            width="2400"
+            height="1350"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </picture>
+        <picture class="hero-picture">
+          <source media="(max-width: 768px)" srcset={slide.mobileImage} />
+          <img
+            class="hero-image"
+            src={slide.desktopImage}
+            alt={slide.alt}
+            width="2400"
+            height="1350"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchpriority={index === 0 ? 'high' : 'auto'}
+            decoding="async"
+            data-hero-image
+          />
+        </picture>
         <div class="hero-tint" aria-hidden="true"></div>
         <div class="hero-copy">
           <div class="hero-left">
@@ -80,8 +101,8 @@ const nextSlide = slides[1] ?? slides[0];
           <div class="hero-work">
             <span class="hero-work-label">Now viewing</span>
             <p class="hero-work-title">{slide.title}</p>
-            <p class="hero-work-artist">{slide.artist}</p>
-            <a class="hero-link" href={slide.href}>View work <span aria-hidden="true">→</span></a>
+            {slide.subtitle && <p class="hero-work-artist">{slide.subtitle}</p>}
+            <a class="hero-link" href={slide.href}>{slide.linkLabel} <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
