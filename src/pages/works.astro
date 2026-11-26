@@ -2,16 +2,29 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ArtworkCard from '../components/ArtworkCard.astro';
-import { artistRefId } from '../lib/content';
+import { artistRefId, seriesRefId, sortSeriesWorks } from '../lib/content';
 
-const [works, artists] = await Promise.all([getCollection('artworks'), getCollection('artists')]);
-const categories = [...new Set(works.map((work) => work.data.category))].sort();
-const mediums = [...new Set(works.map((work) => work.data.medium))].sort();
+const [works, artists, seriesList] = await Promise.all([
+  getCollection('artworks'),
+  getCollection('artists'),
+  getCollection('series'),
+]);
+const categories = [...new Set(works.map((work) => work.data.category).filter((value): value is string => Boolean(value)))].sort();
+const mediums = [...new Set(works.map((work) => work.data.medium).filter((value): value is string => Boolean(value)))].sort();
 const years = [...new Set(works.map((work) => work.data.year).filter((year): year is number => Boolean(year)))].sort((a, b) => a - b);
 const artistOptions = [...artists]
   .filter((artist) => works.some((work) => artistRefId(work.data.artist) === artist.id))
   .sort((a, b) => a.data.name.localeCompare(b.data.name));
-const ordered = [...works].sort((a, b) => a.data.title.localeCompare(b.data.title));
+const seriesWorks = seriesList
+  .sort((a, b) => a.data.title.localeCompare(b.data.title))
+  .flatMap((series) => sortSeriesWorks(works.filter((work) => seriesRefId(work.data.series) === series.id)));
+const seriesIds = new Set(seriesWorks.map((work) => work.id));
+const ordered = [
+  ...seriesWorks,
+  ...works
+    .filter((work) => !seriesIds.has(work.id))
+    .sort((a, b) => a.data.title.localeCompare(b.data.title)),
+];
 ---
 
 <Base title="Works" description="Browse the ArtFX collection by category, artist, medium and year.">

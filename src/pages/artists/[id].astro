@@ -2,7 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArtworkCard from '../../components/ArtworkCard.astro';
-import { artistRefId, thumbFor } from '../../lib/content';
+import { artistRefId, seriesRefId, sortSeriesWorks, thumbFor } from '../../lib/content';
 
 export async function getStaticPaths() {
   const artists = await getCollection('artists');
@@ -12,17 +12,19 @@ export async function getStaticPaths() {
 const { id } = Astro.params;
 const artist = await getEntry('artists', id!);
 if (!artist) return Astro.redirect('/artists');
-const works = await getCollection('artworks');
+const [works, allSeries] = await Promise.all([getCollection('artworks'), getCollection('series')]);
 const artistWorks = works
   .filter((work) => artistRefId(work.data.artist) === artist.id)
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
 const previews = artistWorks.slice(0, 4);
-const bio = (artist.body ?? '')
-  .replace(/\s+/g, ' ')
-  .trim()
-  .split(/(?<=[.!?])\s+/)
-  .slice(0, 3)
-  .join(' ');
+const artistSeries = allSeries
+  .filter((item) => seriesRefId(item.data.artist) === artist.id)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+const seriesPreviews = artistSeries.map((item) => ({
+  series: item,
+  works: sortSeriesWorks(works.filter((work) => seriesRefId(work.data.series) === item.id)).slice(0, 3),
+}));
+const bio = (artist.body ?? '').replace(/\s+/g, ' ').trim();
 ---
 
 <Base title={artist.data.name} description={`${artist.data.name} — artist in the ArtFX collection.`}>
@@ -53,6 +55,28 @@ const bio = (artist.body ?? '')
         {bio && <p class="artist-bio">{bio}</p>}
       </div>
     </div>
+
+    {seriesPreviews.length > 0 && (
+      <div class="container artist-series-section">
+        <div class="section-head centered">
+          <span class="eyebrow">Series</span>
+          <h2>Series</h2>
+        </div>
+        <div class="artist-series-grid">
+          {seriesPreviews.map(({ series, works }) => (
+            <a class="artist-series-card" href={`/series/${series.id}`}>
+              <span class="artist-series-thumbs">
+                {works.map((work) => (
+                  <img src={thumbFor(work)} alt={work.data.alt ?? work.data.title} loading="lazy" decoding="async" width="300" height="240" />
+                ))}
+              </span>
+              <strong>{series.data.title}</strong>
+              <span>{works.length} {works.length === 1 ? 'work' : 'works'} →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
 
     <div class="container">
       <div class="section-head centered">

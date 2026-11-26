@@ -3,7 +3,7 @@ import { getCollection, getEntry, render, type CollectionEntry } from 'astro:con
 import Base from '../../layouts/Base.astro';
 import ArtworkCard from '../../components/ArtworkCard.astro';
 import Lightbox from '../../components/Lightbox.astro';
-import { artistRefId, sourceLabel } from '../../lib/content';
+import { artistRefId, firstSentences, seriesRefId, sortSeriesWorks, sourceLabel, thumbFor } from '../../lib/content';
 
 export async function getStaticPaths() {
   const works = await getCollection('artworks');
@@ -31,21 +31,44 @@ const { Content } = await render(work);
 const artist = await getEntry(work.data.artist);
 const artistId = artistRefId(work.data.artist);
 const allWorks = await getCollection('artworks');
+const series = work.data.series ? await getEntry(work.data.series) : undefined;
+const seriesId = seriesRefId(work.data.series);
+const seriesWorks = series
+  ? sortSeriesWorks(allWorks.filter((item) => seriesRefId(item.data.series) === series.id))
+  : [];
+const seriesIndex = seriesWorks.findIndex((item) => item.id === work.id);
+const seriesPrev = seriesWorks.length
+  ? seriesWorks[(seriesIndex - 1 + seriesWorks.length) % seriesWorks.length]
+  : undefined;
+const seriesNext = seriesWorks.length
+  ? seriesWorks[(seriesIndex + 1) % seriesWorks.length]
+  : undefined;
+const seriesSummary = firstSentences(series?.body, 2);
 const related = allWorks
   .filter((candidate) => candidate.id !== work.id)
   .sort((a, b) => {
-    const aScore = (artistRefId(a.data.artist) === artistId ? 2 : 0) + (a.data.category === work.data.category ? 1 : 0);
-    const bScore = (artistRefId(b.data.artist) === artistId ? 2 : 0) + (b.data.category === work.data.category ? 1 : 0);
-    return bScore - aScore || a.data.title.localeCompare(b.data.title);
+    const score = (item: typeof a) =>
+      (seriesId && seriesRefId(item.data.series) === seriesId ? 4 : 0) +
+      (artistRefId(item.data.artist) === artistId ? 2 : 0) +
+      (work.data.category && item.data.category === work.data.category ? 1 : 0);
+    const orderA = a.data.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+    const orderB = b.data.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+    return score(b) - score(a) || orderA - orderB || a.data.title.localeCompare(b.data.title);
   })
   .slice(0, 4);
 const artistSummary = artist?.body?.split(/\n\s*\n/)[0]?.trim() ?? '';
 const titleLength = work.data.title.length;
 const titleClass = titleLength > 70 ? ' artwork-title--long' : titleLength > 42 ? ' artwork-title--medium' : '';
 const currentIndex = ordered.findIndex((item) => item.id === work.id) + 1;
+const hasDescription = Boolean(work.body?.trim());
+const meta = [artist?.data.name, work.data.medium, work.data.year ? String(work.data.year) : ''].filter(Boolean);
+const pageDescription = `${work.data.title}${meta.length ? ` — ${meta.join(', ')}` : ''}.`;
+const pager = seriesPrev && seriesNext
+  ? { prev: seriesPrev, next: seriesNext, label: 'Series navigation', prevLabel: '← Previous in series', nextLabel: 'Next in series →' }
+  : { prev, next, label: 'Artwork navigation', prevLabel: '← Previous', nextLabel: 'Next →' };
 ---
 
-<Base title={work.data.title} description={`${work.data.title} by ${artist?.data.name ?? 'artist'} — ${work.data.medium}, ${work.data.year ?? ''}.`}>
+<Base title={work.data.title} description={pageDescription}>
   <article class="artwork-page">
     <div class="container">
       <div class="artwork-top">
@@ -64,6 +87,32 @@ const currentIndex = ordered.findIndex((item) => item.id === work.id) + 1;
             </span>
             <span class="zoom-hint" aria-hidden="true">Click to zoom</span>
           </button>
+          {series && seriesWorks.length > 0 && (
+            <nav class="series-thumbs" aria-label="Works in this series">
+              <a class="series-thumbs-label" href={`/series/${series.id}`}>
+                Series: {series.data.title} <span aria-hidden="true">·</span> {seriesIndex + 1} of {seriesWorks.length}
+              </a>
+              <div class="series-thumbs-strip">
+                {seriesWorks.map((item) => (
+                  <a
+                    class:list={['series-thumb', { 'series-thumb--current': item.id === work.id }]}
+                    href={`/artworks/${item.id}`}
+                    aria-current={item.id === work.id ? 'page' : undefined}
+                  >
+                    <img
+                      src={thumbFor(item)}
+                      alt={item.data.alt ?? item.data.title}
+                      width="240"
+                      height="180"
+                      loading="lazy"
+                      decoding="async"
+                      transition:name={item.id === work.id ? undefined : `work-image-${item.id}`}
+                    />
+                  </a>
+                ))}
+              </div>
+            </nav>
+          )}
         </div>
 
         <div class="artwork-info">
@@ -74,23 +123,33 @@ const currentIndex = ordered.findIndex((item) => item.id === work.id) + 1;
             <a class="artwork-artist" href={`/artists/${artistId}`}>{artist?.data.name ?? 'Artist'}</a>
             {artistSummary && <p class="artist-summary">{artistSummary}</p>}
           </div>
+          {series && (
+            <a class="series-card" href={`/series/${series.id}`}>
+              <span class="eyebrow">Series</span>
+              <strong>Part of the series {series.data.title}</strong>
+              {seriesSummary && <p>{seriesSummary}</p>}
+              <span class="series-card-link">Read the full statement <span aria-hidden="true">→</span></span>
+            </a>
+          )}
           <p class="artwork-index muted">{currentIndex} / {ordered.length}</p>
 
           <dl class="metadata">
-            <div><dt>Year</dt><dd>{work.data.year ?? '—'}</dd></div>
-            <div><dt>Medium</dt><dd>{work.data.medium}</dd></div>
-            <div><dt>Size</dt><dd>{work.data.dimensions}</dd></div>
-            <div><dt>Subject</dt><dd>{work.data.subject}</dd></div>
-            <div><dt>Credit</dt><dd>{work.data.credit}</dd></div>
-            <div><dt>Source</dt><dd>{sourceLabel(work.data.source)}</dd></div>
+            {work.data.year && <div><dt>Year</dt><dd>{work.data.year}</dd></div>}
+            {work.data.medium && <div><dt>Medium</dt><dd>{work.data.medium}</dd></div>}
+            {work.data.dimensions && <div><dt>Size</dt><dd>{work.data.dimensions}</dd></div>}
+            {work.data.subject && <div><dt>Subject</dt><dd>{work.data.subject}</dd></div>}
+            {work.data.credit && <div><dt>Credit</dt><dd>{work.data.credit}</dd></div>}
+            {work.data.source && <div><dt>Source</dt><dd>{sourceLabel(work.data.source)}</dd></div>}
           </dl>
 
-          <div class="description-wrap">
-            <div class="description" data-description>
-              <Content />
+          {hasDescription && (
+            <div class="description-wrap">
+              <div class="description" data-description>
+                <Content />
+              </div>
+              <button class="text-btn" type="button" data-read-more aria-expanded="false">Read more</button>
             </div>
-            <button class="text-btn" type="button" data-read-more aria-expanded="false">Read more</button>
-          </div>
+          )}
 
           <div class="artwork-actions">
             <a class="btn" href={`/contact?work=${encodeURIComponent(work.id)}`}>Ask about this work</a>
@@ -103,14 +162,14 @@ const currentIndex = ordered.findIndex((item) => item.id === work.id) + 1;
         </div>
       </div>
 
-      <nav class="artwork-pager" aria-label="Artwork navigation">
-        <a class="pager-link" href={`/artworks/${prev.id}`}>
-          <span class="pager-dir">← Previous</span>
-          <span class="pager-title">{prev.data.title}</span>
+      <nav class="artwork-pager" aria-label={pager.label}>
+        <a class="pager-link" href={`/artworks/${pager.prev.id}`}>
+          <span class="pager-dir">{pager.prevLabel}</span>
+          <span class="pager-title">{pager.prev.data.title}</span>
         </a>
-        <a class="pager-link pager-link--next" href={`/artworks/${next.id}`}>
-          <span class="pager-dir">Next →</span>
-          <span class="pager-title">{next.data.title}</span>
+        <a class="pager-link pager-link--next" href={`/artworks/${pager.next.id}`}>
+          <span class="pager-dir">{pager.nextLabel}</span>
+          <span class="pager-title">{pager.next.data.title}</span>
         </a>
       </nav>
     </div>

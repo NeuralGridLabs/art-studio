@@ -23,28 +23,42 @@ collections:
         search_fields: [name]
         value_field: "{{slug}}"
         display_fields: [name]
+      - label: Series
+        name: series
+        widget: relation
+        collection: series
+        search_fields: [title]
+        value_field: "{{slug}}"
+        display_fields: [title]
+        required: false
+      - { label: Order in series, name: seriesOrder, widget: number, value_type: int, required: false }
       - { label: Image, name: image, widget: image }
       - { label: Thumbnail, name: thumb, widget: image, required: false }
       - { label: Alt text, name: alt, widget: string, required: false }
+      - { label: Short description, name: description, widget: text, required: false }
+      - { label: Internal notes (not shown), name: notes, widget: text, required: false }
       - { label: Year, name: year, widget: number, value_type: int, required: false }
-      - { label: Medium, name: medium, widget: string }
-      - { label: Dimensions, name: dimensions, widget: string }
+      - { label: Medium, name: medium, widget: string, required: false, default: "" }
+      - { label: Dimensions, name: dimensions, widget: string, required: false, default: "" }
       - label: Category
         name: category
         widget: select
+        required: false
         options: [Painting, Photography, Sculpture, Prints, Works on Paper, Drawing, Textile, Ceramics]
       - label: Mood
         name: mood
         widget: select
+        required: false
         options: [Calm, Bold, Romantic, Transcendent]
       - label: Subject
         name: subject
         widget: select
+        required: false
         options: [Landscape, Cityscape, Seascape, Interior, Portrait, Abstract]
       - { label: Colours, name: colors, widget: list, required: false, default: [] }
       - { label: Image width (px), name: width, widget: number, value_type: int }
       - { label: Image height (px), name: height, widget: number, value_type: int }
-      - { label: Credit, name: credit, widget: string }
+      - { label: Credit, name: credit, widget: string, required: false, default: "" }
       - { label: Source URL, name: source, widget: string, required: false }
       - { label: Featured in hero, name: featured, widget: boolean, default: false }
       - { label: New, name: isNew, widget: boolean, default: false }
@@ -60,7 +74,7 @@ collections:
         required: false
         default: "50% 50%"
         hint: Focal point used when the artwork fills the hero stage.
-      - { label: Description, name: body, widget: markdown }
+      - { label: Long description, name: body, widget: markdown }
 
   - name: artists
     label: Artists
@@ -75,7 +89,28 @@ collections:
       - { label: Location, name: location, widget: string, required: false }
       - { label: Nationality, name: nationality, widget: string, required: false }
       - { label: Born, name: born, widget: string, required: false }
+      - { label: Internal notes (not shown), name: notes, widget: text, required: false }
       - { label: Biography, name: body, widget: markdown }
+
+  - name: series
+    label: Series
+    folder: src/content/series
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Artist
+        name: artist
+        widget: relation
+        collection: artists
+        search_fields: [name]
+        value_field: "{{slug}}"
+        display_fields: [name]
+      - { label: Year, name: year, widget: number, value_type: int, required: false }
+      - { label: Cover image, name: cover, widget: image, required: false, hint: "Leave empty to use the first work in the series." }
+      - { label: Statement, name: body, widget: markdown }
 
   - name: projects
     label: Projects

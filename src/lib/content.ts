@@ -43,13 +43,44 @@ export function sortByStartDesc<T extends { data: { start: Date } }>(items: T[])
   return [...items].sort((a, b) => b.data.start.getTime() - a.data.start.getTime());
 }
 
-export function artistRefId(ref: unknown): string {
+export function entryRefId(ref: unknown): string {
   if (typeof ref === 'string') return ref;
   if (ref && typeof ref === 'object' && 'id' in ref) {
     const id = (ref as { id?: unknown }).id;
     return typeof id === 'string' ? id : '';
   }
   return '';
+}
+
+export function artistRefId(ref: unknown): string {
+  return entryRefId(ref);
+}
+
+export function seriesRefId(ref: unknown): string {
+  return entryRefId(ref);
+}
+
+export function firstSentences(value: string | undefined, count: number): string {
+  const text = (value ?? '').replace(/\s+/g, ' ').trim();
+  if (!text) return '';
+  return text.split(/(?<=[.!?])\s+/).slice(0, count).join(' ').trim();
+}
+
+export function sortSeriesWorks(works: CollectionEntry<'artworks'>[]): CollectionEntry<'artworks'>[] {
+  return [...works].sort((a, b) => {
+    const orderA = a.data.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+    const orderB = b.data.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+    return orderA - orderB || a.id.localeCompare(b.id);
+  });
+}
+
+export function seriesCover(
+  series: CollectionEntry<'series'>,
+  works: CollectionEntry<'artworks'>[],
+): string {
+  if (series.data.cover) return series.data.cover;
+  const first = sortSeriesWorks(works)[0];
+  return first ? thumbFor(first) : '';
 }
 
 export function artistLetter(name: string): string {

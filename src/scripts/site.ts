@@ -712,6 +712,7 @@ function setupLightbox(on: (...args: any[]) => void) {
   const lightbox = $<HTMLDialogElement>('[data-lightbox]');
   if (!lightbox) return;
   const image = $<HTMLImageElement>('[data-lightbox-img]', lightbox);
+  const caption = $<HTMLElement>('.lightbox-caption', lightbox);
   const close = $<HTMLButtonElement>('[data-lightbox-close]', lightbox);
   const zoomIn = $<HTMLButtonElement>('[data-zoom-in]', lightbox);
   const zoomOut = $<HTMLButtonElement>('[data-zoom-out]', lightbox);
@@ -724,6 +725,11 @@ function setupLightbox(on: (...args: any[]) => void) {
 
   $$<HTMLElement>('[data-lightbox-open]').forEach((button) => {
     on(button, 'click', () => {
+      const src = button.dataset.lightboxImage ?? image?.getAttribute('src') ?? '';
+      if (image && src) image.src = src;
+      if (image && button.dataset.lightboxAlt) image.alt = button.dataset.lightboxAlt;
+      const label = button.dataset.lightboxCaption ?? lightbox.dataset.lightboxCaptionText ?? '';
+      if (caption && label) caption.textContent = label;
       scale = 1;
       applyScale();
       if (!lightbox.open) lightbox.showModal();

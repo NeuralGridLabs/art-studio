@@ -1,23 +1,32 @@
 import { getCollection } from 'astro:content';
-import { artistRefId, thumbFor } from '../lib/content';
+import { artistRefId, seriesCover, seriesRefId, thumbFor } from '../lib/content';
 
 export const prerender = true;
 
 export async function GET() {
-  const [works, artists, projects] = await Promise.all([
+  const [works, artists, projects, series] = await Promise.all([
     getCollection('artworks'),
     getCollection('artists'),
     getCollection('projects'),
+    getCollection('series'),
   ]);
   const artistName = new Map(artists.map((artist) => [artist.id, artist.data.name]));
+  const seriesName = new Map(series.map((item) => [item.id, item.data.title]));
 
   const items = [
     ...works.map((work) => ({
       title: work.data.title,
-      subtitle: [artistName.get(artistRefId(work.data.artist)), work.data.year].filter(Boolean).join(' · '),
+      subtitle: [artistName.get(artistRefId(work.data.artist)), seriesName.get(seriesRefId(work.data.series)), work.data.year].filter(Boolean).join(' · '),
       url: `/artworks/${work.id}`,
       type: 'Works',
       image: thumbFor(work),
+    })),
+    ...series.map((item) => ({
+      title: item.data.title,
+      subtitle: [artistName.get(artistRefId(item.data.artist)), item.data.year].filter(Boolean).join(' · '),
+      url: `/series/${item.id}`,
+      type: 'Series',
+      image: seriesCover(item, works),
     })),
     ...artists.map((artist) => ({
       title: artist.data.name,

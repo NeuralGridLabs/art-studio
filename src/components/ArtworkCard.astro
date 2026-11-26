@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { getEntry } from 'astro:content';
-import { artistRefId, thumbFor } from '../lib/content';
+import { artistRefId, seriesRefId, thumbFor } from '../lib/content';
 
 interface Props {
   artwork: CollectionEntry<'artworks'>;
@@ -11,8 +11,10 @@ interface Props {
 
 const { artwork, order = 0, square = false } = Astro.props;
 const artist = await getEntry(artwork.data.artist);
+const series = artwork.data.series ? await getEntry(artwork.data.series) : undefined;
 const colors = artwork.data.colors.map((color) => color.replace('#', '').toLowerCase()).join(' ');
 const artistId = artistRefId(artwork.data.artist);
+const seriesId = seriesRefId(artwork.data.series);
 ---
 <article
   class:list={['work-card', { 'work-card--square': square }]}
@@ -23,11 +25,14 @@ const artistId = artistRefId(artwork.data.artist);
   data-category={artwork.data.category}
   data-artist={artistId}
   data-artist-name={artist?.data.name ?? ''}
+  data-series={seriesId}
+  data-series-name={series?.data.title ?? ''}
   data-medium={artwork.data.medium}
   data-year={artwork.data.year ?? ''}
   data-colors={colors}
   data-title={artwork.data.title}
 >
+  {series && <span class="series-badge" title={series.data.title}>Series</span>}
   <a class="work-media" href={`/artworks/${artwork.id}`} aria-label={`View ${artwork.data.title}`}>
     <img
       src={thumbFor(artwork)}

@@ -1,0 +1,149 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import { artistRefId, firstSentences, seriesCover, seriesRefId, sortSeriesWorks } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const [seriesEntries, works] = await Promise.all([
+    getCollection('series'),
+    getCollection('artworks'),
+  ]);
+  return seriesEntries.map((series) => ({
+    params: { id: series.id },
+    props: {
+      series,
+      works: sortSeriesWorks(works.filter((work) => seriesRefId(work.data.series) === series.id)),
+      allWorks: works,
+    },
+  }));
+}
+
+interface Props {
+  series: CollectionEntry<'series'>;
+  works: CollectionEntry<'artworks'>[];
+  allWorks: CollectionEntry<'artworks'>[];
+}
+
+const { series, works, allWorks } = Astro.props;
+const { Content } = await render(series);
+const artist = await getEntry(series.data.artist);
+const artistId = artistRefId(series.data.artist);
+const artistSummary = firstSentences(artist?.body, 2);
+const allSeries = await getCollection('series');
+const moreSeries = allSeries
+  .filter((item) => item.id !== series.id)
+  .sort((a, b) => {
+    const aMatch = seriesRefId(a.data.artist) === artistId ? 1 : 0;
+    const bMatch = seriesRefId(b.data.artist) === artistId ? 1 : 0;
+    return bMatch - aMatch || a.data.title.localeCompare(b.data.title);
+  })
+  .slice(0, 3);
+const meta = [artist?.data.name, series.data.year ? String(series.data.year) : ''].filter(Boolean);
+const pageDescription = `${series.data.title}${meta.length ? ` — ${meta.join(', ')}` : ''}.`;
+---
+
+<Base title={series.data.title} description={pageDescription}>
+  <article class="series-page">
+    <header class="container series-hero">
+      <div class="series-hero-copy">
+        <span class="eyebrow">Series</span>
+        <h1>{series.data.title}</h1>
+        <a class="series-artist-link" href={`/artists/${artistId}`}>{artist?.data.name ?? 'Artist'}</a>
+        <p class="series-count">{works.length} {works.length === 1 ? 'work' : 'works'}</p>
+      </div>
+      {works[0] && (
+        <img class="series-cover" src={seriesCover(series, works)} alt="" aria-hidden="true" />
+      )}
+    </header>
+
+    <section class="container series-statement-wrap">
+      <div class="series-statement">
+        <Content />
+      </div>
+    </section>
+
+    <section class="container series-works">
+      {works.map((work, index) => (
+        <article class="series-work">
+          <span class="series-work-index">{index + 1} / {works.length}</span>
+          <button
+            class="series-work-btn"
+            type="button"
+            data-lightbox-open
+            data-lightbox-image={work.data.image}
+            data-lightbox-alt={work.data.alt ?? work.data.title}
+            data-lightbox-caption={work.data.title}
+            aria-label={`Zoom ${work.data.title}`}
+          >
+            <span class="series-work-mat">
+              <img
+                src={work.data.image}
+                alt={work.data.alt ?? work.data.title}
+                width={work.data.width}
+                height={work.data.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span class="zoom-hint">Click to zoom</span>
+          </button>
+          <div class="series-work-info">
+            <h2><a href={`/artworks/${work.id}`}>{work.data.title}</a></h2>
+            <dl class="series-work-meta">
+              {work.data.year && <div><dt>Year</dt><dd>{work.data.year}</dd></div>}
+              {work.data.medium && <div><dt>Medium</dt><dd>{work.data.medium}</dd></div>}
+              {work.data.dimensions && <div><dt>Size</dt><dd>{work.data.dimensions}</dd></div>}
+            </dl>
+            {work.data.description && <p class="series-work-description">{work.data.description}</p>}
+          </div>
+        </article>
+      ))}
+    </section>
+
+    {artist && (
+      <section class="section section--alt series-about">
+        <div class="container series-about-grid">
+          <div>
+            <span class="eyebrow">About the artist</span>
+            <h2>{artist.data.name}</h2>
+          </div>
+          <div class="series-about-copy">
+            {artistSummary && <p class="series-artist-copy">{artistSummary}</p>}
+            <a class="text-link" href={`/artists/${artistId}`}>More about {artist.data.name} <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {moreSeries.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section-head centered">
+            <span class="eyebrow">Continue</span>
+            <h2>More series</h2>
+          </div>
+          <div class="series-grid">
+            {moreSeries.map((item) => (
+              <a class="series-card-tile" href={`/series/${item.id}`}>
+                <span class="series-card-media">
+                  <img src={seriesCover(item, allWorks)} alt="" loading="lazy" decoding="async" width="600" height="400" />
+                </span>
+                <strong>{item.data.title}</strong>
+                <span>View series →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </article>
+
+  {works[0] && (
+    <Lightbox
+      image={works[0].data.image}
+      alt={works[0].data.alt ?? works[0].data.title}
+      caption={works[0].data.title}
+    />
+  )}
+</Base>

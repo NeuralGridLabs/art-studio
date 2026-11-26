@@ -8,13 +8,14 @@ import ArtistCard from '../components/ArtistCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import siteData from '../content/site.json';
 import heroData from '../content/hero.json';
-import { artistRefId, thumbFor } from '../lib/content';
+import { artistRefId, seriesRefId, sortSeriesWorks, thumbFor } from '../lib/content';
 
 const site = siteData.main;
-const [works, artists, projects] = await Promise.all([
+const [works, artists, projects, seriesList] = await Promise.all([
   getCollection('artworks'),
   getCollection('artists'),
   getCollection('projects'),
+  getCollection('series'),
 ]);
 const artistNames = new Map(artists.map((artist) => [artist.id, artist.data.name]));
 const worksByArtist = new Map<string, typeof works>();
@@ -39,7 +40,17 @@ const slides = heroData.slides.map((slide) => {
   };
 });
 
-const featured = works.filter((work) => work.data.featured).slice(0, 8);
+const seriesGroups = seriesList
+  .map((series) => ({
+    series,
+    works: sortSeriesWorks(works.filter((work) => seriesRefId(work.data.series) === series.id)),
+  }))
+  .filter((group) => group.works.length > 0);
+const featuredIds = new Set(seriesGroups.flatMap((group) => group.works.map((work) => work.id)));
+const featured = [
+  ...seriesGroups.flatMap((group) => group.works),
+  ...works.filter((work) => work.data.featured && !featuredIds.has(work.id)),
+].slice(0, 8);
 const categoryCounts = new Map<string, number>();
 for (const work of works) {
   categoryCounts.set(work.data.category, (categoryCounts.get(work.data.category) ?? 0) + 1);
