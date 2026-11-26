@@ -7,6 +7,10 @@
     "metaDescription": "ArtFX is an online gallery of artworks and artists. Browse the collection, discover artists and save the works you love.",
     "email": "hello@artfx.gallery",
     "website": "https://www.grafxint.com",
-    "instagram": "https://instagram.com/grafxint"
+    "instagram": "https://instagram.com/grafxint",
+    "introEyebrow": "An online gallery",
+    "introTitle": "Art worth slowing down for.",
+    "introText": "A considered collection of works and the people behind them — easy to browse, simple to save, always on screen.",
+    "introImages": []
   }
 }

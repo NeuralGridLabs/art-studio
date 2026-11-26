@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
+import IntroBanner from '../components/IntroBanner.astro';
 import ArtworkCard from '../components/ArtworkCard.astro';
 import ArtistCard from '../components/ArtistCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -29,6 +30,7 @@ const slides = heroData.slides.map((slide) => {
     image: slide.image ?? '',
     desktopImage: slide.desktopImage || imageBase,
     mobileImage: slide.mobileImage || mobileBase,
+    video: slide.video ?? '',
     alt: slide.alt,
     title: slide.title,
     subtitle: slide.subtitle ?? '',
@@ -60,21 +62,13 @@ const featuredProjects = projects
 
 <Base description={site.metaDescription}>
   <HeroCarousel slides={slides} tagline={site.tagline} />
-
-  <section class="intro-band">
-    <div class="container intro-band-inner">
-      <div class="intro-copy">
-        <span class="eyebrow eyebrow--gold">An online gallery</span>
-        <h2>Art worth slowing down for.</h2>
-        <p>A considered collection of works and the people behind them — easy to browse, simple to save, always on screen.</p>
-      </div>
-      <div class="intro-stats">
-        <div><strong>{String(works.length).padStart(2, '0')}</strong><span>Works</span></div>
-        <div><strong>{String(artists.length).padStart(2, '0')}</strong><span>Artists</span></div>
-        <div><strong>{String(categoryCount).padStart(2, '0')}</strong><span>Categories</span></div>
-      </div>
-    </div>
-  </section>
+  <IntroBanner
+    stats={[
+      { value: String(works.length).padStart(2, '0'), label: 'Works' },
+      { value: String(artists.length).padStart(2, '0'), label: 'Artists' },
+      { value: String(categoryCount).padStart(2, '0'), label: 'Categories' },
+    ]}
+  />
 
   <section class="section">
     <div class="container">
@@ -85,7 +79,7 @@ const featuredProjects = projects
         <a class="section-link" href="/works">All works <span aria-hidden="true">→</span></a>
       </div>
       <div class="art-grid">
-        {featured.map((work, index) => <ArtworkCard artwork={work} order={index} />)}
+        {featured.map((work, index) => <ArtworkCard artwork={work} order={index} square />)}
       </div>
     </div>
   </section>

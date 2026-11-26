@@ -64,6 +64,7 @@ const artworks = defineCollection({
     featured: z.boolean().default(false),
     isNew: z.boolean().default(false),
     heroFocus: z.string().default('50% 50%'),
+    focus: z.string().default('50% 50%'),
   }),
 });
 
@@ -77,6 +78,12 @@ const site = defineCollection({
     email: z.string(),
     website: z.string(),
     instagram: z.string(),
+    introEyebrow: z.string().optional(),
+    introTitle: z.string().optional(),
+    introText: z.string().optional(),
+    introImages: z
+      .array(z.object({ image: z.string(), alt: z.string().default('') }))
+      .default([]),
   }),
 });
 

@@ -48,6 +48,12 @@ collections:
       - { label: Source URL, name: source, widget: string, required: false }
       - { label: Featured in hero, name: featured, widget: boolean, default: false }
       - { label: New, name: isNew, widget: boolean, default: false }
+      - label: Tile focus (e.g. 50% 35%)
+        name: focus
+        widget: string
+        required: false
+        default: "50% 50%"
+        hint: Focal point kept visible when the artwork fills a square tile.
       - label: Hero focus (e.g. 50% 35%)
         name: heroFocus
         widget: string
@@ -110,6 +116,28 @@ collections:
               - { label: Email, name: email, widget: string }
               - { label: Website, name: website, widget: string }
               - { label: Instagram, name: instagram, widget: string }
+              - { label: Intro eyebrow, name: introEyebrow, widget: string, required: false, default: "An online gallery" }
+              - label: Intro heading
+                name: introTitle
+                widget: string
+                required: false
+                default: "Art worth slowing down for."
+                hint: "Shown in the home intro banner."
+              - label: Intro paragraph
+                name: introText
+                widget: text
+                required: false
+                default: "A considered collection of works and the people behind them — easy to browse, simple to save, always on screen."
+                hint: "Shown in the home intro banner."
+              - label: Intro slideshow images
+                name: introImages
+                widget: list
+                required: false
+                hint: "Recommended 1600x1200. Leave empty to use public/uploads/intro/."
+                summary: "{{image}}"
+                fields:
+                  - { label: Image, name: image, widget: image, required: true }
+                  - { label: Alt text, name: alt, widget: string, required: true }
       - name: hero
         label: Hero slides
         file: src/content/hero.json
@@ -124,6 +152,7 @@ collections:
             fields:
               - { label: Desktop image, name: desktopImage, widget: image, required: true, hint: "2400x1350, 16:9" }
               - { label: Mobile image, name: mobileImage, widget: image, required: true, hint: "1200x1500, 4:5" }
+              - { label: Video (optional), name: video, widget: file, required: false, hint: "MP4 used instead of the images when present" }
               - { label: Title, name: title, widget: string, required: true }
               - { label: Subtitle, name: subtitle, widget: string, required: false }
               - { label: Alt text, name: alt, widget: string, required: true, hint: "Describe the collage for screen readers" }

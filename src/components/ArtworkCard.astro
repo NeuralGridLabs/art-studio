@@ -6,15 +6,17 @@ import { artistRefId, thumbFor } from '../lib/content';
 interface Props {
   artwork: CollectionEntry<'artworks'>;
   order?: number;
+  square?: boolean;
 }
 
-const { artwork, order = 0 } = Astro.props;
+const { artwork, order = 0, square = false } = Astro.props;
 const artist = await getEntry(artwork.data.artist);
 const colors = artwork.data.colors.map((color) => color.replace('#', '').toLowerCase()).join(' ');
 const artistId = artistRefId(artwork.data.artist);
 ---
 <article
-  class="work-card"
+  class:list={['work-card', { 'work-card--square': square }]}
+  style={square ? `--tile-focus:${artwork.data.focus ?? '50% 50%'}` : undefined}
   data-work-card
   data-slug={artwork.id}
   data-order={order}

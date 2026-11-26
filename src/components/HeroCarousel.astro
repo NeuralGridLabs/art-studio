@@ -3,6 +3,7 @@ interface Slide {
   image: string;
   desktopImage: string;
   mobileImage: string;
+  video?: string;
   alt: string;
   title: string;
   subtitle: string;
@@ -16,7 +17,7 @@ interface Props {
 }
 
 const { slides, tagline } = Astro.props;
-const interval = 5500;
+const interval = 4000;
 const total = String(slides.length).padStart(2, '0');
 const nextSlide = slides[1] ?? slides[0];
 ---
@@ -31,20 +32,6 @@ const nextSlide = slides[1] ?? slides[0];
 >
   <div class="hero-glow hero-glow--gold" aria-hidden="true"></div>
   <div class="hero-glow hero-glow--berry" aria-hidden="true"></div>
-
-  <div class="hero-top">
-    <span class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span> ArtFX A� Online collection</span>
-    <div class="hero-top-right">
-      <div class="hero-up-next" aria-hidden="true">
-        <img src={nextSlide?.mobileImage ?? ''} alt="" data-hero-next-thumb width="72" height="90" />
-        <span>
-          <small>Up next</small>
-          <strong data-hero-next-title>{nextSlide?.title ?? ''}</strong>
-        </span>
-      </div>
-      <span class="hero-issue">Selected works / {total}</span>
-    </div>
-  </div>
 
   <p class="sr-only" aria-live="polite" aria-atomic="true" data-hero-live>
     {slides[0] ? `Slide 1 of ${slides.length}: ${slides[0].title}` : ''}
@@ -65,46 +52,34 @@ const nextSlide = slides[1] ?? slides[0];
         inert={index !== 0}
         style={`--focus:50% 50%; --hero-interval:${interval}ms`}
       >
-        <picture class="hero-picture">
-          <source media="(max-width: 768px)" srcset={slide.mobileImage} />
-          <img
-            class="hero-blur"
-            src={slide.desktopImage}
-            alt=""
-            aria-hidden="true"
-            width="2400"
-            height="1350"
-            loading={index === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-        </picture>
-        <picture class="hero-picture">
-          <source media="(max-width: 768px)" srcset={slide.mobileImage} />
-          <img
+        {slide.video ? (
+          <video
             class="hero-image"
-            src={slide.desktopImage}
-            alt={slide.alt}
-            width="2400"
-            height="1350"
-            loading={index === 0 ? 'eager' : 'lazy'}
-            fetchpriority={index === 0 ? 'high' : 'auto'}
-            decoding="async"
-            data-hero-image
-          />
-        </picture>
-        <div class="hero-tint" aria-hidden="true"></div>
-        <div class="hero-copy">
-          <div class="hero-left">
-            <p class="hero-wordmark">ArtFX</p>
-            <p class="hero-tagline">{tagline}</p>
-          </div>
-          <div class="hero-work">
-            <span class="hero-work-label">Now viewing</span>
-            <p class="hero-work-title">{slide.title}</p>
-            {slide.subtitle && <p class="hero-work-artist">{slide.subtitle}</p>}
-            <a class="hero-link" href={slide.href}>{slide.linkLabel} <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
+            autoplay
+            muted
+            loop
+            playsinline
+            preload={index === 0 ? 'auto' : 'metadata'}
+            poster={slide.mobileImage}
+            aria-hidden="true"
+            data-hero-video
+          >
+            <source src={slide.video} type="video/mp4" />
+          </video>
+        ) : (
+          <picture class="hero-picture">
+            <source media="(max-width: 768px)" srcset={slide.mobileImage} />
+            <img
+              class="hero-image"
+              src={slide.desktopImage}
+              alt={slide.alt}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchpriority={index === 0 ? 'high' : 'auto'}
+              decoding="async"
+              data-hero-image
+            />
+          </picture>
+        )}
       </div>
     ))}
   </div>
@@ -128,17 +103,10 @@ const nextSlide = slides[1] ?? slides[0];
         </button>
       ))}
     </div>
-    <div class="hero-buttons">
-      <button class="hero-btn" type="button" data-carousel-prev aria-label="Previous artwork">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5 8 12l7 7"/></svg>
-      </button>
-      <button class="hero-btn hero-pause" type="button" data-carousel-pause aria-pressed="false" aria-label="Pause slideshow">
-        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="7" y="5" width="3.5" height="14"/><rect x="13.5" y="5" width="3.5" height="14"/></svg>
-        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" hidden><path d="M8 5v14l11-7z"/></svg>
-      </button>
-      <button class="hero-btn" type="button" data-carousel-next aria-label="Next artwork">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg>
-      </button>
+    <div class="hero-buttons" aria-hidden="true" style="display:none">
+      <button class="hero-btn" type="button" data-carousel-prev aria-label="Previous artwork"></button>
+      <button class="hero-btn hero-pause" type="button" data-carousel-pause aria-pressed="false" aria-label="Pause slideshow"></button>
+      <button class="hero-btn" type="button" data-carousel-next aria-label="Next artwork"></button>
     </div>
   </div>
 </section>

@@ -231,6 +231,7 @@ function setupHero(on: (...args: any[]) => void) {
   const nextThumb = $<HTMLImageElement>('[data-hero-next-thumb]', hero);
   const nextTitle = $<HTMLElement>('[data-hero-next-title]', hero);
   const live = $<HTMLElement>('[data-hero-live]', hero);
+  const videos = $$<HTMLVideoElement>('[data-hero-video]', hero);
   const interval = Number(hero.dataset.interval ?? 6000);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let index = 0;
@@ -240,11 +241,19 @@ function setupHero(on: (...args: any[]) => void) {
   let holding = false;
   let raf = 0;
   let touchX = 0;
+  let mouseX = 0;
+  let dragging = false;
 
   const preload = (position: number) => {
     const slide = slides[position];
+    if (!slide) return;
+    const video = $<HTMLVideoElement>('[data-hero-video]', slide);
+    if (video) {
+      video.preload = 'auto';
+      return;
+    }
     const image = $<HTMLImageElement>('[data-hero-image]', slide);
-    if (!slide || !image) return;
+    if (!image) return;
     const source = $<HTMLSourceElement>('source', slide);
     const href = window.matchMedia('(max-width: 768px)').matches ? (source?.srcset || image.currentSrc || image.src) : (image.currentSrc || image.src);
     if (href) {
@@ -253,12 +262,26 @@ function setupHero(on: (...args: any[]) => void) {
     }
   };
 
+  const syncVideos = () => {
+    videos.forEach((video) => {
+      const slide = video.closest<HTMLElement>('[data-slide]');
+      const active = slide ? slides.indexOf(slide) === index : false;
+      if (paused || !active) {
+        video.pause();
+      } else {
+        void video.play().catch(() => {});
+      }
+    });
+  };
+
   const setSlide = (position: number) => {
+    const prevIndex = index;
     index = (position + slides.length) % slides.length;
     elapsed = 0;
     slides.forEach((slide, slideIndex) => {
       const active = slideIndex === index;
       slide.classList.toggle('is-active', active);
+      slide.classList.toggle('is-prev', slideIndex === prevIndex && prevIndex !== index);
       slide.setAttribute('aria-hidden', String(!active));
       (slide as any).inert = !active;
     });
@@ -274,11 +297,10 @@ function setupHero(on: (...args: any[]) => void) {
     const upcoming = slides[(index + 1) % slides.length];
     preload((index + 1) % slides.length);
     if (nextThumb && upcoming) nextThumb.src = upcoming.dataset.thumb ?? '';
-    const title = slides[index]?.dataset.title ?? slides[index]?.querySelector('.hero-work-title')?.textContent ?? '';
-    if (nextTitle) {
-      nextTitle.textContent = upcoming?.dataset.title ?? upcoming?.querySelector('.hero-work-title')?.textContent ?? '';
-    }
+    const title = slides[index]?.dataset.title ?? '';
+    if (nextTitle) nextTitle.textContent = upcoming?.dataset.title ?? '';
     if (live) live.textContent = `Slide ${index + 1} of ${slides.length}: ${title}`;
+    syncVideos();
   };
 
   const setPaused = (value: boolean) => {
@@ -289,6 +311,7 @@ function setupHero(on: (...args: any[]) => void) {
     const playIcon = $<HTMLElement>('.play-icon', pause ?? hero);
     if (pauseIcon) pauseIcon.hidden = paused;
     if (playIcon) playIcon.hidden = !paused;
+    syncVideos();
   };
 
   const tick = (now: number) => {
@@ -310,27 +333,25 @@ function setupHero(on: (...args: any[]) => void) {
   });
   if (pause) on(pause, 'click', () => setPaused(!paused));
   on(hero, 'mouseenter', () => { holding = true; });
-  on(hero, 'mouseleave', () => { holding = false; });
+  on(hero, 'mouseleave', () => { holding = false; dragging = false; });
   on(hero, 'focusin', () => { holding = true; });
   on(hero, 'focusout', (event: FocusEvent) => {
     if (!hero.contains(event.relatedTarget as Node)) holding = false;
   });
   on(hero, 'keydown', (event: KeyboardEvent) => {
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      setSlide(index - 1);
-    }
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      setSlide(index + 1);
-    }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); setSlide(index - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); setSlide(index + 1); }
   });
-  on(hero, 'touchstart', (event: TouchEvent) => {
-    touchX = event.changedTouches[0]?.clientX ?? 0;
-  }, { passive: true });
+  on(hero, 'mousedown', (event: MouseEvent) => { dragging = true; mouseX = event.clientX; });
+  on(window, 'mouseup', (event: MouseEvent) => {
+    if (!dragging) return;
+    dragging = false;
+    const distance = event.clientX - mouseX;
+    if (Math.abs(distance) > 45) setSlide(index + (distance < 0 ? 1 : -1));
+  });
+  on(hero, 'touchstart', (event: TouchEvent) => { touchX = event.changedTouches[0]?.clientX ?? 0; }, { passive: true });
   on(hero, 'touchend', (event: TouchEvent) => {
-    const endX = event.changedTouches[0]?.clientX ?? 0;
-    const distance = endX - touchX;
+    const distance = (event.changedTouches[0]?.clientX ?? 0) - touchX;
     if (Math.abs(distance) > 45) setSlide(index + (distance < 0 ? 1 : -1));
   }, { passive: true });
 
@@ -752,6 +773,75 @@ function setupForms(on: (...args: any[]) => void) {
   });
 }
 
+function setupIntro(on: (...args: any[]) => void) {
+  const root = $<HTMLElement>('[data-intro-root]');
+  if (!root) return;
+  const pages = $$<HTMLElement>('[data-intro-page]', root);
+  if (pages.length === 0) return;
+  const live = $<HTMLElement>('[data-intro-live]', root);
+  const interval = Number(root.dataset.interval ?? 5000);
+  const duration = 1200;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0;
+  let timer = 0;
+  let finishTimer = 0;
+  let animating = false;
+
+  root.dataset.reducedMotion = String(reduced);
+
+  const setActive = (next: number) => {
+    index = (next + pages.length) % pages.length;
+    pages.forEach((page, position) => {
+      const active = position === index;
+      page.classList.toggle('is-active', active);
+      page.classList.remove('is-leaving', 'is-entering');
+      page.setAttribute('aria-hidden', String(!active));
+      (page as any).inert = !active;
+    });
+    if (live) live.textContent = `Image ${index + 1} of ${pages.length}`;
+  };
+
+  const schedule = () => {
+    window.clearTimeout(timer);
+    if (reduced || pages.length < 2) return;
+    timer = window.setTimeout(advance, interval);
+  };
+
+  const advance = () => {
+    if (animating || pages.length < 2) return;
+    animating = true;
+    const current = pages[index];
+    const nextIndex = (index + 1) % pages.length;
+    const next = pages[nextIndex];
+
+    current.classList.remove('is-active');
+    current.classList.add('is-leaving');
+    current.setAttribute('aria-hidden', 'true');
+    (current as any).inert = true;
+
+    next.classList.add('is-entering');
+    next.setAttribute('aria-hidden', 'false');
+    (next as any).inert = false;
+
+    if (live) live.textContent = `Image ${nextIndex + 1} of ${pages.length}`;
+
+    window.clearTimeout(finishTimer);
+    finishTimer = window.setTimeout(() => {
+      setActive(nextIndex);
+      animating = false;
+      schedule();
+    }, duration + 40);
+  };
+
+  on(window, 'astro:before-swap', () => {
+    window.clearTimeout(timer);
+    window.clearTimeout(finishTimer);
+  });
+
+  setActive(0);
+  schedule();
+}
+
 let activeCleanups: Array<() => void> = [];
 
 function runCleanups() {
@@ -781,6 +871,7 @@ function init() {
   setupImages();
   setupSaved(on);
   setupHero(on);
+  setupIntro(on);
   setupProjects(on);
   setupFilters(on);
   setupDescription();
