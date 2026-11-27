@@ -24,6 +24,8 @@ const artists = defineCollection({
     location: z.string().optional(),
     born: z.string().optional(),
     nationality: z.string().optional(),
+    statement: z.string().optional(),
+    statementTitle: z.string().optional(),
     notes: z.string().optional(),
   }),
 });
@@ -65,6 +67,10 @@ const artworks = defineCollection({
     image: z.string(),
     thumb: z.string().optional(),
     alt: z.string().optional(),
+    images: z
+      .array(z.object({ image: z.string(), alt: z.string().default('') }))
+      .default([]),
+    video: z.string().optional(),
     year: z.number().optional(),
     medium: z.string().default(''),
     dimensions: z.string().default(''),

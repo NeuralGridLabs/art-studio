@@ -1,5 +1,5 @@
 ---
-title: "in flowers (always) II"
+title: "stolen glances II and III"
 artist: "shreenidhi"
 series: "in-flowers-always"
 seriesOrder: 2
@@ -9,5 +9,7 @@ alt: "Two square wooden panels with curved cut-outs showing a blue flower print 
 width: 2000
 height: 1050
 focus: "50% 50%"
-notes: "TO CONFIRM — title; year, medium and size left blank."
+year: 2026
+medium: "Screenprint on Organza"
+dimensions: "33.02cm x 33.02cm"
 ---

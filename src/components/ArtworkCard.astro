@@ -1,23 +1,35 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { getEntry } from 'astro:content';
-import { artistRefId, seriesRefId, thumbFor } from '../lib/content';
+import { artistRefId, seriesRefId, thumbFor, thumbForImage } from '../lib/content';
 
 interface Props {
   artwork: CollectionEntry<'artworks'>;
   order?: number;
   square?: boolean;
+  contain?: boolean;
 }
 
-const { artwork, order = 0, square = false } = Astro.props;
+const { artwork, order = 0, square = false, contain = false } = Astro.props;
 const artist = await getEntry(artwork.data.artist);
 const series = artwork.data.series ? await getEntry(artwork.data.series) : undefined;
 const colors = artwork.data.colors.map((color) => color.replace('#', '').toLowerCase()).join(' ');
 const artistId = artistRefId(artwork.data.artist);
 const seriesId = seriesRefId(artwork.data.series);
+const slides = [
+  { image: artwork.data.image, thumb: thumbFor(artwork), alt: artwork.data.alt ?? artwork.data.title },
+  ...artwork.data.images.slice(1).map((item) => ({
+    image: item.image,
+    thumb: thumbForImage(item.image),
+    alt: item.alt || artwork.data.alt || artwork.data.title,
+  })),
+];
+const hasVideo = Boolean(artwork.data.video);
+const hasSlides = !hasVideo && slides.length > 1;
 ---
 <article
-  class:list={['work-card', { 'work-card--square': square }]}
+  class:list={['work-card', { 'work-card--square': square, 'work-card--contain': contain, 'work-card--slides': hasSlides, 'work-card--video': hasVideo }]}
+  data-card-slides={hasSlides ? 'true' : undefined}
   style={square ? `--tile-focus:${artwork.data.focus ?? '50% 50%'}` : undefined}
   data-work-card
   data-slug={artwork.id}
@@ -33,24 +45,84 @@ const seriesId = seriesRefId(artwork.data.series);
   data-title={artwork.data.title}
 >
   {series && <span class="series-badge" title={series.data.title}>Series</span>}
-  <a class="work-media" href={`/artworks/${artwork.id}`} aria-label={`View ${artwork.data.title}`}>
-    <img
-      src={thumbFor(artwork)}
-      alt={artwork.data.alt ?? artwork.data.title}
-      width={artwork.data.width}
-      height={artwork.data.height}
-      loading="lazy"
-      decoding="async"
-      data-fade
-      transition:name={`work-image-${artwork.id}`}
-    />
-    <span class="work-overlay" aria-hidden="true">
-      <span class="overlay-meta">{artwork.data.category}{artwork.data.year ? ` · ${artwork.data.year}` : ''}</span>
-      <span class="overlay-artist">{artist?.data.name ?? 'Artist'}</span>
-      <span class="overlay-title">{artwork.data.title}</span>
-      <span class="overlay-view">View work →</span>
-    </span>
-  </a>
+  {hasVideo ? (
+    <a class="work-media" href={`/artworks/${artwork.id}`} aria-label={`View ${artwork.data.title}`}>
+      <video
+        class="work-video-preview"
+        src={artwork.data.video}
+        poster={thumbFor(artwork)}
+        width={artwork.data.width}
+        height={artwork.data.height}
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+        data-card-video
+      ></video>
+      <span class="work-video-tag" aria-hidden="true">Video</span>
+      <span class="work-overlay" aria-hidden="true">
+        <span class="overlay-meta">{artwork.data.category}{artwork.data.year ? ` · ${artwork.data.year}` : ''}</span>
+        <span class="overlay-artist">{artist?.data.name ?? 'Artist'}</span>
+        <span class="overlay-title">{artwork.data.title}</span>
+        <span class="overlay-view">View work →</span>
+      </span>
+    </a>
+  ) : hasSlides ? (
+    <div class="work-media-stack">
+      <a class="work-media" href={`/artworks/${artwork.id}`} aria-label={`View ${artwork.data.title}`}>
+        {slides.map((slide, index) => (
+          <img
+            class:list={index > 0 && ['work-slide--extra']}
+            src={slide.thumb}
+            alt={slide.alt}
+            width={artwork.data.width}
+            height={artwork.data.height}
+            loading="lazy"
+            decoding="async"
+            data-fade
+            data-card-slide
+            transition:name={index === 0 ? `work-image-${artwork.id}` : undefined}
+          />
+        ))}
+        <span class="work-overlay" aria-hidden="true">
+          <span class="overlay-meta">{artwork.data.category}{artwork.data.year ? ` · ${artwork.data.year}` : ''}</span>
+          <span class="overlay-artist">{artist?.data.name ?? 'Artist'}</span>
+          <span class="overlay-title">{artwork.data.title}</span>
+          <span class="overlay-view">View work →</span>
+        </span>
+      </a>
+      <button class="work-slide-arrow work-slide-arrow--prev" type="button" data-slide-prev aria-label="Previous image">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14.5 6-6 6 6 6"/></svg>
+      </button>
+      <button class="work-slide-arrow work-slide-arrow--next" type="button" data-slide-next aria-label="Next image">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9.5 6 6 6-6 6"/></svg>
+      </button>
+      <span class="work-slide-dots" aria-hidden="true">
+        {slides.map((_, index) => <span class:list={['work-slide-dot', { 'is-active': index === 0 }]} data-slide-dot />)}
+      </span>
+    </div>
+  ) : (
+    <a class="work-media" href={`/artworks/${artwork.id}`} aria-label={`View ${artwork.data.title}`}>
+      <img
+        src={thumbFor(artwork)}
+        alt={artwork.data.alt ?? artwork.data.title}
+        width={artwork.data.width}
+        height={artwork.data.height}
+        loading="lazy"
+        decoding="async"
+        data-fade
+        transition:name={`work-image-${artwork.id}`}
+      />
+      <span class="work-overlay" aria-hidden="true">
+        <span class="overlay-meta">{artwork.data.category}{artwork.data.year ? ` · ${artwork.data.year}` : ''}</span>
+        <span class="overlay-artist">{artist?.data.name ?? 'Artist'}</span>
+        <span class="overlay-title">{artwork.data.title}</span>
+        <span class="overlay-view">View work →</span>
+      </span>
+    </a>
+  )}
   <button
     class="heart-btn"
     type="button"

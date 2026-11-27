@@ -9,7 +9,7 @@ const [works, artists, projects] = await Promise.all([
   getCollection('artists'),
   getCollection('projects'),
 ]);
-const categories = [...new Set(works.map((work) => work.data.category))].sort();
+const categories = [...new Set(works.map((work) => work.data.category).filter(Boolean))].sort();
 const tiles = works.filter((work) => work.data.featured).slice(0, 4);
 const featuredArtists = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.name)).slice(0, 4);
 const featuredProjects = projects.filter((project) => project.data.featured).slice(0, 3);

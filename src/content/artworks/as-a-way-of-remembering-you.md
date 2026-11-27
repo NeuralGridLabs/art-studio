@@ -1,0 +1,20 @@
+---
+title: "As a way of Remembering You"
+artist: "shreya-bajracharya"
+featured: true
+image: "/uploads/shreya/as-a-way-of-remembering-you.webp"
+thumb: "/uploads/shreya/as-a-way-of-remembering-you-thumb.webp"
+alt: "As a way of Remembering You, installation view 1"
+width: 1400
+height: 1400
+year: 2026
+images:
+  - image: "/uploads/shreya/as-a-way-of-remembering-you.webp"
+    alt: "As a way of Remembering You, installation view 1"
+  - image: "/uploads/shreya/as-a-way-of-remembering-you-2.webp"
+    alt: "As a way of Remembering You, installation view 2"
+  - image: "/uploads/shreya/as-a-way-of-remembering-you-3.webp"
+    alt: "As a way of Remembering You, installation view 3"
+  - image: "/uploads/shreya/as-a-way-of-remembering-you-4.webp"
+    alt: "As a way of Remembering You, installation view 4"
+---

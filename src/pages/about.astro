@@ -7,6 +7,18 @@ const site = siteData.main;
 const works = await getCollection('artworks');
 const images = works.filter((work) => work.data.featured).slice(0, 3);
 
+const mission = [
+  'We want to promote and represent artists whose narratives speak to both the broader world and their own personal experiences. We believe that every artistic practice holds the potential to challenge existing perspectives, reveal overlooked stories, and create new ways of seeing.',
+  'Beyond presenting artworks, our mission is to contribute to an ecosystem in which artistic practice can be pursued, valued, and sustained. By bringing practitioners, collectors, and audiences into closer conversation, we hope to challenge the perception of art as an uncertain or unconventional career path and instead contribute to a culture where creative work is recognised as a viable and meaningful pursuit.',
+  'We see community not simply as something to gather, but something to build, nurture, and continually redefine.',
+];
+
+const vision = [
+  'We envision ARTfx as a growing presence in the contemporary art world, one that contributes to the visibility, recognition, and circulation of Nepali artistic practices beyond their immediate contexts.',
+  'As we grow alongside our artists, collaborators, and audiences, we aspire to see the artists we represent participate in prominent art fairs, exhibitions, and markets, occupying spaces where their practices can encounter new audiences and enter wider conversations.',
+  'Ultimately, we hope to play a part in how Nepali art is positioned and perceived globally. Not simply to find a place within the existing art world, but to contribute to how that world continues to take shape.',
+];
+
 const approach = [
   {
     number: '01',
@@ -65,12 +77,39 @@ const approach = [
     <div class="container about-story-grid">
       <div>
         <span class="eyebrow">Who we are</span>
-        <h2>An art and visual communication studio.</h2>
+        <h2>Connecting artists, collectors and art enthusiasts.</h2>
       </div>
       <div class="about-story-copy">
-        <p>ArtFX is an art and visual communication studio based in Lalitpur, Nepal. Our artists, designers, editors, animators and filmmakers turn research, public information and human stories into illustration, films, publications, identities and exhibitions.</p>
-        <p>We work across illustration, drawing, character design, visual development, photography, motion, publication and space. We do not begin with a fixed house style. We study the subject and develop a visual language that belongs to it.</p>
-        <p>Our illustrators sit with health specialists. Our designers find structure inside long reports. Our photographers and filmmakers notice the individual person in front of the camera. This collaboration gives the studio its character.</p>
+        <p>ARTfx is an emerging platform taking part in the contemporary art scene in Nepal with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts.</p>
+        <p>With a commitment to active engagement and thoughtful curation, we present work across all media including painting, drawing, sculpture, print, installation, photography and video. We aspire to build bridges between emerging and established artists, and to bring Nepali art to national and international audiences.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-manifesto about-mission">
+    <span class="about-manifesto-number" aria-hidden="true">01</span>
+    <div class="container about-manifesto-inner">
+      <div class="about-manifesto-heading">
+        <span class="eyebrow eyebrow--gold">Purpose</span>
+        <h2>Our <em>Mission</em></h2>
+      </div>
+      <div class="about-manifesto-copy">
+        {mission.slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}
+        <blockquote class="about-pullquote">{mission[2]}</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-vision">
+    <div class="container about-vision-grid">
+      <div class="about-vision-heading">
+        <span class="eyebrow eyebrow--gold">Direction</span>
+        <h2>Our <em>Vision</em></h2>
+        <span class="about-vision-seal" aria-hidden="true">ARTfx</span>
+      </div>
+      <div class="about-vision-copy">
+        {vision.slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}
+        <blockquote class="about-vision-quote">{vision[2]}</blockquote>
       </div>
     </div>
   </section>

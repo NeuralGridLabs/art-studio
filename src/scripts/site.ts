@@ -222,143 +222,71 @@ function renderSavedPage() {
 function setupHero(on: (...args: any[]) => void) {
   const hero = $<HTMLElement>('[data-hero-root]');
   if (!hero) return;
-  const slides = $$<HTMLElement>('[data-slide]', hero);
-  if (slides.length === 0) return;
-  const bars = $$<HTMLButtonElement>('[data-hero-bar]', hero);
-  const prev = $<HTMLButtonElement>('[data-carousel-prev]', hero);
-  const next = $<HTMLButtonElement>('[data-carousel-next]', hero);
-  const pause = $<HTMLButtonElement>('[data-carousel-pause]', hero);
-  const nextThumb = $<HTMLImageElement>('[data-hero-next-thumb]', hero);
-  const nextTitle = $<HTMLElement>('[data-hero-next-title]', hero);
-  const live = $<HTMLElement>('[data-hero-live]', hero);
-  const videos = $$<HTMLVideoElement>('[data-hero-video]', hero);
-  const interval = Number(hero.dataset.interval ?? 6000);
+  const stage = $<HTMLElement>('[data-hero-stage]', hero);
+  const track = $<HTMLElement>('[data-hero-track]', hero);
+  if (!stage || !track) return;
+
+  const toggle = $<HTMLButtonElement>('[data-hero-toggle]', hero);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let index = 0;
-  let elapsed = 0;
-  let last = performance.now();
-  let paused = reduced;
-  let holding = false;
-  let raf = 0;
-  let touchX = 0;
-  let mouseX = 0;
-  let dragging = false;
+  let manualPaused = false;
 
-  const preload = (position: number) => {
-    const slide = slides[position];
-    if (!slide) return;
-    const video = $<HTMLVideoElement>('[data-hero-video]', slide);
-    if (video) {
+  const videos = () => $$<HTMLVideoElement>('[data-hero-video]', track);
+
+  const measure = () => {
+    const setWidth = track.scrollWidth / 2;
+    const speed = parseFloat(getComputedStyle(hero).getPropertyValue('--hero-speed')) || 100;
+    if (setWidth > 0) track.style.setProperty('--hero-duration', `${Math.max(setWidth / speed, 1)}s`);
+  };
+
+  const updateState = () => {
+    const paused = manualPaused || reduced;
+    hero.dataset.paused = String(paused);
+    hero.dataset.reducedMotion = String(reduced);
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('aria-label', paused ? 'Play marquee' : 'Pause marquee');
+      toggle.disabled = reduced;
+    }
+  };
+
+  const playVideos = () => {
+    videos().forEach((video) => {
       video.preload = 'auto';
-      return;
-    }
-    const image = $<HTMLImageElement>('[data-hero-image]', slide);
-    if (!image) return;
-    const source = $<HTMLSourceElement>('source', slide);
-    const href = window.matchMedia('(max-width: 768px)').matches ? (source?.srcset || image.currentSrc || image.src) : (image.currentSrc || image.src);
-    if (href) {
-      const preloadImage = new Image();
-      preloadImage.src = href;
-    }
-  };
-
-  const syncVideos = () => {
-    videos.forEach((video) => {
-      const slide = video.closest<HTMLElement>('[data-slide]');
-      const active = slide ? slides.indexOf(slide) === index : false;
-      if (paused || !active) {
-        video.pause();
-      } else {
-        void video.play().catch(() => {});
-      }
+      if (video.readyState === 0) video.load();
+      void video.play().catch(() => {
+        on(video, 'canplay', () => void video.play(), { once: true });
+      });
     });
   };
 
-  const setSlide = (position: number) => {
-    const prevIndex = index;
-    index = (position + slides.length) % slides.length;
-    elapsed = 0;
-    slides.forEach((slide, slideIndex) => {
-      const active = slideIndex === index;
-      slide.classList.toggle('is-active', active);
-      slide.classList.toggle('is-prev', slideIndex === prevIndex && prevIndex !== index);
-      slide.setAttribute('aria-hidden', String(!active));
-      (slide as any).inert = !active;
+  if (toggle) {
+    on(toggle, 'click', () => {
+      if (reduced) return;
+      manualPaused = !manualPaused;
+      updateState();
     });
-    bars.forEach((bar, barIndex) => {
-      const active = barIndex === index;
-      bar.classList.toggle('is-active', active);
-      if (barIndex < index) bar.dataset.done = 'true';
-      else delete bar.dataset.done;
-      bar.setAttribute('aria-current', active ? 'true' : 'false');
-      const fill = $<HTMLElement>('[data-hero-bar-fill]', bar);
-      if (fill) fill.style.transform = `scaleX(${barIndex < index ? 1 : 0})`;
+  }
+
+  const loadDeferred = () => {
+    $$<HTMLImageElement>('[data-src]', track).forEach((image) => {
+      const source = $<HTMLSourceElement>('source', image.closest('picture') ?? image.parentElement ?? image);
+      if (source?.dataset.srcset) source.srcset = source.dataset.srcset;
+      if (image.dataset.src) image.src = image.dataset.src;
     });
-    const upcoming = slides[(index + 1) % slides.length];
-    preload((index + 1) % slides.length);
-    if (nextThumb && upcoming) nextThumb.src = upcoming.dataset.thumb ?? '';
-    const title = slides[index]?.dataset.title ?? '';
-    if (nextTitle) nextTitle.textContent = upcoming?.dataset.title ?? '';
-    if (live) live.textContent = `Slide ${index + 1} of ${slides.length}: ${title}`;
-    syncVideos();
+    playVideos();
+    measure();
   };
 
-  const setPaused = (value: boolean) => {
-    paused = value;
-    pause?.setAttribute('aria-pressed', String(paused));
-    pause?.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
-    const pauseIcon = $<HTMLElement>('.pause-icon', pause ?? hero);
-    const playIcon = $<HTMLElement>('.play-icon', pause ?? hero);
-    if (pauseIcon) pauseIcon.hidden = paused;
-    if (playIcon) playIcon.hidden = !paused;
-    syncVideos();
-  };
+  if (document.readyState === 'complete') loadDeferred();
+  else on(window, 'load', loadDeferred, { once: true });
 
-  const tick = (now: number) => {
-    const delta = Math.min(now - last, 100);
-    last = now;
-    if (!paused && !holding && slides.length > 1) {
-      elapsed += delta;
-      const fill = $<HTMLElement>('[data-hero-bar-fill]', bars[index] ?? hero);
-      if (fill) fill.style.transform = `scaleX(${Math.min(1, elapsed / interval)})`;
-      if (elapsed >= interval) setSlide(index + 1);
-    }
-    raf = requestAnimationFrame(tick);
-  };
+  const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(measure) : null;
+  resizeObserver?.observe(stage);
+  on(window, 'resize', measure);
+  on(window, 'astro:before-swap', () => resizeObserver?.disconnect());
 
-  if (prev) on(prev, 'click', () => setSlide(index - 1));
-  if (next) on(next, 'click', () => setSlide(index + 1));
-  bars.forEach((bar) => {
-    on(bar, 'click', () => setSlide(Number(bar.dataset.heroBar ?? 0)));
-  });
-  if (pause) on(pause, 'click', () => setPaused(!paused));
-  on(hero, 'mouseenter', () => { holding = true; });
-  on(hero, 'mouseleave', () => { holding = false; dragging = false; });
-  on(hero, 'focusin', () => { holding = true; });
-  on(hero, 'focusout', (event: FocusEvent) => {
-    if (!hero.contains(event.relatedTarget as Node)) holding = false;
-  });
-  on(hero, 'keydown', (event: KeyboardEvent) => {
-    if (event.key === 'ArrowLeft') { event.preventDefault(); setSlide(index - 1); }
-    if (event.key === 'ArrowRight') { event.preventDefault(); setSlide(index + 1); }
-  });
-  on(hero, 'mousedown', (event: MouseEvent) => { dragging = true; mouseX = event.clientX; });
-  on(window, 'mouseup', (event: MouseEvent) => {
-    if (!dragging) return;
-    dragging = false;
-    const distance = event.clientX - mouseX;
-    if (Math.abs(distance) > 45) setSlide(index + (distance < 0 ? 1 : -1));
-  });
-  on(hero, 'touchstart', (event: TouchEvent) => { touchX = event.changedTouches[0]?.clientX ?? 0; }, { passive: true });
-  on(hero, 'touchend', (event: TouchEvent) => {
-    const distance = (event.changedTouches[0]?.clientX ?? 0) - touchX;
-    if (Math.abs(distance) > 45) setSlide(index + (distance < 0 ? 1 : -1));
-  }, { passive: true });
-
-  setSlide(0);
-  setPaused(paused);
-  raf = requestAnimationFrame(tick);
-  on(window, 'astro:before-swap', () => cancelAnimationFrame(raf));
+  measure();
+  updateState();
 }
 
 function setupProjects(on: (...args: any[]) => void) {
@@ -432,12 +360,12 @@ function setupFilters(on: (...args: any[]) => void) {
     const medium = valueOf('medium');
     const yearFrom = valueOf('yearFrom');
     const yearTo = valueOf('yearTo');
-    const year = Number(card.dataset.year ?? 0);
+    const year = card.dataset.year ? Number(card.dataset.year) : undefined;
     if (category && card.dataset.category !== category) return false;
     if (artist && card.dataset.artist !== artist) return false;
     if (medium && card.dataset.medium !== medium) return false;
-    if (yearFrom && year < Number(yearFrom)) return false;
-    if (yearTo && year > Number(yearTo)) return false;
+    if (yearFrom && year !== undefined && year < Number(yearFrom)) return false;
+    if (yearTo && year !== undefined && year > Number(yearTo)) return false;
     return true;
   };
 
@@ -536,6 +464,86 @@ function setupDescription() {
     if (expanded) description.dataset.clamped = 'true';
     else delete description.dataset.clamped;
   });
+}
+
+function setupStatement(on: (...args: any[]) => void) {
+  const card = $<HTMLElement>('[data-statement-card]');
+  const preview = $<HTMLElement>('[data-statement-preview]', card ?? undefined);
+  const full = $<HTMLElement>('[data-statement-full]', card ?? undefined);
+  const button = $<HTMLButtonElement>('[data-statement-toggle]', card ?? undefined);
+  if (!preview || !full || !button) return;
+  on(button, 'click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    button.textContent = expanded ? 'Read full statement' : 'Show less';
+    preview.hidden = !expanded;
+    full.hidden = expanded;
+  });
+}
+
+function setupCardSlides(on: (...args: any[]) => void) {
+  $$<HTMLElement>('[data-card-slides]').forEach((card) => {
+    const slides = $$<HTMLImageElement>('[data-card-slide]', card);
+    const dots = $$<HTMLElement>('[data-slide-dot]', card);
+    const prev = $<HTMLButtonElement>('[data-slide-prev]', card);
+    const next = $<HTMLButtonElement>('[data-slide-next]', card);
+    if (slides.length < 2 || !prev || !next) return;
+    let index = 0;
+    const show = (target: number) => {
+      index = (target + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+    };
+    on(prev, 'click', (event: Event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      show(index - 1);
+    });
+    on(next, 'click', (event: Event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      show(index + 1);
+    });
+  });
+}
+
+function setupCardVideos() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$<HTMLVideoElement>('[data-card-video]').forEach((video) => {
+    video.muted = true;
+    if (reduced) {
+      video.removeAttribute('autoplay');
+      video.pause();
+      return;
+    }
+    void video.play().catch(() => {});
+  });
+}
+
+function setupArtworkGallery(on: (...args: any[]) => void) {
+  const image = $<HTMLImageElement>('[data-artwork-image]');
+  const zoom = $<HTMLButtonElement>('[data-lightbox-open]');
+  const count = $<HTMLElement>('[data-gallery-count]');
+  const thumbs = $$<HTMLButtonElement>('[data-gallery-thumb]');
+  if (!image || !zoom || thumbs.length === 0) return;
+  const show = (target: number) => {
+    const thumb = thumbs[target];
+    const src = thumb.dataset.galleryImage;
+    const alt = thumb.dataset.galleryAlt ?? '';
+    if (src) {
+      image.src = src;
+      image.alt = alt;
+      zoom.dataset.lightboxImage = src;
+      zoom.dataset.lightboxAlt = alt;
+    }
+    thumbs.forEach((button, i) => {
+      button.classList.toggle('series-thumb--current', i === target);
+      if (i === target) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+    if (count) count.textContent = `${target + 1} of ${thumbs.length}`;
+  };
+  thumbs.forEach((button, i) => on(button, 'click', () => show(i)));
 }
 
 function setupCopy() {
@@ -786,7 +794,7 @@ function setupIntro(on: (...args: any[]) => void) {
   if (pages.length === 0) return;
   const live = $<HTMLElement>('[data-intro-live]', root);
   const interval = Number(root.dataset.interval ?? 5000);
-  const duration = 1200;
+  const duration = 420;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let index = 0;
   let timer = 0;
@@ -881,6 +889,10 @@ function init() {
   setupProjects(on);
   setupFilters(on);
   setupDescription();
+  setupStatement(on);
+  setupCardSlides(on);
+  setupCardVideos();
+  setupArtworkGallery(on);
   setupCopy();
   setupSearch(on);
   setupLightbox(on);

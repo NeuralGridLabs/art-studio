@@ -8,14 +8,16 @@ import ArtistCard from '../components/ArtistCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import siteData from '../content/site.json';
 import heroData from '../content/hero.json';
-import { artistRefId, seriesRefId, sortSeriesWorks, thumbFor } from '../lib/content';
+import { artistRefId, thumbFor } from '../lib/content';
 
 const site = siteData.main;
-const [works, artists, projects, seriesList] = await Promise.all([
+const aboutParagraphs = site.about.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
+const introLead = aboutParagraphs[0] ?? '';
+const introRest = aboutParagraphs.slice(1).join(' ');
+const [works, artists, projects] = await Promise.all([
   getCollection('artworks'),
   getCollection('artists'),
   getCollection('projects'),
-  getCollection('series'),
 ]);
 const artistNames = new Map(artists.map((artist) => [artist.id, artist.data.name]));
 const worksByArtist = new Map<string, typeof works>();
@@ -40,19 +42,16 @@ const slides = heroData.slides.map((slide) => {
   };
 });
 
-const seriesGroups = seriesList
-  .map((series) => ({
-    series,
-    works: sortSeriesWorks(works.filter((work) => seriesRefId(work.data.series) === series.id)),
-  }))
-  .filter((group) => group.works.length > 0);
-const featuredIds = new Set(seriesGroups.flatMap((group) => group.works.map((work) => work.id)));
-const featured = [
-  ...seriesGroups.flatMap((group) => group.works),
-  ...works.filter((work) => work.data.featured && !featuredIds.has(work.id)),
-].slice(0, 8);
+const recentArtistIds = ['shreenidhi', 'aarya-maharjan', 'arya-udas', 'shreya-bajracharya', 'samip-limbu'];
+const featured = recentArtistIds.flatMap((artistId) =>
+  works
+    .filter((work) => artistRefId(work.data.artist) === artistId)
+    .sort((a, b) => Number(Boolean(b.data.featured)) - Number(Boolean(a.data.featured)) || (a.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) - (b.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) || a.id.localeCompare(b.id))
+    .slice(0, 2),
+);
 const categoryCounts = new Map<string, number>();
 for (const work of works) {
+  if (!work.data.category) continue;
   categoryCounts.set(work.data.category, (categoryCounts.get(work.data.category) ?? 0) + 1);
 }
 const categoryCount = categoryCounts.size;
@@ -73,6 +72,25 @@ const featuredProjects = projects
 
 <Base description={site.metaDescription}>
   <HeroCarousel slides={slides} tagline={site.tagline} />
+  <section class="home-intro">
+    <div class="container home-intro-inner">
+      <div class="home-intro-heading">
+        <span class="eyebrow eyebrow--gold">Welcome to ArtFX</span>
+        <h2 class="home-intro-title">Art that asks you to <em>linger.</em></h2>
+        <span class="home-intro-script" aria-hidden="true">look closer · stay a while</span>
+      </div>
+      <div class="home-intro-lead">
+        <span class="home-intro-lead-mark" aria-hidden="true">“</span>
+        <p>{introLead}</p>
+      </div>
+      <div class="home-intro-note">
+        <span class="home-intro-note-label">The wider frame</span>
+        <span class="home-intro-note-rule" aria-hidden="true"></span>
+        <p>{introRest}</p>
+      </div>
+    </div>
+    <span class="home-intro-watermark" aria-hidden="true">ArtFX</span>
+  </section>
   <IntroBanner
     stats={[
       { value: String(works.length).padStart(2, '0'), label: 'Works' },
@@ -90,7 +108,14 @@ const featuredProjects = projects
         <a class="section-link" href="/works">All works <span aria-hidden="true">→</span></a>
       </div>
       <div class="art-grid">
-        {featured.map((work, index) => <ArtworkCard artwork={work} order={index} square />)}
+        {featured.map((work, index) => (
+          <ArtworkCard
+            artwork={work}
+            order={index}
+            square
+            contain={work.id === 'i-would-give-you-the-whole-sky'}
+          />
+        ))}
       </div>
     </div>
   </section>

@@ -2,7 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArtworkCard from '../../components/ArtworkCard.astro';
-import { artistRefId, seriesRefId, sortSeriesWorks, thumbFor } from '../../lib/content';
+import { artistRefId, seriesRefId, sortSeriesWorks, thumbFor, thumbForImage } from '../../lib/content';
 
 export async function getStaticPaths() {
   const artists = await getCollection('artists');
@@ -15,8 +15,17 @@ if (!artist) return Astro.redirect('/artists');
 const [works, allSeries] = await Promise.all([getCollection('artworks'), getCollection('series')]);
 const artistWorks = works
   .filter((work) => artistRefId(work.data.artist) === artist.id)
-  .sort((a, b) => a.data.title.localeCompare(b.data.title));
-const previews = artistWorks.slice(0, 4);
+  .sort((a, b) => artist.id === 'arya-udas'
+    ? a.id.localeCompare(b.id)
+    : a.data.title.localeCompare(b.data.title));
+const previews = ['aarya-maharjan', 'shreya-bajracharya'].includes(artist.id)
+  ? artistWorks
+      .flatMap((work) => [
+        { src: thumbFor(work), alt: work.data.alt ?? '' },
+        ...work.data.images.slice(1).map((item) => ({ src: thumbForImage(item.image), alt: item.alt })),
+      ])
+      .slice(0, 4)
+  : artistWorks.slice(0, 4).map((work) => ({ src: thumbFor(work), alt: work.data.alt ?? '' }));
 const artistSeries = allSeries
   .filter((item) => seriesRefId(item.data.artist) === artist.id)
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
@@ -35,8 +44,8 @@ const bio = (artist.body ?? '').replace(/\s+/g, ' ').trim();
           <img src={artist.data.photo} alt={`Portrait of ${artist.data.name}`} width="900" height="1125" />
         ) : previews.length ? (
           <div class="artist-collage artist-collage--large">
-            {previews.map((work) => (
-              <img src={thumbFor(work)} alt={work.data.alt ?? ''} loading="lazy" decoding="async" width="450" height="562" />
+            {previews.map((preview) => (
+              <img src={preview.src} alt={preview.alt} loading="lazy" decoding="async" width="450" height="562" />
             ))}
           </div>
         ) : (

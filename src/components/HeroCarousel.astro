@@ -17,96 +17,86 @@ interface Props {
 }
 
 const { slides, tagline } = Astro.props;
-const interval = 4000;
-const total = String(slides.length).padStart(2, '0');
-const nextSlide = slides[1] ?? slides[0];
+const marqueeSlides = [...slides, ...slides];
+const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
 ---
 <section
   class="hero"
   data-hero-root
-  data-carousel
-  data-interval={interval}
-  tabindex="0"
-  aria-roledescription="carousel"
-  aria-label="Featured exhibitions"
+  data-marquee
+  aria-label="Featured artwork marquee"
 >
-  <div class="hero-glow hero-glow--gold" aria-hidden="true"></div>
-  <div class="hero-glow hero-glow--berry" aria-hidden="true"></div>
-
-  <p class="sr-only" aria-live="polite" aria-atomic="true" data-hero-live>
-    {slides[0] ? `Slide 1 of ${slides.length}: ${slides[0].title}` : ''}
-  </p>
-
-  <div class="hero-stage">
-    {slides.map((slide, index) => (
-      <div
-        class:list={['hero-slide', { 'is-active': index === 0 }]}
-        data-slide
-        data-index={index}
-        data-thumb={slide.mobileImage}
-        data-title={slide.title}
-        role="group"
-        aria-roledescription="slide"
-        aria-label={`${index + 1} of ${slides.length}: ${slide.title}`}
-        aria-hidden={index === 0 ? 'false' : 'true'}
-        inert={index !== 0}
-        style={`--focus:50% 50%; --hero-interval:${interval}ms`}
-      >
-        {slide.video ? (
-          <video
-            class="hero-image"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload={index === 0 ? 'auto' : 'metadata'}
-            poster={slide.mobileImage}
-            aria-hidden="true"
-            data-hero-video
+  <div class="hero-stage" data-hero-stage>
+    <div class="hero-track" data-hero-track>
+      {marqueeSlides.map((slide, index) => {
+        const originalIndex = index % slides.length;
+        const isCopy = index >= slides.length;
+        const eager = originalIndex < 3;
+        return (
+          <div
+            class:list={['hero-slide', { 'is-copy': isCopy, 'has-video': Boolean(slide.video) }]}
+            data-slide
+            data-hero-copy={isCopy ? 'true' : 'false'}
+            data-hero-video-slide={slide.video ? 'true' : undefined}
+            data-title={slide.title}
+            role={isCopy ? undefined : 'group'}
+            aria-roledescription={isCopy ? undefined : 'slide'}
+            aria-label={isCopy ? undefined : `${originalIndex + 1} of ${slides.length}: ${slide.title}`}
+            aria-hidden={isCopy ? 'true' : undefined}
+            inert={isCopy}
           >
-            <source src={slide.video} type="video/mp4" />
-          </video>
-        ) : (
-          <picture class="hero-picture">
-            <source media="(max-width: 768px)" srcset={slide.mobileImage} />
-            <img
-              class="hero-image"
-              src={slide.desktopImage}
-              alt={slide.alt}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              fetchpriority={index === 0 ? 'high' : 'auto'}
-              decoding="async"
-              data-hero-image
-            />
-          </picture>
-        )}
-      </div>
-    ))}
-  </div>
-
-  <div class="hero-rail" aria-hidden="true">
-    <span>Scroll to explore</span>
-    <span class="hero-rail-line"></span>
+            <picture class="hero-picture">
+              <source
+                media="(max-width: 768px)"
+                srcset={eager ? slide.mobileImage : placeholder}
+                data-srcset={eager ? undefined : slide.mobileImage}
+              />
+              <img
+                class="hero-image"
+                src={eager ? slide.desktopImage : placeholder}
+                data-src={eager ? undefined : slide.desktopImage}
+                alt={slide.alt}
+                loading="eager"
+                fetchpriority={eager ? 'high' : 'low'}
+                decoding="async"
+                data-hero-image
+              />
+            </picture>
+            {slide.video && (
+              <video
+                class="hero-video"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster={slide.mobileImage}
+                aria-hidden="true"
+                data-hero-video
+              >
+                <source src={slide.video} type="video/mp4" />
+              </video>
+            )}
+          </div>
+        );
+      })}
+    </div>
   </div>
 
   <div class="hero-controls">
-    <div class="hero-progress" role="group" aria-label="Choose artwork">
-      {slides.map((slide, index) => (
-        <button
-          class:list={['hero-bar', { 'is-active': index === 0 }]}
-          type="button"
-          data-hero-bar={index}
-          aria-label={`Show artwork ${index + 1}: ${slide.title}`}
-          aria-current={index === 0 ? 'true' : undefined}
-        >
-          <span data-hero-bar-fill></span>
-        </button>
-      ))}
-    </div>
-    <div class="hero-buttons" aria-hidden="true" style="display:none">
-      <button class="hero-btn" type="button" data-carousel-prev aria-label="Previous artwork"></button>
-      <button class="hero-btn hero-pause" type="button" data-carousel-pause aria-pressed="false" aria-label="Pause slideshow"></button>
-      <button class="hero-btn" type="button" data-carousel-next aria-label="Next artwork"></button>
-    </div>
+    <button
+      class="hero-toggle"
+      type="button"
+      data-hero-toggle
+      aria-label="Pause marquee"
+      aria-pressed="false"
+    >
+      <svg class="hero-icon-pause" viewBox="0 0 12 12" aria-hidden="true">
+        <rect x="1" y="1" width="3.5" height="10" />
+        <rect x="7.5" y="1" width="3.5" height="10" />
+      </svg>
+      <svg class="hero-icon-play" viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M2 1v10l9-5z" />
+      </svg>
+    </button>
   </div>
 </section>

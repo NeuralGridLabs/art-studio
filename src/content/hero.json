@@ -1,6 +1,46 @@
 {
   "slides": [
     {
+      "image": "banner-k",
+      "desktopImage": "/uploads/hero/desktop/banner-k.webp",
+      "mobileImage": "/uploads/hero/mobile/banner-k.webp",
+      "title": "Banner K",
+      "subtitle": "",
+      "alt": "Full width banner image K",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "banner-s",
+      "desktopImage": "/uploads/hero/desktop/banner-s.webp",
+      "mobileImage": "/uploads/hero/mobile/banner-s.webp",
+      "title": "Banner S",
+      "subtitle": "",
+      "alt": "Full width banner image S",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "banner-u",
+      "desktopImage": "/uploads/hero/desktop/banner-u.webp",
+      "mobileImage": "/uploads/hero/mobile/banner-u.webp",
+      "title": "Banner U",
+      "subtitle": "",
+      "alt": "Full width banner image U",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "workinprogress_22",
+      "desktopImage": "/uploads/hero/desktop/workinprogress_22.webp",
+      "mobileImage": "/uploads/hero/mobile/workinprogress_22.webp",
+      "title": "storehouse III",
+      "subtitle": "Shreenidhi Khadka",
+      "alt": "storehouse III",
+      "link": "/artworks/workinprogress_22/",
+      "linkLabel": "View artwork"
+    },
+    {
       "image": "full-banner-01",
       "desktopImage": "/uploads/hero/desktop/full-banner-01.webp",
       "mobileImage": "/uploads/hero/mobile/full-banner-01.webp",
@@ -20,6 +60,67 @@
       "alt": "Featured studio film",
       "link": "/works/",
       "linkLabel": "View works"
+    },
+    {
+      "image": "shreya-video",
+      "desktopImage": "/uploads/hero/desktop/shreya-video-poster.webp",
+      "mobileImage": "/uploads/hero/mobile/shreya-video-poster.webp",
+      "video": "/uploads/hero/shreya-video.mp4",
+      "title": "As a way of Remembering You",
+      "subtitle": "Shreya Bajracharya",
+      "alt": "As a way of Remembering You video",
+      "link": "/artworks/as-a-way-of-remembering-you-video-1/",
+      "linkLabel": "View artwork"
+    },
+    {
+      "image": "arya-banner-1",
+      "desktopImage": "/uploads/hero/desktop/arya-banner-1.webp",
+      "mobileImage": "/uploads/hero/mobile/arya-banner-1.webp",
+      "title": "Selected work",
+      "subtitle": "Arya Udas",
+      "alt": "Artwork by Arya Udas",
+      "link": "/artists/arya-udas/",
+      "linkLabel": "View artist"
+    },
+    {
+      "image": "arya-banner-2",
+      "desktopImage": "/uploads/hero/desktop/arya-banner-2.webp",
+      "mobileImage": "/uploads/hero/mobile/arya-banner-2.webp",
+      "title": "Selected work",
+      "subtitle": "Arya Udas",
+      "alt": "Artwork by Arya Udas",
+      "link": "/artists/arya-udas/",
+      "linkLabel": "View artist"
+    },
+    {
+      "image": "samip-autumn-bloom",
+      "desktopImage": "/uploads/hero/desktop/samip-autumn-bloom.webp",
+      "mobileImage": "/uploads/hero/mobile/samip-autumn-bloom.webp",
+      "title": "Autumn Bloom",
+      "subtitle": "Samip Limbu",
+      "alt": "Autumn Bloom by Samip Limbu",
+      "link": "/artworks/autumn-bloom/",
+      "linkLabel": "View artwork"
+    },
+    {
+      "image": "samip-neverlane",
+      "desktopImage": "/uploads/hero/desktop/samip-neverlane.webp",
+      "mobileImage": "/uploads/hero/mobile/samip-neverlane.webp",
+      "title": "Neverlane",
+      "subtitle": "Samip Limbu",
+      "alt": "Neverlane by Samip Limbu",
+      "link": "/artworks/neverlane/",
+      "linkLabel": "View artwork"
+    },
+    {
+      "image": "samip-outgrow",
+      "desktopImage": "/uploads/hero/desktop/samip-outgrow.webp",
+      "mobileImage": "/uploads/hero/mobile/samip-outgrow.webp",
+      "title": "Outgrow",
+      "subtitle": "Samip Limbu",
+      "alt": "Outgrow by Samip Limbu",
+      "link": "/artworks/outgrow/",
+      "linkLabel": "View artwork"
     },
     {
       "image": "full-banner-05",

@@ -3,7 +3,7 @@ import { getCollection, getEntry, render, type CollectionEntry } from 'astro:con
 import Base from '../../layouts/Base.astro';
 import ArtworkCard from '../../components/ArtworkCard.astro';
 import Lightbox from '../../components/Lightbox.astro';
-import { artistRefId, firstSentences, seriesRefId, sortSeriesWorks, sourceLabel, thumbFor } from '../../lib/content';
+import { artistRefId, firstSentences, seriesRefId, sortSeriesWorks, sourceLabel, thumbFor, thumbForImage } from '../../lib/content';
 
 export async function getStaticPaths() {
   const works = await getCollection('artworks');
@@ -31,6 +31,25 @@ const { Content } = await render(work);
 const artist = await getEntry(work.data.artist);
 const artistId = artistRefId(work.data.artist);
 const allWorks = await getCollection('artworks');
+const isArya = artistId === 'arya-udas';
+const isAarya = artistId === 'aarya-maharjan';
+const isShreya = artistId === 'shreya-bajracharya';
+const isShreenidhi = artistId === 'shreenidhi';
+const isSamip = artistId === 'samip-limbu';
+const useArtistNav = isArya || isAarya || isShreya;
+const showArtistWorks = useArtistNav || isShreenidhi || isSamip;
+const useStatementToggle = isAarya || isShreya;
+const galleryImages = work.data.images;
+const hasGallery = !work.data.video && galleryImages.length > 1;
+const hasVideo = Boolean(work.data.video);
+const artistWorks = allWorks
+  .filter((item) => artistRefId(item.data.artist) === artistId)
+  .sort((a, b) => useArtistNav
+    ? a.id.localeCompare(b.id)
+    : a.data.title.localeCompare(b.data.title));
+const artistIndex = artistWorks.findIndex((item) => item.id === work.id);
+const artistPrev = artistWorks[(artistIndex - 1 + artistWorks.length) % artistWorks.length];
+const artistNext = artistWorks[(artistIndex + 1) % artistWorks.length];
 const series = work.data.series ? await getEntry(work.data.series) : undefined;
 const seriesId = seriesRefId(work.data.series);
 const seriesWorks = series
@@ -44,6 +63,10 @@ const seriesNext = seriesWorks.length
   ? seriesWorks[(seriesIndex + 1) % seriesWorks.length]
   : undefined;
 const seriesSummary = firstSentences(series?.body, 2);
+const seriesParagraphs = (series?.body ?? '')
+  .split(/\n\s*\n/)
+  .map((paragraph) => paragraph.trim())
+  .filter(Boolean);
 const related = allWorks
   .filter((candidate) => candidate.id !== work.id)
   .sort((a, b) => {
@@ -56,16 +79,32 @@ const related = allWorks
     return score(b) - score(a) || orderA - orderB || a.data.title.localeCompare(b.data.title);
   })
   .slice(0, 4);
-const artistSummary = artist?.body?.split(/\n\s*\n/)[0]?.trim() ?? '';
+const artistSummary = useArtistNav
+  ? firstSentences(artist?.body, 2)
+  : (artist?.body?.split(/\n\s*\n/)[0]?.trim() ?? '');
+const statementParagraphs = (artist?.data.statement ?? '')
+  .split(/\n\s*\n/)
+  .map((paragraph) => paragraph.trim())
+  .filter(Boolean);
+const hasStatement = statementParagraphs.length > 0 && useArtistNav;
+const statementTitle = useStatementToggle ? artist?.data.statementTitle ?? 'Artist statement' : 'Artist statement';
+const hasMetadata = Boolean(work.data.subject || work.data.credit || work.data.source);
+const showIndex = !isAarya && !isShreya;
+const stripWorks = isArya ? artistWorks : seriesWorks;
+const stripIndex = isArya ? artistIndex : seriesIndex;
 const titleLength = work.data.title.length;
-const titleClass = titleLength > 70 ? ' artwork-title--long' : titleLength > 42 ? ' artwork-title--medium' : '';
+const titleClass = `${titleLength > 70 ? ' artwork-title--long' : titleLength > 30 ? ' artwork-title--medium' : ''}${isShreya ? ' artwork-title--shreya' : ''}`;
 const currentIndex = ordered.findIndex((item) => item.id === work.id) + 1;
 const hasDescription = Boolean(work.body?.trim());
 const meta = [artist?.data.name, work.data.medium, work.data.year ? String(work.data.year) : ''].filter(Boolean);
 const pageDescription = `${work.data.title}${meta.length ? ` — ${meta.join(', ')}` : ''}.`;
-const pager = seriesPrev && seriesNext
-  ? { prev: seriesPrev, next: seriesNext, label: 'Series navigation', prevLabel: '← Previous in series', nextLabel: 'Next in series →' }
-  : { prev, next, label: 'Artwork navigation', prevLabel: '← Previous', nextLabel: 'Next →' };
+const pager = useArtistNav
+  ? { prev: artistPrev, next: artistNext, label: 'Artist navigation', prevLabel: `← Previous by ${artist?.data.name ?? 'artist'}`, nextLabel: `Next by ${artist?.data.name ?? 'artist'} →` }
+  : seriesPrev && seriesNext
+    ? { prev: seriesPrev, next: seriesNext, label: 'Series navigation', prevLabel: '← Previous in series', nextLabel: 'Next in series →' }
+    : { prev, next, label: 'Artwork navigation', prevLabel: '← Previous', nextLabel: 'Next →' };
+const sectionHeading = showArtistWorks ? `More by ${artist?.data.name ?? 'artist'}` : 'Related works';
+const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== work.id) : related;
 ---
 
 <Base title={work.data.title} description={pageDescription}>
@@ -73,27 +112,76 @@ const pager = seriesPrev && seriesNext
     <div class="container">
       <div class="artwork-top">
         <div class="artwork-viewer" data-artwork-viewer>
-          <button class="artwork-image-btn" type="button" data-lightbox-open aria-label={`Zoom ${work.data.title}`}>
-            <span class="artwork-image-frame">
-              <img
-                src={work.data.image}
-                alt={work.data.alt ?? work.data.title}
+          {hasVideo ? (
+            <div class="artwork-video-frame">
+              <video
+                src={work.data.video}
+                poster={work.data.image}
                 width={work.data.width}
                 height={work.data.height}
-                decoding="async"
-                data-artwork-image
-                transition:name={`work-image-${work.id}`}
-              />
-            </span>
-            <span class="zoom-hint" aria-hidden="true">Click to zoom</span>
-          </button>
-          {series && seriesWorks.length > 0 && (
-            <nav class="series-thumbs" aria-label="Works in this series">
-              <a class="series-thumbs-label" href={`/series/${series.id}`}>
-                Series: {series.data.title} <span aria-hidden="true">·</span> {seriesIndex + 1} of {seriesWorks.length}
+                controls
+                playsinline
+                preload="metadata"
+                aria-label={`Play ${work.data.title}`}
+              ></video>
+            </div>
+          ) : (
+            <button
+              class="artwork-image-btn"
+              type="button"
+              data-lightbox-open
+              data-lightbox-image={work.data.image}
+              data-lightbox-alt={work.data.alt ?? work.data.title}
+              aria-label={`Zoom ${work.data.title}`}
+            >
+              <span class="artwork-image-frame">
+                <img
+                  src={work.data.image}
+                  alt={work.data.alt ?? work.data.title}
+                  width={work.data.width}
+                  height={work.data.height}
+                  decoding="async"
+                  data-artwork-image
+                  transition:name={`work-image-${work.id}`}
+                />
+              </span>
+              <span class="zoom-hint" aria-hidden="true">Click to zoom</span>
+            </button>
+          )}
+          {hasGallery && (
+            <nav class="series-thumbs" aria-label={`Images in ${work.data.title}`}>
+              <span class="series-thumbs-label">Images <span aria-hidden="true">·</span> <span data-gallery-count>1 of {galleryImages.length}</span></span>
+              <div class="series-thumbs-strip">
+                {galleryImages.map((item, index) => (
+                  <button
+                    class:list={['series-thumb', { 'series-thumb--current': index === 0 }]}
+                    type="button"
+                    data-gallery-thumb
+                    data-gallery-image={item.image}
+                    data-gallery-alt={item.alt || work.data.alt || work.data.title}
+                    aria-label={`Show image ${index + 1}`}
+                    aria-current={index === 0 ? 'true' : undefined}
+                  >
+                    <img
+                      src={thumbForImage(item.image)}
+                      alt={item.alt || work.data.alt || work.data.title}
+                      width="240"
+                      height="180"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                ))}
+              </div>
+            </nav>
+          )}
+          {stripWorks.length > 0 && (
+            <nav class="series-thumbs" aria-label={isArya ? 'Works by Arya Udas' : 'Works in this series'}>
+              <a class="series-thumbs-label" href={isArya ? `/artists/${artistId}` : `/series/${series?.id}`}>
+                {isArya ? artist?.data.name : `Series: ${series?.data.title}`} <span aria-hidden="true">·</span> {stripIndex + 1} of {stripWorks.length}
               </a>
               <div class="series-thumbs-strip">
-                {seriesWorks.map((item) => (
+                {stripWorks.map((item) => (
                   <a
                     class:list={['series-thumb', { 'series-thumb--current': item.id === work.id }]}
                     href={`/artworks/${item.id}`}
@@ -116,31 +204,63 @@ const pager = seriesPrev && seriesNext
         </div>
 
         <div class="artwork-info">
-          <span class="eyebrow">{work.data.category}</span>
+          {work.data.category && <span class="eyebrow">{work.data.category}</span>}
           <h1 class={titleClass.trim() || undefined}>{work.data.title}</h1>
           <div class="artwork-artist-block">
             <span class="artist-label">Artist</span>
             <a class="artwork-artist" href={`/artists/${artistId}`}>{artist?.data.name ?? 'Artist'}</a>
             {artistSummary && <p class="artist-summary">{artistSummary}</p>}
+            {useArtistNav && <a class="text-link" href={`/artists/${artistId}/`}>Read more</a>}
           </div>
+          {work.data.medium && (
+            <p class="artwork-size">
+              <span>Medium</span>
+              {work.data.medium}
+            </p>
+          )}
+          {(work.data.dimensions || work.data.year) && (
+            <p class="artwork-size">
+              {work.data.dimensions && <><span>Size</span>{work.data.dimensions}</>}
+              {work.data.year && <><span>Year</span>{work.data.year}</>}
+            </p>
+          )}
+          {hasStatement && !useStatementToggle && (
+            <div class="series-card">
+              <span class="eyebrow">Artist statement</span>
+              {statementParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          )}
+          {hasStatement && useStatementToggle && (
+            <div class="series-card statement-card" data-statement-card>
+              <span class="eyebrow">Artist statement</span>
+              <strong>{statementTitle}</strong>
+              <p data-statement-preview>{firstSentences(statementParagraphs[0], 2)}</p>
+              <div data-statement-full hidden>
+                {statementParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+              <button class="series-card-link" type="button" data-statement-toggle aria-expanded="false">Read full statement</button>
+            </div>
+          )}
           {series && (
-            <a class="series-card" href={`/series/${series.id}`}>
+            <div class="series-card statement-card" data-statement-card>
               <span class="eyebrow">Series</span>
               <strong>Part of the series {series.data.title}</strong>
-              {seriesSummary && <p>{seriesSummary}</p>}
-              <span class="series-card-link">Read the full statement <span aria-hidden="true">→</span></span>
-            </a>
+              {seriesSummary && <p data-statement-preview>{seriesSummary}</p>}
+              <div data-statement-full hidden>
+                {seriesParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+              <button class="series-card-link" type="button" data-statement-toggle aria-expanded="false">Read full statement</button>
+            </div>
           )}
-          <p class="artwork-index muted">{currentIndex} / {ordered.length}</p>
+          {showIndex && <p class="artwork-index muted">{currentIndex} / {ordered.length}</p>}
 
-          <dl class="metadata">
-            {work.data.year && <div><dt>Year</dt><dd>{work.data.year}</dd></div>}
-            {work.data.medium && <div><dt>Medium</dt><dd>{work.data.medium}</dd></div>}
-            {work.data.dimensions && <div><dt>Size</dt><dd>{work.data.dimensions}</dd></div>}
-            {work.data.subject && <div><dt>Subject</dt><dd>{work.data.subject}</dd></div>}
-            {work.data.credit && <div><dt>Credit</dt><dd>{work.data.credit}</dd></div>}
-            {work.data.source && <div><dt>Source</dt><dd>{sourceLabel(work.data.source)}</dd></div>}
-          </dl>
+          {hasMetadata && (
+            <dl class="metadata">
+              {work.data.subject && <div><dt>Subject</dt><dd>{work.data.subject}</dd></div>}
+              {work.data.credit && <div><dt>Credit</dt><dd>{work.data.credit}</dd></div>}
+              {work.data.source && <div><dt>Source</dt><dd>{sourceLabel(work.data.source)}</dd></div>}
+            </dl>
+          )}
 
           {hasDescription && (
             <div class="description-wrap">
@@ -175,17 +295,19 @@ const pager = seriesPrev && seriesNext
     </div>
   </article>
 
-  <section class="section section--alt">
-    <div class="container">
-      <div class="section-head centered">
-        <span class="eyebrow">Keep looking</span>
-        <h2>Related works</h2>
+  {sectionWorks.length > 0 && (
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow">{showArtistWorks ? 'More by' : 'Keep looking'}</span>
+          <h2>{sectionHeading}</h2>
+        </div>
+        <div class="art-grid">
+          {sectionWorks.map((item, index) => <ArtworkCard artwork={item} order={index} />)}
+        </div>
       </div>
-      <div class="art-grid">
-        {related.map((item, index) => <ArtworkCard artwork={item} order={index} />)}
-      </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <Lightbox image={work.data.image} alt={work.data.alt ?? work.data.title} caption={work.data.title} />
 </Base>

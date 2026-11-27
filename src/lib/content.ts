@@ -2,8 +2,12 @@ import type { CollectionEntry } from 'astro:content';
 
 export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
+export function thumbForImage(image: string): string {
+  return image.replace(/\.webp$/i, '-thumb.webp');
+}
+
 export function thumbFor(artwork: CollectionEntry<'artworks'>): string {
-  return artwork.data.thumb ?? artwork.data.image.replace(/\.webp$/i, '-thumb.webp');
+  return artwork.data.thumb ?? thumbForImage(artwork.data.image);
 }
 
 export function formatDate(date: Date): string {

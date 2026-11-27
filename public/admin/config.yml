@@ -35,6 +35,16 @@ collections:
       - { label: Image, name: image, widget: image }
       - { label: Thumbnail, name: thumb, widget: image, required: false }
       - { label: Alt text, name: alt, widget: string, required: false }
+      - { label: Video (optional), name: video, widget: file, required: false, hint: "MP4 shown instead of the main image when present" }
+      - label: Gallery images
+        name: images
+        widget: list
+        required: false
+        hint: "Optional extra images. The first image is the main work."
+        summary: "{{image}}"
+        fields:
+          - { label: Image, name: image, widget: image, required: true }
+          - { label: Alt text, name: alt, widget: string, required: false }
       - { label: Short description, name: description, widget: text, required: false }
       - { label: Internal notes (not shown), name: notes, widget: text, required: false }
       - { label: Year, name: year, widget: number, value_type: int, required: false }
@@ -89,6 +99,8 @@ collections:
       - { label: Location, name: location, widget: string, required: false }
       - { label: Nationality, name: nationality, widget: string, required: false }
       - { label: Born, name: born, widget: string, required: false }
+      - { label: Statement, name: statement, widget: markdown, required: false }
+      - { label: Statement heading, name: statementTitle, widget: string, required: false }
       - { label: Internal notes (not shown), name: notes, widget: text, required: false }
       - { label: Biography, name: body, widget: markdown }
 
