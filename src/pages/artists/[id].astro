@@ -2,7 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArtworkCard from '../../components/ArtworkCard.astro';
-import { artistRefId, seriesRefId, sortSeriesWorks, thumbFor, thumbForImage } from '../../lib/content';
+import { artistRefId, hasSeriesPage, seriesRefId, sortSeriesWorks, thumbFor, thumbForImage } from '../../lib/content';
 
 export async function getStaticPaths() {
   const artists = await getCollection('artists');
@@ -27,7 +27,7 @@ const previews = ['aarya-maharjan', 'shreya-bajracharya'].includes(artist.id)
       .slice(0, 4)
   : artistWorks.slice(0, 4).map((work) => ({ src: thumbFor(work), alt: work.data.alt ?? '' }));
 const artistSeries = allSeries
-  .filter((item) => seriesRefId(item.data.artist) === artist.id)
+  .filter((item) => hasSeriesPage(item.id) && seriesRefId(item.data.artist) === artist.id)
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
 const seriesPreviews = artistSeries.map((item) => ({
   series: item,

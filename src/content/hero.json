@@ -1,34 +1,24 @@
 {
   "slides": [
     {
-      "image": "banner-k",
-      "desktopImage": "/uploads/hero/desktop/banner-k.webp",
-      "mobileImage": "/uploads/hero/mobile/banner-k.webp",
-      "title": "Banner K",
+      "image": "full-banner-02",
+      "desktopImage": "/uploads/hero/desktop/full-banner-02.webp",
+      "mobileImage": "/uploads/hero/mobile/full-banner-02.webp",
+      "title": "Banner 7",
       "subtitle": "",
-      "alt": "Full width banner image K",
+      "alt": "Full width banner image 7",
       "link": "/works/",
       "linkLabel": "View works"
     },
     {
-      "image": "banner-s",
-      "desktopImage": "/uploads/hero/desktop/banner-s.webp",
-      "mobileImage": "/uploads/hero/mobile/banner-s.webp",
-      "title": "Banner S",
-      "subtitle": "",
-      "alt": "Full width banner image S",
-      "link": "/works/",
-      "linkLabel": "View works"
-    },
-    {
-      "image": "banner-u",
-      "desktopImage": "/uploads/hero/desktop/banner-u.webp",
-      "mobileImage": "/uploads/hero/mobile/banner-u.webp",
-      "title": "Banner U",
-      "subtitle": "",
-      "alt": "Full width banner image U",
-      "link": "/works/",
-      "linkLabel": "View works"
+      "image": "samip-neverlane",
+      "desktopImage": "/uploads/hero/desktop/samip-neverlane.webp",
+      "mobileImage": "/uploads/hero/mobile/samip-neverlane.webp",
+      "title": "Neverlane",
+      "subtitle": "Samip Limbu",
+      "alt": "Neverlane by Samip Limbu",
+      "link": "/artworks/neverlane/",
+      "linkLabel": "View artwork"
     },
     {
       "image": "workinprogress_22",
@@ -41,16 +31,6 @@
       "linkLabel": "View artwork"
     },
     {
-      "image": "full-banner-01",
-      "desktopImage": "/uploads/hero/desktop/full-banner-01.webp",
-      "mobileImage": "/uploads/hero/mobile/full-banner-01.webp",
-      "title": "Banner 1",
-      "subtitle": "",
-      "alt": "Full width banner image 1",
-      "link": "/works/",
-      "linkLabel": "View works"
-    },
-    {
       "image": "banner-video",
       "desktopImage": "/uploads/hero/desktop/banner-video-poster.webp",
       "mobileImage": "/uploads/hero/mobile/banner-video-poster.webp",
@@ -58,6 +38,36 @@
       "title": "Studio film",
       "subtitle": "",
       "alt": "Featured studio film",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "full-banner-08",
+      "desktopImage": "/uploads/hero/desktop/full-banner-08.webp",
+      "mobileImage": "/uploads/hero/mobile/full-banner-08.webp",
+      "title": "Banner 5",
+      "subtitle": "",
+      "alt": "Full width banner image 5",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "arya-banner-1",
+      "desktopImage": "/uploads/hero/desktop/arya-banner-1.webp",
+      "mobileImage": "/uploads/hero/mobile/arya-banner-1.webp",
+      "title": "Selected work",
+      "subtitle": "Arya Udas",
+      "alt": "Artwork by Arya Udas",
+      "link": "/artists/arya-udas/",
+      "linkLabel": "View artist"
+    },
+    {
+      "image": "full-banner-05",
+      "desktopImage": "/uploads/hero/desktop/full-banner-05.webp",
+      "mobileImage": "/uploads/hero/mobile/full-banner-05.webp",
+      "title": "Banner 3",
+      "subtitle": "",
+      "alt": "Full width banner image 3",
       "link": "/works/",
       "linkLabel": "View works"
     },
@@ -73,44 +83,14 @@
       "linkLabel": "View artwork"
     },
     {
-      "image": "arya-banner-1",
-      "desktopImage": "/uploads/hero/desktop/arya-banner-1.webp",
-      "mobileImage": "/uploads/hero/mobile/arya-banner-1.webp",
-      "title": "Selected work",
-      "subtitle": "Arya Udas",
-      "alt": "Artwork by Arya Udas",
-      "link": "/artists/arya-udas/",
-      "linkLabel": "View artist"
-    },
-    {
-      "image": "arya-banner-2",
-      "desktopImage": "/uploads/hero/desktop/arya-banner-2.webp",
-      "mobileImage": "/uploads/hero/mobile/arya-banner-2.webp",
-      "title": "Selected work",
-      "subtitle": "Arya Udas",
-      "alt": "Artwork by Arya Udas",
-      "link": "/artists/arya-udas/",
-      "linkLabel": "View artist"
-    },
-    {
-      "image": "samip-autumn-bloom",
-      "desktopImage": "/uploads/hero/desktop/samip-autumn-bloom.webp",
-      "mobileImage": "/uploads/hero/mobile/samip-autumn-bloom.webp",
-      "title": "Autumn Bloom",
-      "subtitle": "Samip Limbu",
-      "alt": "Autumn Bloom by Samip Limbu",
-      "link": "/artworks/autumn-bloom/",
-      "linkLabel": "View artwork"
-    },
-    {
-      "image": "samip-neverlane",
-      "desktopImage": "/uploads/hero/desktop/samip-neverlane.webp",
-      "mobileImage": "/uploads/hero/mobile/samip-neverlane.webp",
-      "title": "Neverlane",
-      "subtitle": "Samip Limbu",
-      "alt": "Neverlane by Samip Limbu",
-      "link": "/artworks/neverlane/",
-      "linkLabel": "View artwork"
+      "image": "banner-u",
+      "desktopImage": "/uploads/hero/desktop/banner-u.webp",
+      "mobileImage": "/uploads/hero/mobile/banner-u.webp",
+      "title": "Banner U",
+      "subtitle": "",
+      "alt": "Full width banner image U",
+      "link": "/works/",
+      "linkLabel": "View works"
     },
     {
       "image": "samip-outgrow",
@@ -123,12 +103,12 @@
       "linkLabel": "View artwork"
     },
     {
-      "image": "full-banner-05",
-      "desktopImage": "/uploads/hero/desktop/full-banner-05.webp",
-      "mobileImage": "/uploads/hero/mobile/full-banner-05.webp",
-      "title": "Banner 3",
+      "image": "full-banner-01",
+      "desktopImage": "/uploads/hero/desktop/full-banner-01.webp",
+      "mobileImage": "/uploads/hero/mobile/full-banner-01.webp",
+      "title": "Banner 1",
       "subtitle": "",
-      "alt": "Full width banner image 3",
+      "alt": "Full width banner image 1",
       "link": "/works/",
       "linkLabel": "View works"
     },
@@ -143,32 +123,12 @@
       "linkLabel": "View works"
     },
     {
-      "image": "full-banner-08",
-      "desktopImage": "/uploads/hero/desktop/full-banner-08.webp",
-      "mobileImage": "/uploads/hero/mobile/full-banner-08.webp",
-      "title": "Banner 5",
+      "image": "full-banner-04",
+      "desktopImage": "/uploads/hero/desktop/full-banner-04.webp",
+      "mobileImage": "/uploads/hero/mobile/full-banner-04.webp",
+      "title": "Banner 9",
       "subtitle": "",
-      "alt": "Full width banner image 5",
-      "link": "/works/",
-      "linkLabel": "View works"
-    },
-    {
-      "image": "full-banner-07",
-      "desktopImage": "/uploads/hero/desktop/full-banner-07.webp",
-      "mobileImage": "/uploads/hero/mobile/full-banner-07.webp",
-      "title": "Banner 6",
-      "subtitle": "",
-      "alt": "Full width banner image 6",
-      "link": "/works/",
-      "linkLabel": "View works"
-    },
-    {
-      "image": "full-banner-02",
-      "desktopImage": "/uploads/hero/desktop/full-banner-02.webp",
-      "mobileImage": "/uploads/hero/mobile/full-banner-02.webp",
-      "title": "Banner 7",
-      "subtitle": "",
-      "alt": "Full width banner image 7",
+      "alt": "Full width banner image 9",
       "link": "/works/",
       "linkLabel": "View works"
     },
@@ -179,16 +139,6 @@
       "title": "Banner 8",
       "subtitle": "",
       "alt": "Full width banner image 8",
-      "link": "/works/",
-      "linkLabel": "View works"
-    },
-    {
-      "image": "full-banner-04",
-      "desktopImage": "/uploads/hero/desktop/full-banner-04.webp",
-      "mobileImage": "/uploads/hero/mobile/full-banner-04.webp",
-      "title": "Banner 9",
-      "subtitle": "",
-      "alt": "Full width banner image 9",
       "link": "/works/",
       "linkLabel": "View works"
     }

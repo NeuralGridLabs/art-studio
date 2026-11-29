@@ -1,6 +1,8 @@
 ---
 title: "What once was"
 artist: "aarya-maharjan"
+series: "otherwise"
+seriesOrder: 2
 featured: true
 image: "/uploads/aarya-maharjan/what-once-was.webp"
 thumb: "/uploads/aarya-maharjan/what-once-was-thumb.webp"

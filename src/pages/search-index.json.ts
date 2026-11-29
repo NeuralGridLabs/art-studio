@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { artistRefId, seriesCover, seriesRefId, thumbFor } from '../lib/content';
+import { artistRefId, hasSeriesPage, seriesCover, seriesRefId, thumbFor } from '../lib/content';
 
 export const prerender = true;
 
@@ -10,8 +10,9 @@ export async function GET() {
     getCollection('projects'),
     getCollection('series'),
   ]);
+  const visibleSeries = series.filter((item) => hasSeriesPage(item.id));
   const artistName = new Map(artists.map((artist) => [artist.id, artist.data.name]));
-  const seriesName = new Map(series.map((item) => [item.id, item.data.title]));
+  const seriesName = new Map(visibleSeries.map((item) => [item.id, item.data.title]));
 
   const items = [
     ...works.map((work) => ({
@@ -21,7 +22,7 @@ export async function GET() {
       type: 'Works',
       image: thumbFor(work),
     })),
-    ...series.map((item) => ({
+    ...visibleSeries.map((item) => ({
       title: item.data.title,
       subtitle: [artistName.get(artistRefId(item.data.artist)), item.data.year].filter(Boolean).join(' · '),
       url: `/series/${item.id}`,

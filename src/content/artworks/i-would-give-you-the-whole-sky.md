@@ -1,6 +1,8 @@
 ---
 title: "I would give you the whole sky"
 artist: "arya-udas"
+series: "a-world-between-dreams-and-reality"
+seriesOrder: 2
 featured: true
 image: "/uploads/arya-udas/i-would-give-you-the-whole-sky.webp"
 thumb: "/uploads/arya-udas/i-would-give-you-the-whole-sky-thumb.webp"

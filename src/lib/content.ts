@@ -2,6 +2,18 @@ import type { CollectionEntry } from 'astro:content';
 
 export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
+export const SERIES_WITHOUT_PAGES = new Set([
+  'always-somewhere',
+  'otherwise',
+  'a-world-between-dreams-and-reality',
+  'as-a-way-of-remembering-you',
+  'in-flowers-always',
+]);
+
+export function hasSeriesPage(id: string | undefined): boolean {
+  return Boolean(id) && !SERIES_WITHOUT_PAGES.has(id);
+}
+
 export function thumbForImage(image: string): string {
   return image.replace(/\.webp$/i, '-thumb.webp');
 }

@@ -1,6 +1,8 @@
 ---
 title: "Fleeting with me"
 artist: "arya-udas"
+series: "a-world-between-dreams-and-reality"
+seriesOrder: 3
 featured: true
 image: "/uploads/arya-udas/fleeting-with-me.webp"
 thumb: "/uploads/arya-udas/fleeting-with-me-thumb.webp"

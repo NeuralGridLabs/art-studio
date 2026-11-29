@@ -2,14 +2,14 @@
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Lightbox from '../../components/Lightbox.astro';
-import { artistRefId, firstSentences, seriesCover, seriesRefId, sortSeriesWorks } from '../../lib/content';
+import { artistRefId, firstSentences, hasSeriesPage, seriesCover, seriesRefId, sortSeriesWorks } from '../../lib/content';
 
 export async function getStaticPaths() {
   const [seriesEntries, works] = await Promise.all([
     getCollection('series'),
     getCollection('artworks'),
   ]);
-  return seriesEntries.map((series) => ({
+  return seriesEntries.filter((series) => hasSeriesPage(series.id)).map((series) => ({
     params: { id: series.id },
     props: {
       series,
@@ -32,7 +32,7 @@ const artistId = artistRefId(series.data.artist);
 const artistSummary = firstSentences(artist?.body, 2);
 const allSeries = await getCollection('series');
 const moreSeries = allSeries
-  .filter((item) => item.id !== series.id)
+  .filter((item) => hasSeriesPage(item.id) && item.id !== series.id)
   .sort((a, b) => {
     const aMatch = seriesRefId(a.data.artist) === artistId ? 1 : 0;
     const bMatch = seriesRefId(b.data.artist) === artistId ? 1 : 0;

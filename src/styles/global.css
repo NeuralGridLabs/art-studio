@@ -27,14 +27,14 @@
   --shadow-strong: rgba(24, 20, 14, 0.24);
   --hairline: #d8d2c6;
   --hairline-soft: #e7e1d6;
-  --muted: #5d564a;
+  --muted: #4a443a;
   --white: #fffdf8;
   --maxw: 1380px;
   --gutter: clamp(1rem, 4vw, 3rem);
   --gap: clamp(0.75rem, 1.6vw, 1.35rem);
   --header-h: 4.5rem;
   --font-display: 'Instrument Serif', 'Times New Roman', serif;
-  --font-ui: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --font-ui: var(--font-display);
   --font-hand: 'Caveat', 'Segoe Print', cursive;
 }
 
@@ -185,7 +185,8 @@ p {
   max-width: 56ch;
   margin: -0.2rem auto 0;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
   line-height: 1.6;
 }
 
@@ -229,7 +230,7 @@ p {
 .eyebrow {
   display: block;
   margin: 0 0 0.6rem;
-  font-size: 0.67rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -268,7 +269,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.82rem;
+  font-size: 0.98rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -293,7 +294,7 @@ main {
   border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--wall);
-  font-size: 0.82rem;
+  font-size: 0.98rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   text-decoration: none;
@@ -345,7 +346,7 @@ main {
   flex-direction: column;
   gap: 0.35rem;
   min-width: 0;
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -363,7 +364,7 @@ main {
   color: var(--ink);
   border: 1px solid var(--hairline);
   border-radius: 0;
-  font-size: 0.86rem;
+  font-size: 1rem;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -396,7 +397,7 @@ main {
   padding: 0.3rem 0.75rem;
   border: 1px solid var(--hairline);
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   text-decoration: none;
 }
 
@@ -474,17 +475,18 @@ main {
   align-items: center;
   gap: 0.45rem;
   padding: 0.55rem 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
   text-decoration: none;
 }
 
 .nav-link::before {
   content: counter(nav-index, decimal-leading-zero);
   font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-size: 0.98rem;
   font-style: italic;
   font-weight: 400;
   letter-spacing: 0;
@@ -525,7 +527,7 @@ main {
 }
 
 .mega-caret {
-  font-size: 0.8rem;
+  font-size: 0.96rem;
   transform: translateY(-1px);
   transition: transform 220ms ease;
 }
@@ -556,7 +558,7 @@ main {
 
 .mega-col h2 {
   font-family: var(--font-ui);
-  font-size: 0.67rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -576,7 +578,7 @@ main {
 }
 
 .mega-foot {
-  font-size: 0.78rem;
+  font-size: 0.94rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -609,7 +611,7 @@ main {
 
 .mega-tiles a {
   display: block;
-  font-size: 0.76rem;
+  font-size: 0.92rem;
   text-decoration: none;
 }
 
@@ -643,7 +645,7 @@ main {
 
 .search-btn kbd {
   font-family: var(--font-ui);
-  font-size: 0.65rem;
+  font-size: 0.8rem;
   color: var(--muted);
 }
 
@@ -661,7 +663,7 @@ main {
   border-radius: 999px;
   background: var(--terracotta);
   color: var(--white);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   line-height: 1rem;
   text-align: center;
 }
@@ -737,7 +739,7 @@ main {
   content: counter(mobile-index, decimal-leading-zero);
   flex: 0 0 auto;
   font-family: var(--font-ui);
-  font-size: 0.68rem;
+  font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   color: var(--gold);
@@ -745,7 +747,7 @@ main {
 
 .mobile-categories h2 {
   font-family: var(--font-ui);
-  font-size: 0.67rem;
+  font-size: 0.84rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
@@ -757,6 +759,7 @@ main {
   background: var(--wall-alt);
   border-top: 1px solid var(--hairline);
   padding-top: clamp(2.5rem, 5vw, 4rem);
+  font-family: var(--font-display);
 }
 
 .footer-inner {
@@ -770,7 +773,7 @@ main {
   max-width: 28ch;
   margin: 0.75rem 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 1.04rem;
 }
 
 .footer-email {
@@ -804,7 +807,7 @@ main {
   display: grid;
   align-content: start;
   gap: 0.65rem;
-  font-size: 0.9rem;
+  font-size: 1.04rem;
 }
 
 .footer-newsletter h2 {
@@ -831,7 +834,7 @@ main {
 .form-error {
   flex-basis: 100%;
   margin: 0.2rem 0 0;
-  font-size: 0.8rem;
+  font-size: 0.96rem;
   color: var(--slate);
 }
 
@@ -846,7 +849,7 @@ main {
   gap: 1rem;
   padding-block: 1rem;
   border-top: 1px solid var(--hairline);
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 
@@ -855,7 +858,7 @@ main {
 }
 
 .footer-top {
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -949,7 +952,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  font-size: 0.68rem;
+  font-size: 0.84rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -1009,7 +1012,7 @@ main {
 }
 
 .hero-up-next small {
-  font-size: 0.55rem;
+  font-size: 0.72rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold);
@@ -1021,7 +1024,7 @@ main {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -1123,7 +1126,7 @@ main {
   background: rgba(18, 17, 15, 0.6);
   backdrop-filter: blur(8px);
   color: var(--white);
-  font-size: 0.65rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1195,7 +1198,7 @@ main {
 }
 
 .service-number {
-  font-size: 0.7rem;
+  font-size: 0.86rem;
   letter-spacing: 0.2em;
   color: var(--gold);
 }
@@ -1208,7 +1211,7 @@ main {
 
 .service-short {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -1217,7 +1220,7 @@ main {
   margin: 0.9rem 0 0;
   padding-top: 0.9rem;
   border-top: 1px solid var(--hairline);
-  font-size: 0.8rem;
+  font-size: 0.96rem;
   line-height: 1.5;
   color: var(--gold);
   opacity: 0;
@@ -1266,7 +1269,7 @@ main {
   padding: 0.55rem 0.9rem;
   border: 1px solid var(--hairline);
   background: var(--wall-alt);
-  font-size: 0.78rem;
+  font-size: 0.94rem;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -1317,7 +1320,7 @@ main {
 .collector-number {
   display: block;
   margin-bottom: 2.5rem;
-  font-size: 0.7rem;
+  font-size: 0.86rem;
   letter-spacing: 0.2em;
   color: rgba(255, 255, 255, 0.7);
 }
@@ -1331,7 +1334,7 @@ main {
   margin: 0;
   max-width: 28ch;
   color: rgba(255, 255, 255, 0.82);
-  font-size: 0.9rem;
+  font-size: 1.04rem;
 }
 
 .art-grid {
@@ -1393,7 +1396,7 @@ main {
   color: var(--white);
   background: rgba(20, 18, 15, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.35);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1577,7 +1580,7 @@ main {
 }
 
 .overlay-meta {
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1591,7 +1594,7 @@ main {
 }
 
 .overlay-title {
-  font-size: 0.74rem;
+  font-size: 0.9rem;
   font-style: italic;
   opacity: 0.9;
 }
@@ -1600,7 +1603,7 @@ main {
   margin-top: 0.35rem;
   padding-top: 0.35rem;
   border-top: 1px solid rgba(255, 255, 255, 0.45);
-  font-size: 0.64rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1645,7 +1648,7 @@ main {
   gap: 0.5rem;
   align-items: baseline;
   margin-top: 0.55rem;
-  font-size: 0.8rem;
+  font-size: 0.96rem;
   line-height: 1.25;
 }
 
@@ -1664,7 +1667,7 @@ main {
 
 .work-caption-artist {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   text-align: right;
 }
 
@@ -1732,7 +1735,7 @@ main {
 }
 
 .category-tile-label span {
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   letter-spacing: 0.1em;
 }
 
@@ -1806,7 +1809,7 @@ main {
 }
 
 .artist-card-info .muted {
-  font-size: 0.75rem;
+  font-size: 0.9rem;
 }
 
 .contact-cta {
@@ -1862,7 +1865,7 @@ main {
   padding: 0.5rem 0.9rem;
   border: 1px solid var(--forest);
   color: var(--forest);
-  font-size: 0.8rem;
+  font-size: 0.96rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -1876,7 +1879,7 @@ main {
 .filter-toggle small {
   padding-left: 0.5rem;
   border-left: 1px solid currentColor;
-  font-size: 0.68rem;
+  font-size: 0.84rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
@@ -1913,7 +1916,7 @@ main {
 
 .density-toggle button {
   width: 2.2rem;
-  font-size: 0.8rem;
+  font-size: 0.96rem;
   border-right: 1px solid var(--hairline);
 }
 
@@ -1936,7 +1939,7 @@ main {
 
 .results-count {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.94rem;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -1954,17 +1957,17 @@ main {
   padding: 0.2rem 0.55rem;
   border: 1px solid var(--hairline);
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: 0.86rem;
 }
 
 .active-filter button {
-  font-size: 0.9rem;
+  font-size: 1.04rem;
   line-height: 1;
 }
 
 .clear-btn {
   margin-left: auto;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   text-decoration: underline;
   text-underline-offset: 0.2em;
   white-space: nowrap;
@@ -2070,7 +2073,7 @@ main {
   padding: 0.35rem 0.6rem;
   background: color-mix(in srgb, var(--wall) 90%, transparent);
   border: 1px solid var(--hairline-soft);
-  font-size: 0.68rem;
+  font-size: 0.84rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -2104,7 +2107,7 @@ main {
 }
 
 .artist-label {
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2121,7 +2124,8 @@ main {
 .artist-summary {
   max-width: 54ch;
   margin: 0.1rem 0 0;
-  font-size: 0.88rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
   line-height: 1.65;
   color: var(--muted);
 }
@@ -2138,7 +2142,7 @@ main {
 
 .artwork-size span {
   font-family: var(--font-ui);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2147,7 +2151,7 @@ main {
 
 .artwork-index {
   margin: 0.5rem 0 1.5rem;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -2167,7 +2171,7 @@ main {
 
 .metadata dt {
   margin-bottom: 0.2rem;
-  font-size: 0.65rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2176,7 +2180,7 @@ main {
 
 .metadata dd {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 1rem;
   overflow-wrap: anywhere;
 }
 
@@ -2186,7 +2190,7 @@ main {
 
 .description {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 1.08rem;
   line-height: 1.7;
 }
 
@@ -2216,7 +2220,7 @@ main {
 
 .copy-status {
   margin-top: 0.6rem;
-  font-size: 0.78rem;
+  font-size: 0.94rem;
 }
 
 .artwork-pager {
@@ -2240,7 +2244,7 @@ main {
 }
 
 .pager-dir {
-  font-size: 0.7rem;
+  font-size: 0.86rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -2275,7 +2279,7 @@ main {
   place-items: center;
   width: 1.9rem;
   height: 1.9rem;
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
@@ -2298,7 +2302,7 @@ main {
 
 .letter-heading {
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   color: var(--muted);
@@ -2356,7 +2360,7 @@ main {
   margin: 0 0 1.5rem;
   padding: 0;
   list-style: none;
-  font-size: 0.78rem;
+  font-size: 0.94rem;
   color: var(--muted);
 }
 
@@ -2477,11 +2481,50 @@ main {
   border-radius: 50%;
   background: var(--forest);
   color: var(--white);
-  font-size: 0.68rem;
+  font-size: 0.84rem;
   letter-spacing: 0.12em;
   text-align: center;
   text-transform: uppercase;
   transform: rotate(-10deg);
+}
+
+.about-hero {
+  background: var(--wall);
+}
+
+.about-hero::before {
+  display: none;
+}
+
+.about-hero-banner {
+  width: 100%;
+  max-height: min(70vh, 720px);
+  overflow: hidden;
+  background: var(--wall-alt);
+}
+
+.about-hero-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-hero-caption {
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  text-align: center;
+}
+
+.about-hero-caption h1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(2.2rem, 4.2vw, 4.6rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.about-hero-caption h1 em {
+  color: var(--berry);
+  font-style: italic;
 }
 
 .about-story-grid {
@@ -2497,10 +2540,12 @@ main {
 }
 
 .about-story-copy p {
-  max-width: 62ch;
+  max-width: none;
   color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.8;
+  font-size: 1.18rem;
+  line-height: 1.85;
+  text-align: center;
+  text-wrap: pretty;
 }
 
 .about-story-copy p:first-child {
@@ -2508,6 +2553,26 @@ main {
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 2.2vw, 1.9rem);
   line-height: 1.35;
+}
+
+.about-story-grid,
+.about-manifesto-inner,
+.about-vision-grid {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 4vw, 5rem);
+  gap: 1.25rem;
+}
+
+.about-story h2,
+.about-manifesto h2 {
+  max-width: none;
+}
+
+.about-story-copy p,
+.about-manifesto-copy {
+  max-width: none;
 }
 
 .about-manifesto {
@@ -2540,8 +2605,8 @@ main {
 .about-manifesto-inner {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-  gap: clamp(2rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.9rem, 1.5vw, 1.4rem);
   align-items: start;
 }
 
@@ -2555,17 +2620,19 @@ main {
 }
 
 .about-manifesto-copy {
-  max-width: 64ch;
+  max-width: 120ch;
+  margin-inline: auto;
 }
 
 .about-manifesto-copy p {
   color: rgba(255, 253, 248, 0.78);
+  font-size: 1.18rem;
   line-height: 1.85;
 }
 
 .about-pullquote {
-  margin: 2.2rem 0 0;
-  padding-left: 1.5rem;
+  margin: 1.25rem 0 0;
+  padding-left: 1.25rem;
   color: #fffdf8;
   border-left: 2px solid #d9b477;
   font-family: var(--font-display);
@@ -2573,15 +2640,51 @@ main {
   line-height: 1.25;
 }
 
+.about-mission {
+  --mission-gold: #7d5a22;
+  background: var(--gold-soft);
+  color: var(--ink);
+}
+
+.about-mission,
+.about-vision {
+  padding-block: clamp(2.25rem, 4.5vw, 4rem);
+}
+
+.about-mission::before {
+  background: radial-gradient(circle at 88% 12%, rgba(125, 90, 34, 0.16), transparent 36%), linear-gradient(120deg, rgba(255, 255, 255, 0.28), transparent 55%);
+}
+
+.about-mission .eyebrow--gold {
+  color: var(--mission-gold);
+}
+
+.about-mission .about-manifesto-number {
+  color: rgba(35, 32, 28, 0.07);
+}
+
+.about-mission h2 em {
+  color: var(--mission-gold);
+}
+
+.about-mission .about-manifesto-copy p {
+  color: var(--muted);
+}
+
+.about-mission .about-pullquote {
+  color: var(--ink);
+  border-left-color: var(--mission-gold);
+}
+
 .about-vision-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-  gap: clamp(2rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.9rem, 1.5vw, 1.4rem);
   align-items: start;
 }
 
 .about-vision h2 {
-  max-width: 12ch;
+  max-width: none;
   font-size: clamp(2.4rem, 4.5vw, 4rem);
 }
 
@@ -2604,9 +2707,15 @@ main {
   transform: rotate(-8deg);
 }
 
+.about-vision-copy {
+  max-width: 120ch;
+  margin-inline: auto;
+}
+
 .about-vision-copy p {
-  max-width: 62ch;
+  max-width: none;
   color: var(--muted);
+  font-size: 1.18rem;
   line-height: 1.85;
 }
 
@@ -2618,13 +2727,34 @@ main {
 }
 
 .about-vision-quote {
-  margin: 2rem 0 0;
-  padding: 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 1.15rem;
   background: var(--gold-soft);
   border-left: 3px solid var(--gold);
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 2.4vw, 2rem);
   line-height: 1.3;
+}
+
+.about-story-grid > div:first-child,
+.about-manifesto-heading,
+.about-vision-heading,
+.about-story-copy,
+.about-manifesto-copy,
+.about-vision-copy {
+  width: min(100%, 120ch);
+  max-width: 120ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.about-story-copy p:first-child,
+.about-vision-copy p:first-child {
+  text-align: center;
+}
+
+.about-vision-seal {
+  margin-inline: auto;
 }
 
 .about-approach {
@@ -2665,7 +2795,7 @@ main {
 }
 
 .approach-card > span {
-  font-size: 0.7rem;
+  font-size: 0.86rem;
   letter-spacing: 0.2em;
   color: var(--gold);
 }
@@ -2679,7 +2809,7 @@ main {
 .approach-card p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 
@@ -2708,7 +2838,7 @@ main {
 }
 
 .client-row-year {
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--gold);
@@ -2717,7 +2847,7 @@ main {
 .client-row p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 1.02rem;
 }
 
 .about-next {
@@ -2829,7 +2959,7 @@ main {
   display: flex;
   gap: 1.25rem;
   margin-bottom: 1.5rem;
-  font-size: 0.85rem;
+  font-size: 1rem;
 }
 
 .contact-form {
@@ -2916,21 +3046,21 @@ dialog {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.7rem;
+  font-size: 0.86rem;
   color: var(--muted);
 }
 
 .search-recents-head h3 {
   margin: 0;
   font-family: var(--font-ui);
-  font-size: 0.68rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .search-recents-head button {
-  font-size: 0.7rem;
+  font-size: 0.86rem;
   text-decoration: underline;
 }
 
@@ -2945,7 +3075,7 @@ dialog {
   padding: 0.25rem 0.6rem;
   border: 1px solid var(--hairline);
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.88rem;
 }
 
 .search-results {
@@ -2958,7 +3088,7 @@ dialog {
 
 .search-group-title {
   margin: 0.7rem 0.35rem 0.35rem;
-  font-size: 0.65rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -3012,7 +3142,7 @@ dialog {
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.88rem;
 }
 
 .search-empty {
@@ -3026,7 +3156,7 @@ dialog {
   gap: 1rem;
   padding: 0.7rem 1.25rem;
   border-top: 1px solid var(--hairline);
-  font-size: 0.68rem;
+  font-size: 0.84rem;
   color: var(--muted);
 }
 
@@ -3120,7 +3250,7 @@ dialog {
   background: color-mix(in srgb, var(--wall) 92%, transparent);
   border: 1px solid var(--hairline-soft);
   color: var(--gold);
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -3138,7 +3268,7 @@ dialog {
   padding-bottom: 0.2rem;
   border-bottom: 1px solid var(--hairline);
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   letter-spacing: 0.08em;
   text-decoration: none;
   text-transform: uppercase;
@@ -3225,13 +3355,13 @@ dialog {
 .series-card p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 
 .series-card-link {
   color: var(--gold);
-  font-size: 0.68rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -3291,7 +3421,7 @@ button.series-card-link:focus-visible {
 .series-count {
   margin: 0.6rem 0 0;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -3344,7 +3474,7 @@ button.series-card-link:focus-visible {
   padding: 0.35rem 0.6rem;
   background: var(--wall);
   border: 1px solid var(--hairline);
-  font-size: 0.7rem;
+  font-size: 0.86rem;
   letter-spacing: 0.12em;
 }
 
@@ -3406,7 +3536,7 @@ button.series-card-link:focus-visible {
 
 .series-work-meta dt {
   color: var(--muted);
-  font-size: 0.65rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -3414,13 +3544,14 @@ button.series-card-link:focus-visible {
 
 .series-work-meta dd {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 1rem;
 }
 
 .series-work-description {
   max-width: 70ch;
   margin: 0.75rem 0 0;
   color: var(--muted);
+  font-family: var(--font-display);
   line-height: 1.6;
 }
 
@@ -3456,7 +3587,7 @@ button.series-card-link:focus-visible {
   margin-top: 1rem;
   padding-bottom: 0.2rem;
   border-bottom: 1px solid var(--hairline);
-  font-size: 0.78rem;
+  font-size: 0.94rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-decoration: none;
@@ -3498,7 +3629,7 @@ button.series-card-link:focus-visible {
 
 .series-card-tile > span:last-child {
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: 0.86rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -3544,7 +3675,7 @@ button.series-card-link:focus-visible {
 
 .artist-series-card > span:last-child {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: 0.84rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -3676,7 +3807,7 @@ button.series-card-link:focus-visible {
 
   .work-caption-artist {
     text-align: left;
-    font-size: 0.68rem;
+    font-size: 0.84rem;
   }
 
   .search-btn kbd {
@@ -3751,10 +3882,14 @@ button.series-card-link:focus-visible {
     aspect-ratio: 4 / 3;
   }
 
+  .about-hero-caption h1 {
+    white-space: normal;
+  }
+
   .about-hero-stamp {
     width: 5.5rem;
     height: 5.5rem;
-    font-size: 0.58rem;
+    font-size: 0.74rem;
   }
 
   .about-manifesto-number {
@@ -3882,7 +4017,7 @@ button.series-card-link:focus-visible {
     display: grid;
     place-items: center;
     gap: 0.15rem;
-    font-size: 0.62rem;
+    font-size: 0.78rem;
     text-decoration: none;
     color: var(--muted);
   }
@@ -3943,7 +4078,7 @@ button.series-card-link:focus-visible {
   }
 
   .work-caption-title {
-    font-size: 0.92rem;
+    font-size: 1.06rem;
   }
 
   .overlay-artist {
@@ -4027,7 +4162,7 @@ button.series-card-link:focus-visible {
   background: transparent;
   color: var(--muted);
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   cursor: pointer;
@@ -4048,7 +4183,8 @@ button.series-card-link:focus-visible {
 
 .projects-note {
   margin: 0 0 1.5rem;
-  font-size: 0.78rem;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
   letter-spacing: 0.02em;
 }
 
@@ -4120,7 +4256,7 @@ button.series-card-link:focus-visible {
 
 .project-overlay-label {
   font-family: var(--font-ui);
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -4138,21 +4274,21 @@ button.series-card-link:focus-visible {
   padding: 0.12rem 0.45rem;
   border: 1px solid rgba(255, 253, 248, 0.45);
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: 0.86rem;
   letter-spacing: 0.08em;
 }
 
 .project-overlay-title {
   margin-top: 0.35rem;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 1.08rem;
   font-style: italic;
   color: rgba(255, 253, 248, 0.82);
 }
 
 .project-overlay-view {
   margin-top: auto;
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--gold);
@@ -4171,7 +4307,7 @@ button.series-card-link:focus-visible {
 }
 
 .project-caption-client {
-  font-size: 0.68rem;
+  font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -4212,7 +4348,7 @@ button.series-card-link:focus-visible {
 }
 
 .project-detail-meta span {
-  font-size: 0.65rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -4247,7 +4383,7 @@ button.series-card-link:focus-visible {
 
 .project-detail-image figcaption {
   margin-top: 0.65rem;
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   color: var(--muted);
 }
 
@@ -4309,58 +4445,67 @@ button.series-card-link:focus-visible {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.3fr) minmax(17rem, 0.78fr);
-  gap: clamp(1.5rem, 3.5vw, 4rem);
-  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2.75rem);
+  align-items: stretch;
   width: min(100%, var(--maxw));
   margin-inline: auto;
 }
 
+.home-intro-heading {
+  align-self: stretch;
+  padding: clamp(1.25rem, 2vw, 2rem);
+}
+
+.home-intro-lead,
+.home-intro-note {
+  align-self: stretch;
+  padding: clamp(1.25rem, 2vw, 2rem);
+  border-left: 2px solid var(--gold);
+}
+
 .home-intro-title {
-  max-width: 12ch;
-  margin: clamp(0.75rem, 1.5vw, 1.25rem) 0 0;
+  max-width: none;
+  margin: clamp(0.6rem, 1vw, 0.9rem) 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 5.6vw, 6.5rem);
+  font-size: clamp(2.4rem, 3.9vw, 4.5rem);
   font-weight: 400;
-  line-height: 0.9;
-  letter-spacing: -0.06em;
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 
 .home-intro-title em {
   display: block;
-  padding-right: 0.12em;
+  padding-right: 0;
   font-style: italic;
   background: linear-gradient(100deg, var(--berry) 0%, var(--gold) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  transform: translateX(clamp(0rem, 3vw, 3rem));
+  transform: none;
 }
 
 .home-intro-script {
   display: inline-block;
-  margin-top: clamp(0.75rem, 2vw, 1.35rem);
+  margin-top: clamp(0.5rem, 1vw, 0.85rem);
   font-family: var(--font-hand);
-  font-size: clamp(1.5rem, 3vw, 2.7rem);
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
   color: var(--gold);
   transform: rotate(-4deg);
 }
 
 .home-intro-lead {
   position: relative;
-  align-self: start;
-  margin-top: clamp(2.5rem, 5vw, 5rem);
-  padding: clamp(1.25rem, 2vw, 2rem) clamp(1.25rem, 2.5vw, 2.5rem);
-  border-left: 2px solid var(--gold);
+  margin-top: clamp(1rem, 2vw, 2rem);
 }
 
 .home-intro-lead::after {
   content: '”';
   position: absolute;
-  right: clamp(0.5rem, 1.8vw, 1.5rem);
-  bottom: -0.55em;
+  right: clamp(0.75rem, 1.5vw, 1.25rem);
+  bottom: -0.35em;
   font-family: var(--font-display);
-  font-size: clamp(4rem, 7vw, 6.5rem);
+  font-size: clamp(3.25rem, 5.5vw, 5rem);
   line-height: 1;
   color: color-mix(in srgb, var(--gold) 42%, transparent);
   pointer-events: none;
@@ -4368,10 +4513,10 @@ button.series-card-link:focus-visible {
 
 .home-intro-lead-mark {
   position: absolute;
-  top: -0.55em;
-  left: clamp(0.35rem, 1.2vw, 1rem);
+  top: -0.35em;
+  left: clamp(0.75rem, 1.5vw, 1.25rem);
   font-family: var(--font-display);
-  font-size: clamp(4rem, 7vw, 6.5rem);
+  font-size: clamp(3.25rem, 5.5vw, 5rem);
   line-height: 1;
   color: color-mix(in srgb, var(--gold) 42%, transparent);
   pointer-events: none;
@@ -4379,30 +4524,26 @@ button.series-card-link:focus-visible {
 
 .home-intro-lead p {
   position: relative;
-  max-width: 38ch;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 1.9vw, 2rem);
-  line-height: 1.2;
+  font-size: clamp(1.2rem, 1.6vw, 1.6rem);
+  line-height: 1.35;
   letter-spacing: -0.02em;
-  text-align: center;
+  text-align: left;
 }
 
 .home-intro-note {
   position: relative;
-  align-self: start;
-  margin-top: clamp(0.25rem, 1vw, 1rem);
-  padding: clamp(1.25rem, 2.5vw, 2rem);
-  background: color-mix(in srgb, var(--paper) 78%, transparent);
-  border: 1px solid var(--hairline);
-  box-shadow: 12px 12px 0 color-mix(in srgb, var(--forest) 9%, transparent);
-  transform: rotate(-1deg);
+  margin-top: 0;
 }
 
 .home-intro-note-label {
   display: inline-block;
-  font-family: var(--font-hand);
+  font-family: var(--font-display);
   font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--berry);
 }
 
@@ -4418,8 +4559,9 @@ button.series-card-link:focus-visible {
   max-width: 46ch;
   margin: 0;
   color: var(--muted);
-  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
-  line-height: 1.75;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  line-height: 1.55;
 }
 
 .home-intro-note p::first-letter {
@@ -4610,7 +4752,7 @@ button.series-card-link:focus-visible {
   max-width: 48ch;
   margin: 0;
   color: var(--muted);
-  font-size: clamp(0.92rem, 1.05vw, 1.06rem);
+  font-size: clamp(1.05rem, 1.2vw, 1.18rem);
   line-height: 1.7;
 }
 
@@ -4637,7 +4779,7 @@ button.series-card-link:focus-visible {
 }
 
 .intro-panel-stats span {
-  font-size: 0.6rem;
+  font-size: 0.76rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);

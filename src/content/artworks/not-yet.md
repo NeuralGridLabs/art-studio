@@ -1,6 +1,8 @@
 ---
 title: "Not yet"
 artist: "aarya-maharjan"
+series: "otherwise"
+seriesOrder: 1
 featured: true
 image: "/uploads/aarya-maharjan/not-yet.webp"
 thumb: "/uploads/aarya-maharjan/not-yet-thumb.webp"

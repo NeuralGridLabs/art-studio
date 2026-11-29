@@ -3,7 +3,7 @@ import { getCollection, getEntry, render, type CollectionEntry } from 'astro:con
 import Base from '../../layouts/Base.astro';
 import ArtworkCard from '../../components/ArtworkCard.astro';
 import Lightbox from '../../components/Lightbox.astro';
-import { artistRefId, firstSentences, seriesRefId, sortSeriesWorks, sourceLabel, thumbFor, thumbForImage } from '../../lib/content';
+import { artistRefId, firstSentences, hasSeriesPage, seriesRefId, sortSeriesWorks, sourceLabel, thumbFor, thumbForImage } from '../../lib/content';
 
 export async function getStaticPaths() {
   const works = await getCollection('artworks');
@@ -40,7 +40,7 @@ const useArtistNav = isArya || isAarya || isShreya;
 const showArtistWorks = useArtistNav || isShreenidhi || isSamip;
 const useStatementToggle = isAarya || isShreya;
 const galleryImages = work.data.images;
-const hasGallery = !work.data.video && galleryImages.length > 1;
+const hasImageGallery = !work.data.video && galleryImages.length > 1;
 const hasVideo = Boolean(work.data.video);
 const artistWorks = allWorks
   .filter((item) => artistRefId(item.data.artist) === artistId)
@@ -56,6 +56,7 @@ const seriesWorks = series
   ? sortSeriesWorks(allWorks.filter((item) => seriesRefId(item.data.series) === series.id))
   : [];
 const seriesIndex = seriesWorks.findIndex((item) => item.id === work.id);
+const hasGallery = hasImageGallery && !series;
 const seriesPrev = seriesWorks.length
   ? seriesWorks[(seriesIndex - 1 + seriesWorks.length) % seriesWorks.length]
   : undefined;
@@ -79,19 +80,57 @@ const related = allWorks
     return score(b) - score(a) || orderA - orderB || a.data.title.localeCompare(b.data.title);
   })
   .slice(0, 4);
-const artistSummary = useArtistNav
-  ? firstSentences(artist?.body, 2)
-  : (artist?.body?.split(/\n\s*\n/)[0]?.trim() ?? '');
+const artistSummary = firstSentences(artist?.body, 2);
 const statementParagraphs = (artist?.data.statement ?? '')
   .split(/\n\s*\n/)
   .map((paragraph) => paragraph.trim())
   .filter(Boolean);
-const hasStatement = statementParagraphs.length > 0 && useArtistNav;
+const hasStatement = statementParagraphs.length > 0 && useArtistNav && !series;
 const statementTitle = useStatementToggle ? artist?.data.statementTitle ?? 'Artist statement' : 'Artist statement';
 const hasMetadata = Boolean(work.data.subject || work.data.credit || work.data.source);
 const showIndex = !isAarya && !isShreya;
-const stripWorks = isArya ? artistWorks : seriesWorks;
-const stripIndex = isArya ? artistIndex : seriesIndex;
+const workStripItems = seriesWorks.map((item) => ({
+  key: item.id,
+  href: `/artworks/${item.id}`,
+  src: thumbFor(item),
+  image: undefined,
+  alt: item.data.alt ?? item.data.title,
+  current: item.id === work.id,
+}));
+const shreyaStripItems = seriesWorks.flatMap((item) => {
+  if (item.data.video) {
+    return [{
+      key: item.id,
+      href: `/artworks/${item.id}`,
+      src: thumbFor(item),
+      image: undefined,
+      alt: item.data.alt ?? item.data.title,
+      current: item.id === work.id,
+    }];
+  }
+  if (item.data.images.length) {
+    return item.data.images.map((image, index) => ({
+      key: `${item.id}-${index}`,
+      href: `/artworks/${item.id}`,
+      src: thumbForImage(image.image),
+      image: item.id === work.id ? image.image : undefined,
+      alt: image.alt || item.data.alt || item.data.title,
+      current: item.id === work.id && image.image === work.data.image,
+    }));
+  }
+  return [{
+    key: item.id,
+    href: `/artworks/${item.id}`,
+    src: thumbFor(item),
+    image: undefined,
+    alt: item.data.alt ?? item.data.title,
+    current: item.id === work.id,
+  }];
+});
+const stripItems = isShreya ? shreyaStripItems : workStripItems;
+const stripIndex = Math.max(stripItems.findIndex((item) => item.current), 0) + 1;
+const stripLabel = `Series: ${series?.data.title}`;
+const stripHref = hasSeriesPage(series?.id) ? `/series/${series?.id}` : undefined;
 const titleLength = work.data.title.length;
 const titleClass = `${titleLength > 70 ? ' artwork-title--long' : titleLength > 30 ? ' artwork-title--medium' : ''}${isShreya ? ' artwork-title--shreya' : ''}`;
 const currentIndex = ordered.findIndex((item) => item.id === work.id) + 1;
@@ -175,26 +214,35 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
               </div>
             </nav>
           )}
-          {stripWorks.length > 0 && (
-            <nav class="series-thumbs" aria-label={isArya ? 'Works by Arya Udas' : 'Works in this series'}>
-              <a class="series-thumbs-label" href={isArya ? `/artists/${artistId}` : `/series/${series?.id}`}>
-                {isArya ? artist?.data.name : `Series: ${series?.data.title}`} <span aria-hidden="true">·</span> {stripIndex + 1} of {stripWorks.length}
-              </a>
+          {stripItems.length > 0 && (
+            <nav class="series-thumbs" aria-label="Works in this series">
+              {stripHref ? (
+                <a class="series-thumbs-label" href={stripHref}>
+                  {stripLabel} <span aria-hidden="true">·</span> <span data-series-count>{stripIndex} of {stripItems.length}</span>
+                </a>
+              ) : (
+                <span class="series-thumbs-label">
+                  {stripLabel} <span aria-hidden="true">·</span> <span data-series-count>{stripIndex} of {stripItems.length}</span>
+                </span>
+              )}
               <div class="series-thumbs-strip">
-                {stripWorks.map((item) => (
+                {stripItems.map((item) => (
                   <a
-                    class:list={['series-thumb', { 'series-thumb--current': item.id === work.id }]}
-                    href={`/artworks/${item.id}`}
-                    aria-current={item.id === work.id ? 'page' : undefined}
+                    class:list={['series-thumb', { 'series-thumb--current': item.current }]}
+                    href={item.href}
+                    aria-current={item.current ? 'page' : undefined}
+                    data-series-thumb
+                    data-series-image={item.image}
+                    data-series-alt={item.alt}
                   >
                     <img
-                      src={thumbFor(item)}
-                      alt={item.data.alt ?? item.data.title}
+                      src={item.src}
+                      alt={item.alt}
                       width="240"
                       height="180"
                       loading="lazy"
                       decoding="async"
-                      transition:name={item.id === work.id ? undefined : `work-image-${item.id}`}
+                      transition:name={item.current ? undefined : `work-image-${item.key}`}
                     />
                   </a>
                 ))}
@@ -210,7 +258,7 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
             <span class="artist-label">Artist</span>
             <a class="artwork-artist" href={`/artists/${artistId}`}>{artist?.data.name ?? 'Artist'}</a>
             {artistSummary && <p class="artist-summary">{artistSummary}</p>}
-            {useArtistNav && <a class="text-link" href={`/artists/${artistId}/`}>Read more</a>}
+            {artist && <a class="text-link" href={`/artists/${artistId}/`}>Read more</a>}
           </div>
           {work.data.medium && (
             <p class="artwork-size">

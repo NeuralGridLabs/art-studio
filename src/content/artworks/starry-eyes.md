@@ -1,6 +1,8 @@
 ---
 title: "Starry Eyes"
 artist: "arya-udas"
+series: "a-world-between-dreams-and-reality"
+seriesOrder: 1
 featured: true
 image: "/uploads/arya-udas/starry-eyes.webp"
 thumb: "/uploads/arya-udas/starry-eyes-thumb.webp"

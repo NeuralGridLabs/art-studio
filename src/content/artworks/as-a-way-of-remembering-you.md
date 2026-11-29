@@ -1,6 +1,8 @@
 ---
 title: "As a way of Remembering You"
 artist: "shreya-bajracharya"
+series: "as-a-way-of-remembering-you"
+seriesOrder: 1
 featured: true
 image: "/uploads/shreya/as-a-way-of-remembering-you.webp"
 thumb: "/uploads/shreya/as-a-way-of-remembering-you-thumb.webp"

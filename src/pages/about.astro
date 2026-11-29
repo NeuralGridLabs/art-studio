@@ -1,11 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import siteData from '../content/site.json';
 
 const site = siteData.main;
-const works = await getCollection('artworks');
-const images = works.filter((work) => work.data.featured).slice(0, 3);
 
 const mission = [
   'We want to promote and represent artists whose narratives speak to both the broader world and their own personal experiences. We believe that every artistic practice holds the potential to challenge existing perspectives, reveal overlooked stories, and create new ways of seeing.',
@@ -14,7 +11,7 @@ const mission = [
 ];
 
 const vision = [
-  'We envision ARTfx as a growing presence in the contemporary art world, one that contributes to the visibility, recognition, and circulation of Nepali artistic practices beyond their immediate contexts.',
+  'We envision the studio as a growing presence in the contemporary art world, one that contributes to the visibility, recognition, and circulation of Nepali artistic practices beyond their immediate contexts.',
   'As we grow alongside our artists, collaborators, and audiences, we aspire to see the artists we represent participate in prominent art fairs, exhibitions, and markets, occupying spaces where their practices can encounter new audiences and enter wider conversations.',
   'Ultimately, we hope to play a part in how Nepali art is positioned and perceived globally. Not simply to find a place within the existing art world, but to contribute to how that world continues to take shape.',
 ];
@@ -51,25 +48,12 @@ const approach = [
 
 <Base title="About" description={site.about}>
   <section class="about-hero">
-    <div class="container about-hero-inner">
-      <div class="about-hero-copy">
-        <span class="eyebrow eyebrow--gold">About the studio</span>
-        <h1>Art is the centre of <em>our practice.</em></h1>
-        <p class="about-lead">Research can explain what is happening. Policy can define what should happen. Art helps people see why it matters.</p>
-      </div>
-      <div class="about-hero-art" aria-hidden="true">
-        {images.map((work, index) => (
-          <a
-            class:list={['about-hero-art-piece', `about-hero-art-piece--${index + 1}`]}
-            href={`/artworks/${work.id}`}
-            aria-hidden={index === 0 ? undefined : 'true'}
-            tabindex={index === 0 ? undefined : -1}
-          >
-            <img src={work.data.image} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" width="900" height="1125" />
-          </a>
-        ))}
-        <span class="about-hero-stamp">Visual stories · Nepal</span>
-      </div>
+    <div class="about-hero-banner">
+      <img src="/uploads/intro/06-open-air-dusk.webp" alt="ARTfx open-air installation at dusk" width="1800" height="900" />
+    </div>
+    <div class="container about-hero-caption">
+      <span class="eyebrow eyebrow--gold">About the studio</span>
+      <h1>Art is the centre of <em>our practice.</em></h1>
     </div>
   </section>
 
@@ -80,14 +64,13 @@ const approach = [
         <h2>Connecting artists, collectors and art enthusiasts.</h2>
       </div>
       <div class="about-story-copy">
-        <p>ARTfx is an emerging platform taking part in the contemporary art scene in Nepal with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts.</p>
+        <p>The studio is an emerging platform taking part in the contemporary art scene in Nepal with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts.</p>
         <p>With a commitment to active engagement and thoughtful curation, we present work across all media including painting, drawing, sculpture, print, installation, photography and video. We aspire to build bridges between emerging and established artists, and to bring Nepali art to national and international audiences.</p>
       </div>
     </div>
   </section>
 
   <section class="about-manifesto about-mission">
-    <span class="about-manifesto-number" aria-hidden="true">01</span>
     <div class="container about-manifesto-inner">
       <div class="about-manifesto-heading">
         <span class="eyebrow eyebrow--gold">Purpose</span>
@@ -105,7 +88,6 @@ const approach = [
       <div class="about-vision-heading">
         <span class="eyebrow eyebrow--gold">Direction</span>
         <h2>Our <em>Vision</em></h2>
-        <span class="about-vision-seal" aria-hidden="true">ARTfx</span>
       </div>
       <div class="about-vision-copy">
         {vision.slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}

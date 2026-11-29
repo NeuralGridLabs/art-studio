@@ -523,27 +523,25 @@ function setupCardVideos() {
 function setupArtworkGallery(on: (...args: any[]) => void) {
   const image = $<HTMLImageElement>('[data-artwork-image]');
   const zoom = $<HTMLButtonElement>('[data-lightbox-open]');
-  const count = $<HTMLElement>('[data-gallery-count]');
-  const thumbs = $$<HTMLButtonElement>('[data-gallery-thumb]');
+  const count = $<HTMLElement>('[data-series-count]');
+  const thumbs = $$<HTMLAnchorElement>('[data-series-thumb]');
   if (!image || !zoom || thumbs.length === 0) return;
-  const show = (target: number) => {
-    const thumb = thumbs[target];
-    const src = thumb.dataset.galleryImage;
-    const alt = thumb.dataset.galleryAlt ?? '';
-    if (src) {
-      image.src = src;
-      image.alt = alt;
-      zoom.dataset.lightboxImage = src;
-      zoom.dataset.lightboxAlt = alt;
-    }
-    thumbs.forEach((button, i) => {
-      button.classList.toggle('series-thumb--current', i === target);
-      if (i === target) button.setAttribute('aria-current', 'true');
-      else button.removeAttribute('aria-current');
+  thumbs.forEach((thumb, index) => on(thumb, 'click', (event) => {
+    const src = thumb.dataset.seriesImage;
+    if (!src) return;
+    event.preventDefault();
+    const alt = thumb.dataset.seriesAlt ?? '';
+    image.src = src;
+    image.alt = alt;
+    zoom.dataset.lightboxImage = src;
+    zoom.dataset.lightboxAlt = alt;
+    thumbs.forEach((item, i) => {
+      item.classList.toggle('series-thumb--current', i === index);
+      if (i === index) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
     });
-    if (count) count.textContent = `${target + 1} of ${thumbs.length}`;
-  };
-  thumbs.forEach((button, i) => on(button, 'click', () => show(i)));
+    if (count) count.textContent = `${index + 1} of ${thumbs.length}`;
+  }));
 }
 
 function setupCopy() {
