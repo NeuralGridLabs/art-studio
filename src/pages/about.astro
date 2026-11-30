@@ -16,34 +16,6 @@ const vision = [
   'Ultimately, we hope to play a part in how Nepali art is positioned and perceived globally. Not simply to find a place within the existing art world, but to contribute to how that world continues to take shape.',
 ];
 
-const approach = [
-  {
-    number: '01',
-    title: 'Illustration & visual worlds',
-    copy: 'Original illustration, icon systems, characters and environments for publications, campaigns, animation and digital use.',
-  },
-  {
-    number: '02',
-    title: 'Exhibitions & curation',
-    copy: 'Concept to installation: research, image selection, sequencing, captions, identity, printing and documentation.',
-  },
-  {
-    number: '03',
-    title: 'Art direction',
-    copy: 'One visual language — idea, colour, typography, illustration, photography, composition and production guidance.',
-  },
-  {
-    number: '04',
-    title: 'Motion & character',
-    copy: '2D animation, line animation, explainers and short films, from script and storyboard to subtitles and final cuts.',
-  },
-  {
-    number: '05',
-    title: 'Photography & archives',
-    copy: 'Editorial photography and careful review of existing image archives into exhibitions, books and digital collections.',
-  },
-];
-
 ---
 
 <Base title="About" description={site.about}>
@@ -92,25 +64,6 @@ const approach = [
       <div class="about-vision-copy">
         {vision.slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}
         <blockquote class="about-vision-quote">{vision[2]}</blockquote>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--alt">
-    <div class="container">
-      <div class="section-head centered">
-        <span class="eyebrow eyebrow--gold">Art & practice</span>
-        <h2>What the studio does</h2>
-        <p class="section-note">A visual language built for the subject, the audience and the place the work will live.</p>
-      </div>
-      <div class="about-approach">
-        {approach.map((item) => (
-          <article class="approach-card">
-            <span>{item.number}</span>
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
       </div>
     </div>
   </section>

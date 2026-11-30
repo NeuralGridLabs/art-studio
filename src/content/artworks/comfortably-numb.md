@@ -1,12 +1,10 @@
 ---
 title: "Comfortably Numb"
-artist: "anii-shahi"
-series: "anii-shahi"
-seriesOrder: 1
+artist: "anil-shahi"
 featured: true
-image: "/uploads/anii/comfortably-numb.webp"
-thumb: "/uploads/anii/comfortably-numb-thumb.webp"
-alt: "Comfortably Numb by Anii Shahi"
+image: "/uploads/anil-shahi/comfortably-numb.webp"
+thumb: "/uploads/anil-shahi/comfortably-numb-thumb.webp"
+alt: "Comfortably Numb by Anil Shahi"
 width: 2400
 height: 1621
 medium: "Oil on canvas"

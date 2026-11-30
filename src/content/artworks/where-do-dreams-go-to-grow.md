@@ -1,12 +1,10 @@
 ---
 title: "Where Do Dreams Go to Grow?"
-artist: "anii-shahi"
-series: "anii-shahi"
-seriesOrder: 2
+artist: "anil-shahi"
 featured: true
-image: "/uploads/anii/where-do-dreams-go-to-grow.webp"
-thumb: "/uploads/anii/where-do-dreams-go-to-grow-thumb.webp"
-alt: "Where Do Dreams Go to Grow? by Anii Shahi"
+image: "/uploads/anil-shahi/where-do-dreams-go-to-grow.webp"
+thumb: "/uploads/anil-shahi/where-do-dreams-go-to-grow-thumb.webp"
+alt: "Where Do Dreams Go to Grow? by Anil Shahi"
 width: 2400
 height: 1833
 medium: "Oil on Canvas"

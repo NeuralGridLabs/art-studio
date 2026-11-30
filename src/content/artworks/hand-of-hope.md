@@ -1,12 +1,10 @@
 ---
 title: "Hand of Hope"
-artist: "anii-shahi"
-series: "anii-shahi"
-seriesOrder: 3
+artist: "anil-shahi"
 featured: true
-image: "/uploads/anii/hand-of-hope.webp"
-thumb: "/uploads/anii/hand-of-hope-thumb.webp"
-alt: "Hand of Hope by Anii Shahi"
+image: "/uploads/anil-shahi/hand-of-hope.webp"
+thumb: "/uploads/anil-shahi/hand-of-hope-thumb.webp"
+alt: "Hand of Hope by Anil Shahi"
 width: 1440
 height: 2400
 medium: "Oil on Canvas"

@@ -4477,11 +4477,9 @@ button.series-card-link:focus-visible {
 .home-intro-title em {
   display: block;
   padding-right: 0;
-  font-style: italic;
-  background: linear-gradient(100deg, var(--berry) 0%, var(--gold) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-family: var(--font-display);
+  font-style: normal;
+  color: #000;
   transform: none;
 }
 
@@ -4544,7 +4542,7 @@ button.series-card-link:focus-visible {
   font-size: clamp(1.15rem, 2vw, 1.55rem);
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--berry);
+  color: #000;
 }
 
 .home-intro-note-rule {

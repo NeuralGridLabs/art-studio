@@ -8,7 +8,6 @@ export const SERIES_WITHOUT_PAGES = new Set([
   'a-world-between-dreams-and-reality',
   'as-a-way-of-remembering-you',
   'in-flowers-always',
-  'anii-shahi',
 ]);
 
 export function hasSeriesPage(id: string | undefined): boolean {

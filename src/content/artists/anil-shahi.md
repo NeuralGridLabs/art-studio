@@ -1,5 +1,5 @@
 ---
-name: "Anii Shahi"
+name: "Anil Shahi"
 ---
 
 My work addresses social inequality, racism, and rigid class structures through satirical yet empathetic visual narratives that reflect everyday urban life. Inspired by ancient mythic imagination without direct reference, I reinterpret stories of land being opened, protected, and sustained as metaphors for human effort and survival in the contemporary Kathmandu Valley. Creation, in my practice, is an ongoing process shaped by labor, patience, and resilience. The city becomes a shared space for migrants, workers, and dreamers who navigate dense environments, limited choices, and constant uncertainty, while still holding on to belief and aspiration. Through a blend of realistic forms, surreal atmospheres, and symbolic elements, my paintings and installations explore how individuals and communities quietly carve space for themselves within social constraints. My work carries a sense of hope, suggesting that strength lies not in extraordinary power but in everyday faith, imagination, and the persistent will to shape a meaningful life.

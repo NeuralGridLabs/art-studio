@@ -36,9 +36,9 @@ const isAarya = artistId === 'aarya-maharjan';
 const isShreya = artistId === 'shreya-bajracharya';
 const isShreenidhi = artistId === 'shreenidhi';
 const isSamip = artistId === 'samip-limbu';
-const isAnii = artistId === 'anii-shahi';
+const isAnil = artistId === 'anil-shahi';
 const useArtistNav = isArya || isAarya || isShreya;
-const showArtistWorks = useArtistNav || isShreenidhi || isSamip || isAnii;
+const showArtistWorks = useArtistNav || isShreenidhi || isSamip || isAnil;
 const useStatementToggle = isAarya || isShreya;
 const galleryImages = work.data.images;
 const hasImageGallery = !work.data.video && galleryImages.length > 1;
@@ -130,7 +130,7 @@ const detailStripItems = seriesWorks.flatMap((item) => {
 });
 const stripItems = isShreya || seriesId === 'otherwise' ? detailStripItems : workStripItems;
 const stripIndex = Math.max(stripItems.findIndex((item) => item.current), 0) + 1;
-const stripLabel = seriesId === 'anii-shahi' ? 'Series' : `Series: ${series?.data.title}`;
+const stripLabel = `Series: ${series?.data.title}`;
 const stripHref = hasSeriesPage(series?.id) ? `/series/${series?.id}` : undefined;
 const titleLength = work.data.title.length;
 const titleClass = `${titleLength > 70 ? ' artwork-title--long' : titleLength > 30 ? ' artwork-title--medium' : ''}${isShreya ? ' artwork-title--shreya' : ''}`;
@@ -298,21 +298,29 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
           {series && (
             <div class="series-card statement-card" data-statement-card>
               <span class="eyebrow">Series</span>
-              <strong>{seriesId === 'anii-shahi' ? work.data.title : `Part of the series ${series.data.title}`}</strong>
-              {(isAnii ? workSummary : seriesSummary) && (
-                <p data-statement-preview>{isAnii ? workSummary : seriesSummary}</p>
-              )}
+              <strong>Part of the series {series.data.title}</strong>
+              {seriesSummary && <p data-statement-preview>{seriesSummary}</p>}
               <div data-statement-full hidden>
-                {(isAnii ? workDescriptionParagraphs : seriesParagraphs).map((paragraph) => <p>{paragraph}</p>)}
+                {seriesParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+              <button class="series-card-link" type="button" data-statement-toggle aria-expanded="false">Read full statement</button>
+            </div>
+          )}
+          {isAnil && hasDescription && (
+            <div class="series-card statement-card" data-statement-card>
+              <strong>{work.data.title}</strong>
+              {workSummary && <p data-statement-preview>{workSummary}</p>}
+              <div data-statement-full hidden>
+                {workDescriptionParagraphs.map((paragraph) => <p>{paragraph}</p>)}
               </div>
               <button
                 class="series-card-link"
                 type="button"
                 data-statement-toggle
-                data-collapsed-label={isAnii ? 'Read more' : 'Read full statement'}
+                data-collapsed-label="Read more"
                 aria-expanded="false"
               >
-                {isAnii ? 'Read more' : 'Read full statement'}
+                Read more
               </button>
             </div>
           )}
@@ -326,7 +334,7 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
             </dl>
           )}
 
-          {hasDescription && !isAnii && (
+          {hasDescription && !isAnil && (
             <div class="description-wrap">
               <div class="description" data-description>
                 <Content />
