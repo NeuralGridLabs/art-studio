@@ -1,6 +1,16 @@
 {
   "slides": [
     {
+      "image": "anii-where-do-dreams-go-to-grow",
+      "desktopImage": "/uploads/hero/desktop/anii-where-do-dreams-go-to-grow.webp",
+      "mobileImage": "/uploads/hero/mobile/anii-where-do-dreams-go-to-grow.webp",
+      "title": "Where Do Dreams Go to Grow?",
+      "subtitle": "Anii Shahi",
+      "alt": "Where Do Dreams Go to Grow? by Anii Shahi",
+      "link": "/artworks/where-do-dreams-go-to-grow/",
+      "linkLabel": "View artwork"
+    },
+    {
       "image": "full-banner-02",
       "desktopImage": "/uploads/hero/desktop/full-banner-02.webp",
       "mobileImage": "/uploads/hero/mobile/full-banner-02.webp",

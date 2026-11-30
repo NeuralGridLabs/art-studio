@@ -36,8 +36,9 @@ const isAarya = artistId === 'aarya-maharjan';
 const isShreya = artistId === 'shreya-bajracharya';
 const isShreenidhi = artistId === 'shreenidhi';
 const isSamip = artistId === 'samip-limbu';
+const isAnii = artistId === 'anii-shahi';
 const useArtistNav = isArya || isAarya || isShreya;
-const showArtistWorks = useArtistNav || isShreenidhi || isSamip;
+const showArtistWorks = useArtistNav || isShreenidhi || isSamip || isAnii;
 const useStatementToggle = isAarya || isShreya;
 const galleryImages = work.data.images;
 const hasImageGallery = !work.data.video && galleryImages.length > 1;
@@ -97,7 +98,7 @@ const workStripItems = seriesWorks.map((item) => ({
   alt: item.data.alt ?? item.data.title,
   current: item.id === work.id,
 }));
-const shreyaStripItems = seriesWorks.flatMap((item) => {
+const detailStripItems = seriesWorks.flatMap((item) => {
   if (item.data.video) {
     return [{
       key: item.id,
@@ -127,14 +128,19 @@ const shreyaStripItems = seriesWorks.flatMap((item) => {
     current: item.id === work.id,
   }];
 });
-const stripItems = isShreya ? shreyaStripItems : workStripItems;
+const stripItems = isShreya || seriesId === 'otherwise' ? detailStripItems : workStripItems;
 const stripIndex = Math.max(stripItems.findIndex((item) => item.current), 0) + 1;
-const stripLabel = `Series: ${series?.data.title}`;
+const stripLabel = seriesId === 'anii-shahi' ? 'Series' : `Series: ${series?.data.title}`;
 const stripHref = hasSeriesPage(series?.id) ? `/series/${series?.id}` : undefined;
 const titleLength = work.data.title.length;
 const titleClass = `${titleLength > 70 ? ' artwork-title--long' : titleLength > 30 ? ' artwork-title--medium' : ''}${isShreya ? ' artwork-title--shreya' : ''}`;
 const currentIndex = ordered.findIndex((item) => item.id === work.id) + 1;
 const hasDescription = Boolean(work.body?.trim());
+const workDescriptionParagraphs = (work.body ?? '')
+  .split(/\n\s*\n/)
+  .map((paragraph) => paragraph.trim())
+  .filter(Boolean);
+const workSummary = firstSentences(work.body, 2);
 const meta = [artist?.data.name, work.data.medium, work.data.year ? String(work.data.year) : ''].filter(Boolean);
 const pageDescription = `${work.data.title}${meta.length ? ` — ${meta.join(', ')}` : ''}.`;
 const pager = useArtistNav
@@ -292,12 +298,22 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
           {series && (
             <div class="series-card statement-card" data-statement-card>
               <span class="eyebrow">Series</span>
-              <strong>Part of the series {series.data.title}</strong>
-              {seriesSummary && <p data-statement-preview>{seriesSummary}</p>}
+              <strong>{seriesId === 'anii-shahi' ? work.data.title : `Part of the series ${series.data.title}`}</strong>
+              {(isAnii ? workSummary : seriesSummary) && (
+                <p data-statement-preview>{isAnii ? workSummary : seriesSummary}</p>
+              )}
               <div data-statement-full hidden>
-                {seriesParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+                {(isAnii ? workDescriptionParagraphs : seriesParagraphs).map((paragraph) => <p>{paragraph}</p>)}
               </div>
-              <button class="series-card-link" type="button" data-statement-toggle aria-expanded="false">Read full statement</button>
+              <button
+                class="series-card-link"
+                type="button"
+                data-statement-toggle
+                data-collapsed-label={isAnii ? 'Read more' : 'Read full statement'}
+                aria-expanded="false"
+              >
+                {isAnii ? 'Read more' : 'Read full statement'}
+              </button>
             </div>
           )}
           {showIndex && <p class="artwork-index muted">{currentIndex} / {ordered.length}</p>}
@@ -310,7 +326,7 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
             </dl>
           )}
 
-          {hasDescription && (
+          {hasDescription && !isAnii && (
             <div class="description-wrap">
               <div class="description" data-description>
                 <Content />

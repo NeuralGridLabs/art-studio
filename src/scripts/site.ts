@@ -475,7 +475,7 @@ function setupStatement(on: (...args: any[]) => void) {
   on(button, 'click', () => {
     const expanded = button.getAttribute('aria-expanded') === 'true';
     button.setAttribute('aria-expanded', String(!expanded));
-    button.textContent = expanded ? 'Read full statement' : 'Show less';
+    button.textContent = expanded ? button.dataset.collapsedLabel ?? 'Read full statement' : 'Show less';
     preview.hidden = !expanded;
     full.hidden = expanded;
   });
