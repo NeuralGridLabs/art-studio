@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400;1,14..32,500;1,14..32,600;1,14..32,700&display=swap');
 
 :root {
   color-scheme: light;
@@ -33,9 +33,9 @@
   --gutter: clamp(1rem, 4vw, 3rem);
   --gap: clamp(0.75rem, 1.6vw, 1.35rem);
   --header-h: 4.5rem;
-  --font-display: 'Instrument Serif', 'Times New Roman', serif;
-  --font-ui: var(--font-display);
-  --font-hand: 'Caveat', 'Segoe Print', cursive;
+  --font-display: 'Inter', sans-serif;
+  --font-ui: 'Inter', sans-serif;
+  --font-hand: 'Inter', sans-serif;
 }
 
 [data-theme='dark'] {
@@ -428,24 +428,33 @@ main {
 }
 
 .wordmark {
-  font-family: var(--font-display);
-  font-size: 1.9rem;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
-  white-space: nowrap;
-  background: linear-gradient(105deg, var(--forest) 0%, var(--berry) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  line-height: 1;
+  color: inherit;
+  background: none;
+}
+
+.wordmark img {
+  display: block;
+  height: 5rem;
+  width: auto;
+  max-width: min(18rem, 56vw);
+  object-fit: contain;
 }
 
 .wordmark:hover {
   text-decoration: none;
-  background: linear-gradient(105deg, var(--berry) 0%, var(--forest) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  opacity: 0.86;
+}
+
+.footer-brand .wordmark img {
+  height: 5.75rem;
+}
+
+.mobile-nav-head .wordmark img {
+  height: 3.75rem;
 }
 
 .primary-nav {
@@ -543,6 +552,8 @@ main {
   right: 0;
   width: 100vw;
   max-width: none;
+  max-height: calc(100vh - var(--header-h));
+  overflow-y: auto;
   background: var(--wall);
   border-bottom: 1px solid var(--hairline);
   box-shadow: 0 18px 40px var(--shadow);
@@ -550,10 +561,14 @@ main {
 
 .mega-inner {
   display: grid;
-  grid-template-columns: 0.8fr 1.4fr 1.4fr;
-  gap: clamp(1.5rem, 4vw, 4rem);
+  grid-template-columns: minmax(220px, 0.95fr) minmax(260px, 1.2fr) minmax(260px, 1.2fr) minmax(260px, 1.2fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
   padding-top: 2rem;
   padding-bottom: 2.25rem;
+}
+
+.mega-inner--works {
+  grid-template-columns: minmax(260px, 1fr) minmax(420px, 2fr);
 }
 
 .mega-col h2 {
@@ -568,13 +583,13 @@ main {
 
 .mega-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem 1rem;
+  grid-template-columns: 1fr;
+  gap: 0.45rem 1rem;
   margin: 0 0 1.25rem;
   padding: 0;
   list-style: none;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
 }
 
 .mega-foot {
@@ -3689,8 +3704,10 @@ button.series-card-link:focus-visible {
     grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
   }
 
-  .mega-inner {
-    grid-template-columns: 0.8fr 1.2fr 1.2fr;
+  .mega-inner,
+  .mega-inner--works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
   }
 }
 
@@ -4478,8 +4495,8 @@ button.series-card-link:focus-visible {
   display: block;
   padding-right: 0;
   font-family: var(--font-display);
-  font-style: normal;
-  color: #000;
+  font-style: italic;
+  color: var(--gold);
   transform: none;
 }
 
@@ -4574,12 +4591,12 @@ button.series-card-link:focus-visible {
 .home-intro-watermark {
   position: absolute;
   z-index: 0;
-  right: -0.08em;
-  bottom: -0.3em;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: -0.2em;
   font-family: var(--font-display);
-  font-size: clamp(11rem, 28vw, 30rem);
+  font-size: clamp(10rem, 24vw, 26rem);
   line-height: 1;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.03em;
   color: transparent;
   -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 14%, transparent);
   pointer-events: none;

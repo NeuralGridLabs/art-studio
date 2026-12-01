@@ -2,13 +2,12 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
-import IntroBanner from '../components/IntroBanner.astro';
 import ArtworkCard from '../components/ArtworkCard.astro';
 import ArtistCard from '../components/ArtistCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import siteData from '../content/site.json';
 import heroData from '../content/hero.json';
-import { artistRefId, thumbFor } from '../lib/content';
+import { artistRefId, mediumTiles, thumbFor } from '../lib/content';
 
 const site = siteData.main;
 const aboutParagraphs = site.about.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
@@ -49,20 +48,7 @@ const featured = recentArtistIds.flatMap((artistId) =>
     .sort((a, b) => Number(Boolean(b.data.featured)) - Number(Boolean(a.data.featured)) || (a.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) - (b.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) || a.id.localeCompare(b.id))
     .slice(0, 2),
 );
-const categoryCounts = new Map<string, number>();
-for (const work of works) {
-  if (!work.data.category) continue;
-  categoryCounts.set(work.data.category, (categoryCounts.get(work.data.category) ?? 0) + 1);
-}
-const categoryCount = categoryCounts.size;
-const categoryTiles = [...categoryCounts.entries()]
-  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-  .slice(0, 6)
-  .map(([category, count]) => ({
-    category,
-    count,
-    image: thumbFor(works.find((work) => work.data.category === category) ?? works[0]),
-  }));
+const categoryTiles = mediumTiles(works).slice(0, 6);
 const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.name)).slice(0, 4);
 const featuredProjects = projects
   .filter((project) => project.data.featured)
@@ -75,12 +61,12 @@ const featuredProjects = projects
   <section class="home-intro">
     <div class="container home-intro-inner">
       <div class="home-intro-heading">
-        <span class="eyebrow eyebrow--gold">Welcome to ArtFX</span>
+        <span class="eyebrow eyebrow--gold">Welcome to <em>Arbor</em></span>
         <h2 class="home-intro-title">Art that asks you to <em>linger.</em></h2>
       </div>
       <div class="home-intro-lead">
         <span class="home-intro-lead-mark" aria-hidden="true">“</span>
-        <p>{introLead}</p>
+        <p><em>Arbor</em>{introLead.replace(/^Arbor/, '')}</p>
       </div>
       <div class="home-intro-note">
         <span class="home-intro-note-label">The wider frame</span>
@@ -88,16 +74,8 @@ const featuredProjects = projects
         <p>{introRest}</p>
       </div>
     </div>
-    <span class="home-intro-watermark" aria-hidden="true">ArtFX</span>
+    <span class="home-intro-watermark" aria-hidden="true">arbor</span>
   </section>
-  <IntroBanner
-    stats={[
-      { value: String(works.length).padStart(2, '0'), label: 'Works' },
-      { value: String(artists.length).padStart(2, '0'), label: 'Artists' },
-      { value: String(categoryCount).padStart(2, '0'), label: 'Categories' },
-    ]}
-  />
-
   <section class="section">
     <div class="container">
       <div class="section-head centered">
@@ -127,10 +105,10 @@ const featuredProjects = projects
       </div>
       <div class="category-tiles">
         {categoryTiles.map((tile) => (
-          <a class="category-tile" href={`/works?category=${encodeURIComponent(tile.category)}`}>
+          <a class="category-tile" href={`/works?medium=${encodeURIComponent(tile.label)}`}>
             <img src={tile.image} alt="" loading="lazy" decoding="async" width="600" height="750" />
             <span class="category-tile-label">
-              <strong>{tile.category}</strong>
+              <strong>{tile.label}</strong>
               <span>{tile.count}</span>
             </span>
           </a>

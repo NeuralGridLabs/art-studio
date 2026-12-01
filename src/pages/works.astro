@@ -8,8 +8,16 @@ const [works, artists] = await Promise.all([
   getCollection('artworks'),
   getCollection('artists'),
 ]);
-const categories = [...new Set(works.map((work) => work.data.category).filter((value): value is string => Boolean(value)))].sort();
-const mediums = [...new Set(works.map((work) => work.data.medium).filter((value): value is string => Boolean(value)))].sort();
+const mediumGroups = new Map<string, string>();
+for (const work of works) {
+  const raw = (work.data.medium ?? '').trim();
+  if (!raw) continue;
+  const key = raw.toLocaleLowerCase();
+  if (!mediumGroups.has(key)) mediumGroups.set(key, raw);
+}
+const mediums = [...mediumGroups.entries()]
+  .map(([value, label]) => ({ value, label }))
+  .sort((a, b) => a.label.localeCompare(b.label));
 const years = [...new Set(works.map((work) => work.data.year).filter((year): year is number => Boolean(year)))].sort((a, b) => a - b);
 const artistOptions = [...artists]
   .filter((artist) => works.some((work) => artistRefId(work.data.artist) === artist.id))
@@ -35,7 +43,7 @@ const ordered = [
 ];
 ---
 
-<Base title="Works" description="Browse the ArtFX collection by category, artist, medium and year.">
+<Base title="Works" description="Browse the arbor collection by category, artist, medium and year.">
   <div class="container page-head page-head--works">
     <div>
       <span class="eyebrow">The collection</span>
@@ -55,9 +63,9 @@ const ordered = [
       <div class="filter-row">
         <label class="field">
           <span>Category</span>
-          <select data-filter="category">
+          <select data-filter="medium">
             <option value="">All categories</option>
-            {categories.map((category) => <option value={category}>{category}</option>)}
+            {mediums.map((medium) => <option value={medium.label}>{medium.label}</option>)}
           </select>
         </label>
         <label class="field">
@@ -67,13 +75,7 @@ const ordered = [
             {artistOptions.map((artist) => <option value={artist.id}>{artist.data.name}</option>)}
           </select>
         </label>
-        <label class="field">
-          <span>Medium</span>
-          <select data-filter="medium">
-            <option value="">All mediums</option>
-            {mediums.map((medium) => <option value={medium}>{medium}</option>)}
-          </select>
-        </label>
+
         <label class="field">
           <span>Year from</span>
           <select data-filter="yearFrom">

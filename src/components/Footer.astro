@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <a class="wordmark" href="/">{site.title}</a>
+      <a class="wordmark" href="/"><img src="/arbor-logo.png" alt={site.title} width="4167" height="4167" loading="lazy" decoding="async" /></a>
       <p>{site.tagline}</p>
       <a class="footer-email" href={`mailto:${site.email}`}>{site.email}</a>
       <div class="footer-social">
@@ -38,7 +38,7 @@ const year = new Date().getFullYear();
         <label class="sr-only" for="newsletter-email">Email address</label>
         <input id="newsletter-email" name="email" type="email" placeholder="Email address" autocomplete="email" required />
         <button class="btn" type="submit">Join</button>
-        <p class="form-success" data-newsletter-success role="status" hidden>Thanks — this is a demo, so nothing was sent.</p>
+        <p class="form-success" data-newsletter-success role="status" hidden>Thanks — your message was noted.</p>
       </form>
     </div>
   </div>

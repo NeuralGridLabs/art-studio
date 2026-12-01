@@ -1,6 +1,6 @@
-# ArtFX
+# arbor
 
-ArtFX is an online gallery of artworks, artists and client projects. Built with Astro content collections and a git-based CMS at `/admin`.
+arbor is an online gallery of artworks, artists and client projects. Built with Astro content collections and a git-based CMS at `/admin`.
 
 ## Stack
 

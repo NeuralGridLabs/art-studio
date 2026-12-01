@@ -1,25 +1,21 @@
 ---
 import { getCollection } from 'astro:content';
 import siteData from '../content/site.json';
-import { artistRefId, thumbFor } from '../lib/content';
+import { mediumTiles, thumbFor } from '../lib/content';
 
 const site = siteData.main;
-const [works, artists, projects] = await Promise.all([
-  getCollection('artworks'),
-  getCollection('artists'),
-  getCollection('projects'),
-]);
-const categories = [...new Set(works.map((work) => work.data.category).filter(Boolean))].sort();
+const works = await getCollection('artworks');
+const mediums = mediumTiles(works);
 const tiles = works.filter((work) => work.data.featured).slice(0, 4);
-const featuredArtists = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.name)).slice(0, 4);
-const featuredProjects = projects.filter((project) => project.data.featured).slice(0, 3);
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
 <header class="site-header" data-site-header>
   <div class="container header-bar">
-    <a class="wordmark" href="/" aria-label={`${site.title} home`}>{site.title}</a>
+    <a class="wordmark" href="/" aria-label={`${site.title} home`}>
+      <img src="/arbor-logo.png" alt={site.title} width="4167" height="4167" decoding="async" />
+    </a>
 
     <nav class="primary-nav" aria-label="Primary">
       <ul class="nav-list">
@@ -28,12 +24,12 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
             Works <span class="mega-caret" aria-hidden="true">⌄</span>
           </a>
           <div class="mega-panel" id="mega-works" data-mega-panel hidden>
-            <div class="container mega-inner">
-              <div class="mega-col">
+            <div class="container mega-inner mega-inner--works">
+              <div class="mega-col mega-col--categories">
                 <h2>Browse by category</h2>
                 <ul class="mega-list">
-                  {categories.map((category) => (
-                    <li><a href={`/works?category=${encodeURIComponent(category)}`}>{category}</a></li>
+                  {mediums.map((medium) => (
+                    <li><a href={`/works?medium=${encodeURIComponent(medium.label)}`}>{medium.label}</a></li>
                   ))}
                 </ul>
                 <a class="mega-foot mega-all" href="/works">All works <span aria-hidden="true">→</span></a>
@@ -50,34 +46,6 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
                     </li>
                   ))}
                 </ul>
-              </div>
-              <div class="mega-col mega-feature">
-                <h2>Projects</h2>
-                <ul class="mega-tiles">
-                  {featuredProjects.map((project) => (
-                    <li>
-                      <a href={`/projects/${project.id}`}>
-                        <img src={project.data.thumb ?? project.data.image} alt="" loading="lazy" decoding="async" width="160" height="200" />
-                        <span>{project.data.client}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <a class="mega-foot" href="/projects">All projects <span aria-hidden="true">→</span></a>
-              </div>
-              <div class="mega-col mega-feature">
-                <h2>Artists</h2>
-                <ul class="mega-tiles mega-tiles--artists">
-                  {featuredArtists.map((artist) => (
-                    <li>
-                      <a href={`/artists/${artist.id}`}>
-                        <img src={thumbFor(works.find((work) => artistRefId(work.data.artist) === artist.id) ?? works[0])} alt="" loading="lazy" decoding="async" width="160" height="200" />
-                        <span>{artist.data.name}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <a class="mega-foot" href="/artists">All artists <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -118,8 +86,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 
   <div class="mobile-nav" id="mobile-nav" data-mobile-nav>
     <div class="mobile-nav-head">
-      <span class="wordmark">{site.title}</span>
-      <button class="mobile-nav-close" type="button" data-mobile-close aria-label="Close menu">×</button>
+      <span class="wordmark"><img src="/arbor-logo.png" alt={site.title} width="4167" height="4167" decoding="async" /></span>
+      <button class="mobile-nav-close" type="button" data-mobile-close aria-label="Close menu">A-</button>
     </div>
     <nav class="mobile-menu" aria-label="Mobile">
       <a href="/">Home</a>
@@ -133,7 +101,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     <div class="mobile-categories">
       <h2>Categories</h2>
       <div class="chip-row">
-        {categories.map((category) => <a class="chip" href={`/works?category=${encodeURIComponent(category)}`}>{category}</a>)}
+        {mediums.map((medium) => <a class="chip" href={`/works?medium=${encodeURIComponent(medium.label)}`}>{medium.label}</a>)}
       </div>
     </div>
   </div>

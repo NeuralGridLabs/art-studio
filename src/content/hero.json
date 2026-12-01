@@ -1,6 +1,16 @@
 {
   "slides": [
     {
+      "image": "cliche-closeuo-2012",
+      "desktopImage": "/uploads/hero/desktop/cliche-closeuo-2012.webp",
+      "mobileImage": "/uploads/hero/mobile/cliche-closeuo-2012.webp",
+      "title": "Cliché Closeup",
+      "subtitle": "",
+      "alt": "Cliché Closeup banner image",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
       "image": "anil-where-do-dreams-go-to-grow",
       "desktopImage": "/uploads/hero/desktop/anil-where-do-dreams-go-to-grow.webp",
       "mobileImage": "/uploads/hero/mobile/anil-where-do-dreams-go-to-grow.webp",

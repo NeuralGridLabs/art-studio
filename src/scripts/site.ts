@@ -3,8 +3,8 @@ const $ = <T extends Element = HTMLElement>(selector: string, parent: ParentNode
 const $$ = <T extends Element = HTMLElement>(selector: string, parent: ParentNode = document) =>
   Array.from(parent.querySelectorAll<T>(selector));
 
-const SAVED_KEY = 'artfx:saved';
-const RECENTS_KEY = 'artfx:recent-searches';
+const SAVED_KEY = 'arbor:saved';
+const RECENTS_KEY = 'arbor:recent-searches';
 
 function readJSON<T>(key: string, fallback: T): T {
   try {
@@ -29,7 +29,7 @@ function getSaved(): string[] {
 
 function setSaved(ids: string[]) {
   writeJSON(SAVED_KEY, ids);
-  window.dispatchEvent(new CustomEvent('artfx:saved'));
+  window.dispatchEvent(new CustomEvent('arbor:saved'));
 }
 
 function getStoredTheme(): 'light' | 'dark' | null {
@@ -185,7 +185,7 @@ function updateSaveButtons() {
 }
 
 function setupSaved(on: (...args: any[]) => void) {
-  on(document, 'artfx:saved', () => {
+  on(document, 'arbor:saved', () => {
     updateSaveButtons();
     renderSavedPage();
   });
@@ -355,15 +355,13 @@ function setupFilters(on: (...args: any[]) => void) {
     selects.find((select) => select.dataset.filter === key)?.value ?? '';
 
   const matches = (card: HTMLElement) => {
-    const category = valueOf('category');
     const artist = valueOf('artist');
     const medium = valueOf('medium');
     const yearFrom = valueOf('yearFrom');
     const yearTo = valueOf('yearTo');
     const year = card.dataset.year ? Number(card.dataset.year) : undefined;
-    if (category && card.dataset.category !== category) return false;
     if (artist && card.dataset.artist !== artist) return false;
-    if (medium && card.dataset.medium !== medium) return false;
+    if (medium && (card.dataset.medium ?? '').toLocaleLowerCase() !== medium.toLocaleLowerCase()) return false;
     if (yearFrom && year !== undefined && year < Number(yearFrom)) return false;
     if (yearTo && year !== undefined && year > Number(yearTo)) return false;
     return true;
@@ -863,8 +861,8 @@ function runCleanups() {
 
 function init() {
   const win = window as any;
-  if (win.__artfxReady) return;
-  win.__artfxReady = true;
+  if (win.__arborReady) return;
+  win.__arborReady = true;
   runCleanups();
 
   const on = (
@@ -901,6 +899,6 @@ document.addEventListener('astro:after-swap', applyThemeFromStorage);
 init();
 document.addEventListener('astro:page-load', init);
 document.addEventListener('astro:before-swap', () => {
-  (window as any).__artfxReady = false;
+  (window as any).__arborReady = false;
   runCleanups();
 });

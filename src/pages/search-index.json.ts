@@ -47,7 +47,7 @@ export async function GET() {
     { title: 'Works', subtitle: 'Browse the collection', url: '/works', type: 'Pages', image: undefined },
     { title: 'Projects', subtitle: 'Studio commissions by client', url: '/projects', type: 'Pages', image: undefined },
     { title: 'Artists', subtitle: 'Browse artists', url: '/artists', type: 'Pages', image: undefined },
-    { title: 'About', subtitle: 'About ArtFX', url: '/about', type: 'Pages', image: undefined },
+    { title: 'About', subtitle: 'About arbor', url: '/about', type: 'Pages', image: undefined },
     { title: 'Contact', subtitle: 'Get in touch', url: '/contact', type: 'Pages', image: undefined },
     { title: 'Saved', subtitle: 'Your saved works', url: '/saved', type: 'Pages', image: undefined },
   ];

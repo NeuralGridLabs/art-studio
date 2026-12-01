@@ -1,4 +1,4 @@
----
+﻿---
 import type { CollectionEntry } from 'astro:content';
 import { getEntry } from 'astro:content';
 import { artistRefId, seriesRefId, thumbFor, thumbForImage } from '../lib/content';
@@ -63,10 +63,10 @@ const hasSlides = !hasVideo && slides.length > 1;
       ></video>
       <span class="work-video-tag" aria-hidden="true">Video</span>
       <span class="work-overlay" aria-hidden="true">
-        <span class="overlay-meta">{artwork.data.category}{artwork.data.year ? ` · ${artwork.data.year}` : ''}</span>
+        <span class="overlay-meta">{artwork.data.medium}{artwork.data.year ? ` Â· ${artwork.data.year}` : ''}</span>
         <span class="overlay-artist">{artist?.data.name ?? 'Artist'}</span>
         <span class="overlay-title">{artwork.data.title}</span>
-        <span class="overlay-view">View work →</span>
+        <span class="overlay-view">View work â†’</span>
       </span>
     </a>
   ) : hasSlides ? (
@@ -86,12 +86,12 @@ const hasSlides = !hasVideo && slides.length > 1;
             transition:name={index === 0 ? `work-image-${artwork.id}` : undefined}
           />
         ))}
-        <span class="work-overlay" aria-hidden="true">
-          <span class="overlay-meta">{artwork.data.category}{artwork.data.year ? ` · ${artwork.data.year}` : ''}</span>
-          <span class="overlay-artist">{artist?.data.name ?? 'Artist'}</span>
-          <span class="overlay-title">{artwork.data.title}</span>
-          <span class="overlay-view">View work →</span>
-        </span>
+      <span class="work-overlay" aria-hidden="true">
+        <span class="overlay-meta">{artwork.data.medium}{artwork.data.year ? ` Â· ${artwork.data.year}` : ''}</span>
+        <span class="overlay-artist">{artist?.data.name ?? 'Artist'}</span>
+        <span class="overlay-title">{artwork.data.title}</span>
+        <span class="overlay-view">View work â†’</span>
+      </span>
       </a>
       <button class="work-slide-arrow work-slide-arrow--prev" type="button" data-slide-prev aria-label="Previous image">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14.5 6-6 6 6 6"/></svg>
@@ -116,10 +116,10 @@ const hasSlides = !hasVideo && slides.length > 1;
         transition:name={`work-image-${artwork.id}`}
       />
       <span class="work-overlay" aria-hidden="true">
-        <span class="overlay-meta">{artwork.data.category}{artwork.data.year ? ` · ${artwork.data.year}` : ''}</span>
+        <span class="overlay-meta">{artwork.data.medium}{artwork.data.year ? ` Â· ${artwork.data.year}` : ''}</span>
         <span class="overlay-artist">{artist?.data.name ?? 'Artist'}</span>
         <span class="overlay-title">{artwork.data.title}</span>
-        <span class="overlay-view">View work →</span>
+        <span class="overlay-view">View work â†’</span>
       </span>
     </a>
   )}
@@ -138,3 +138,4 @@ const hasSlides = !hasVideo && slides.length > 1;
     <span class="work-caption-artist">{artist?.data.name ?? 'Artist'}</span>
   </div>
 </article>
+

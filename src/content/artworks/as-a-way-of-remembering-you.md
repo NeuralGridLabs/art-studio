@@ -10,6 +10,7 @@ alt: "As a way of Remembering You, installation view 1"
 width: 1400
 height: 1400
 year: 2026
+medium: "Digital animation and installation"
 images:
   - image: "/uploads/shreya/as-a-way-of-remembering-you.webp"
     alt: "As a way of Remembering You, installation view 1"

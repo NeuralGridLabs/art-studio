@@ -10,4 +10,5 @@ video: "/uploads/shreya/as-a-way-of-remembering-you-video-1.mp4"
 width: 1280
 height: 1280
 year: 2026
+medium: "Digital animation and installation"
 ---

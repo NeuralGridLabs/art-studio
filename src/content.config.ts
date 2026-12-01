@@ -2,17 +2,6 @@ import { defineCollection, reference } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const categories = [
-  'Painting',
-  'Photography',
-  'Sculpture',
-  'Prints',
-  'Works on Paper',
-  'Drawing',
-  'Textile',
-  'Ceramics',
-] as const;
-
 export const moods = ['Calm', 'Bold', 'Romantic', 'Transcendent'] as const;
 export const subjects = ['Landscape', 'Cityscape', 'Seascape', 'Interior', 'Portrait', 'Abstract'] as const;
 

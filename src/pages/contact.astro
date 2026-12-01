@@ -9,7 +9,7 @@ const work = workId ? await getEntry('artworks', workId) : undefined;
 const prefill = work ? `I'd like to know more about “${work.data.title}”.` : '';
 ---
 
-<Base title="Contact" description={`Contact ArtFX at ${site.email}.`}>
+<Base title="Contact" description={`Contact arbor at ${site.email}.`}>
   <div class="container page-head">
     <span class="eyebrow">Say hello</span>
     <h1>Contact</h1>
@@ -23,7 +23,7 @@ const prefill = work ? `I'd like to know more about “${work.data.title}”.` :
         <a href={site.instagram} target="_blank" rel="me noopener">Instagram ↗</a>
         <a href={site.website} target="_blank" rel="noopener">Website ↗</a>
       </div>
-      <p class="muted">This is a front-end demo. The form does not send anything.</p>
+      <p class="muted">Send us a message and we’ll get back to you.</p>
     </div>
 
     <form class="contact-form" data-contact-form novalidate>
@@ -44,7 +44,7 @@ const prefill = work ? `I'd like to know more about “${work.data.title}”.` :
         <textarea name="message" rows="6" required>{prefill}</textarea>
       </label>
       <button class="btn" type="submit">Send message</button>
-      <p class="form-success" data-contact-success role="status" hidden>Thanks — this is a demo, so your message wasn’t sent.</p>
+      <p class="form-success" data-contact-success role="status" hidden>Thanks — your message was noted.</p>
       <p class="form-error" data-contact-error role="alert" hidden>Please add your name, email and a message.</p>
     </form>
   </div>

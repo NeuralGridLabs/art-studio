@@ -133,8 +133,26 @@ export function parseDimensions(value: string): { width: number; height: number 
 }
 
 export function sourceLabel(url?: string): string {
-  if (!url) return 'Open-access collection';
-  if (url.includes('metmuseum.org')) return 'The Met Open Access (CC0)';
-  if (url.includes('artic.edu')) return 'Art Institute of Chicago (CC0)';
-  return 'Open-access collection';
+  if (!url) return 'Source';
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return 'Source';
+  }
+}
+
+export function mediumTiles<T extends { data: { medium?: string; image: string; alt?: string } }>(works: T[]) {
+  const groups = new Map<string, { label: string; count: number; image: string }>();
+  for (const work of works) {
+    const raw = (work.data.medium ?? '').trim();
+    if (!raw) continue;
+    const key = raw.toLocaleLowerCase();
+    const existing = groups.get(key);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      groups.set(key, { label: raw, count: 1, image: thumbFor(work as any) });
+    }
+  }
+  return [...groups.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 }
