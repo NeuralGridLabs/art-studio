@@ -4,19 +4,17 @@ import Base from '../layouts/Base.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
 import ArtworkCard from '../components/ArtworkCard.astro';
 import ArtistCard from '../components/ArtistCard.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import siteData from '../content/site.json';
 import heroData from '../content/hero.json';
-import { artistRefId, mediumTiles, thumbFor } from '../lib/content';
+import { artistRefId, categoryTiles as getCategoryTiles, thumbFor } from '../lib/content';
 
 const site = siteData.main;
 const aboutParagraphs = site.about.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
 const introLead = aboutParagraphs[0] ?? '';
 const introRest = aboutParagraphs.slice(1).join(' ');
-const [works, artists, projects] = await Promise.all([
+const [works, artists] = await Promise.all([
   getCollection('artworks'),
   getCollection('artists'),
-  getCollection('projects'),
 ]);
 const artistNames = new Map(artists.map((artist) => [artist.id, artist.data.name]));
 const worksByArtist = new Map<string, typeof works>();
@@ -48,12 +46,8 @@ const featured = recentArtistIds.flatMap((artistId) =>
     .sort((a, b) => Number(Boolean(b.data.featured)) - Number(Boolean(a.data.featured)) || (a.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) - (b.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) || a.id.localeCompare(b.id))
     .slice(0, 2),
 );
-const categoryTiles = mediumTiles(works).slice(0, 6);
+const categoryTiles = getCategoryTiles(works).slice(0, 6);
 const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.name)).slice(0, 4);
-const featuredProjects = projects
-  .filter((project) => project.data.featured)
-  .sort((a, b) => b.data.year.localeCompare(a.data.year))
-  .slice(0, 4);
 ---
 
 <Base description={site.metaDescription}>
@@ -105,7 +99,7 @@ const featuredProjects = projects
       </div>
       <div class="category-tiles">
         {categoryTiles.map((tile) => (
-          <a class="category-tile" href={`/works?medium=${encodeURIComponent(tile.label)}`}>
+          <a class="category-tile" href={`/works?category=${encodeURIComponent(tile.label)}`}>
             <img src={tile.image} alt="" loading="lazy" decoding="async" width="600" height="750" />
             <span class="category-tile-label">
               <strong>{tile.label}</strong>
@@ -113,20 +107,6 @@ const featuredProjects = projects
             </span>
           </a>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section home-projects">
-    <div class="container">
-      <div class="section-head centered">
-        <span class="eyebrow eyebrow--gold">Client stories</span>
-        <h2>Projects</h2>
-        <p class="section-note">Art, film and publications made with purpose. Hover a piece to see the client.</p>
-        <a class="section-link" href="/projects">All projects <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="project-grid project-grid--home">
-        {featuredProjects.map((project, index) => <ProjectCard project={project} order={index} />)}
       </div>
     </div>
   </section>

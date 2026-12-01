@@ -8,6 +8,7 @@ alt: "Where Do Dreams Go to Grow? by Anil Shahi"
 width: 2400
 height: 1833
 medium: "Oil on Canvas"
+category: "Painting"
 dimensions: "162 cm X 213 cm"
 year: 2025
 ---

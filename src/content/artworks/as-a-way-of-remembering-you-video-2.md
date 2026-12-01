@@ -1,4 +1,4 @@
----
+﻿---
 title: "As a way of Remembering You"
 artist: "shreya-bajracharya"
 series: "as-a-way-of-remembering-you"
@@ -11,4 +11,7 @@ width: 1280
 height: 720
 year: 2026
 medium: "Digital animation and installation"
+category: "Installation"
 ---
+
+

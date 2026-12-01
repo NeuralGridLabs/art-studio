@@ -8,6 +8,7 @@ alt: "Hand of Hope by Anil Shahi"
 width: 1440
 height: 2400
 medium: "Oil on Canvas"
+category: "Painting"
 dimensions: "91 cm X 152 cm"
 year: 2025
 ---

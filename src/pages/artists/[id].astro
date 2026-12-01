@@ -93,7 +93,7 @@ const bio = (artist.body ?? '').replace(/\s+/g, ' ').trim();
         <h2>Works by {artist.data.name}</h2>
       </div>
       <div class="art-grid">
-        {artistWorks.map((work, index) => <ArtworkCard artwork={work} order={index} />)}
+        {artistWorks[0] ? <ArtworkCard artwork={artistWorks[0]} order={0} square /> : null}
       </div>
     </div>
   </article>

@@ -11,5 +11,6 @@ height: 1050
 focus: "50% 50%"
 year: 2026
 medium: "Screenprint on Organza"
+category: "Printmaking"
 dimensions: "33.02cm x 33.02cm"
 ---

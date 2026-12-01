@@ -15,7 +15,7 @@
   --forest-soft: #dbe6df;
   --berry: #7d4351;
   --berry-soft: #eddee1;
-  --gold: #ad823e;
+  --gold: #b3261e;
   --gold-soft: #f0e4cf;
   --accent: var(--forest);
   --accent-soft: var(--forest-soft);
@@ -32,7 +32,7 @@
   --maxw: 1380px;
   --gutter: clamp(1rem, 4vw, 3rem);
   --gap: clamp(0.75rem, 1.6vw, 1.35rem);
-  --header-h: 4.5rem;
+  --header-h: 7.5rem;
   --font-display: 'Inter', sans-serif;
   --font-ui: 'Inter', sans-serif;
   --font-hand: 'Inter', sans-serif;
@@ -53,7 +53,7 @@
   --forest-soft: #25362f;
   --berry: #d4a0ad;
   --berry-soft: #3b2b31;
-  --gold: #d9b477;
+  --gold: #e06555;
   --gold-soft: #3a3020;
   --accent: var(--forest);
   --accent-soft: var(--forest-soft);
@@ -438,10 +438,11 @@ main {
 
 .wordmark img {
   display: block;
-  height: 5rem;
+  height: 6rem;
   width: auto;
-  max-width: min(18rem, 56vw);
+  max-width: min(34rem, 76vw);
   object-fit: contain;
+  margin-top: 0.75rem;
 }
 
 .wordmark:hover {
@@ -450,11 +451,31 @@ main {
 }
 
 .footer-brand .wordmark img {
-  height: 5.75rem;
+  height: 3rem;
 }
 
 .mobile-nav-head .wordmark img {
-  height: 3.75rem;
+  height: 2.5rem;
+}
+
+@media (max-width: 1199px) {
+  .wordmark img {
+    height: 3.25rem;
+  }
+}
+
+@media (max-width: 759px) {
+  .wordmark img {
+    height: 2.5rem;
+  }
+}
+
+.site-header .wordmark img {
+  transition: height 240ms ease;
+}
+
+.site-header[data-scrolled='true'] .wordmark img {
+  height: 2.75rem;
 }
 
 .primary-nav {
@@ -552,7 +573,7 @@ main {
   right: 0;
   width: 100vw;
   max-width: none;
-  max-height: calc(100vh - var(--header-h));
+  max-height: none;
   overflow-y: auto;
   background: var(--wall);
   border-bottom: 1px solid var(--hairline);
@@ -2538,7 +2559,7 @@ main {
 }
 
 .about-hero-caption h1 em {
-  color: var(--berry);
+  color: var(--gold);
   font-style: italic;
 }
 
@@ -2630,7 +2651,7 @@ main {
 }
 
 .about-manifesto h2 em {
-  color: #d9b477;
+  color: var(--gold);
   font-style: italic;
 }
 
@@ -2649,7 +2670,7 @@ main {
   margin: 1.25rem 0 0;
   padding-left: 1.25rem;
   color: #fffdf8;
-  border-left: 2px solid #d9b477;
+  border-left: 2px solid var(--gold);
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 2.8vw, 2.4rem);
   line-height: 1.25;
@@ -2657,7 +2678,7 @@ main {
 
 .about-mission {
   --mission-gold: #7d5a22;
-  background: var(--gold-soft);
+  background: var(--wall-alt);
   color: var(--ink);
 }
 
@@ -2671,7 +2692,7 @@ main {
 }
 
 .about-mission .eyebrow--gold {
-  color: var(--mission-gold);
+  color: var(--gold);
 }
 
 .about-mission .about-manifesto-number {
@@ -2679,7 +2700,7 @@ main {
 }
 
 .about-mission h2 em {
-  color: var(--mission-gold);
+  color: var(--gold);
 }
 
 .about-mission .about-manifesto-copy p {
@@ -2688,7 +2709,7 @@ main {
 
 .about-mission .about-pullquote {
   color: var(--ink);
-  border-left-color: var(--mission-gold);
+  border-left-color: var(--gold);
 }
 
 .about-vision-grid {
@@ -2704,7 +2725,7 @@ main {
 }
 
 .about-vision h2 em {
-  color: var(--berry);
+  color: var(--gold);
   font-style: italic;
 }
 
@@ -2744,7 +2765,7 @@ main {
 .about-vision-quote {
   margin: 1.25rem 0 0;
   padding: 1.15rem;
-  background: var(--gold-soft);
+  background: var(--wall-alt);
   border-left: 3px solid var(--gold);
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 2.4vw, 2rem);
@@ -3806,7 +3827,7 @@ button.series-card-link:focus-visible {
 
 @media (max-width: 760px) {
   :root {
-    --header-h: 4rem;
+    --header-h: 4.5rem;
     --gutter: 1rem;
   }
 
@@ -4514,18 +4535,6 @@ button.series-card-link:focus-visible {
   margin-top: clamp(1rem, 2vw, 2rem);
 }
 
-.home-intro-lead::after {
-  content: '”';
-  position: absolute;
-  right: clamp(0.75rem, 1.5vw, 1.25rem);
-  bottom: -0.35em;
-  font-family: var(--font-display);
-  font-size: clamp(3.25rem, 5.5vw, 5rem);
-  line-height: 1;
-  color: color-mix(in srgb, var(--gold) 42%, transparent);
-  pointer-events: none;
-}
-
 .home-intro-lead-mark {
   position: absolute;
   top: -0.35em;
@@ -4597,7 +4606,7 @@ button.series-card-link:focus-visible {
   font-size: clamp(10rem, 24vw, 26rem);
   line-height: 1;
   letter-spacing: -0.03em;
-  color: transparent;
+  color: color-mix(in srgb, var(--ink) 6%, transparent);
   -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 14%, transparent);
   pointer-events: none;
 }
@@ -4632,10 +4641,6 @@ button.series-card-link:focus-visible {
 
   .home-intro-lead-mark {
     top: -0.25em;
-  }
-
-  .home-intro-lead::after {
-    display: none;
   }
 
   .home-intro-lead p {

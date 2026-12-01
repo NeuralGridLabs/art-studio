@@ -8,5 +8,6 @@ width: 1365
 height: 827
 year: 2025
 medium: "Aquatint"
+category: "Printmaking"
 dimensions: "109cm x 62cm"
 ---

@@ -10,5 +10,6 @@ width: 2000
 height: 1325
 year: 2026
 medium: "Screenprint on Organza"
+category: "Printmaking"
 dimensions: "81.28cm x 50.8cm"
 ---

@@ -1,4 +1,4 @@
----
+﻿---
 title: "What once was"
 artist: "aarya-maharjan"
 series: "otherwise"
@@ -10,6 +10,8 @@ alt: "Square piece of black and white round beads showing numbers and the letter
 width: 553
 height: 565
 medium: "Acrylic beads and wire"
+category: "Installation"
 dimensions: "2.5 x 2.5 in"
 year: 2026
 ---
+

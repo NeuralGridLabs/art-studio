@@ -10,6 +10,7 @@ width: 1400
 height: 790
 year: 2026
 medium: "Aquatint and Gouache on paper"
+category: "Printmaking"
 dimensions: "101.5cm x 57cm"
 featured: true
 ---

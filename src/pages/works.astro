@@ -8,14 +8,14 @@ const [works, artists] = await Promise.all([
   getCollection('artworks'),
   getCollection('artists'),
 ]);
-const mediumGroups = new Map<string, string>();
+const categoryGroups = new Map<string, string>();
 for (const work of works) {
-  const raw = (work.data.medium ?? '').trim();
+  const raw = (work.data.category?.trim() || work.data.medium?.trim() || '').trim();
   if (!raw) continue;
   const key = raw.toLocaleLowerCase();
-  if (!mediumGroups.has(key)) mediumGroups.set(key, raw);
+  if (!categoryGroups.has(key)) categoryGroups.set(key, raw);
 }
-const mediums = [...mediumGroups.entries()]
+const categories = [...categoryGroups.entries()]
   .map(([value, label]) => ({ value, label }))
   .sort((a, b) => a.label.localeCompare(b.label));
 const years = [...new Set(works.map((work) => work.data.year).filter((year): year is number => Boolean(year)))].sort((a, b) => a - b);
@@ -63,9 +63,9 @@ const ordered = [
       <div class="filter-row">
         <label class="field">
           <span>Category</span>
-          <select data-filter="medium">
+          <select data-filter="category">
             <option value="">All categories</option>
-            {mediums.map((medium) => <option value={medium.label}>{medium.label}</option>)}
+            {categories.map((category) => <option value={category.label}>{category.label}</option>)}
           </select>
         </label>
         <label class="field">

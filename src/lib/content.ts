@@ -141,10 +141,10 @@ export function sourceLabel(url?: string): string {
   }
 }
 
-export function mediumTiles<T extends { data: { medium?: string; image: string; alt?: string } }>(works: T[]) {
+export function categoryTiles<T extends { data: { category?: string; medium?: string; image: string; alt?: string } }>(works: T[]) {
   const groups = new Map<string, { label: string; count: number; image: string }>();
   for (const work of works) {
-    const raw = (work.data.medium ?? '').trim();
+    const raw = (work.data.category?.trim() || work.data.medium?.trim() || '').trim();
     if (!raw) continue;
     const key = raw.toLocaleLowerCase();
     const existing = groups.get(key);

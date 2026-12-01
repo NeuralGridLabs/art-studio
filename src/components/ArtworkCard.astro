@@ -63,10 +63,10 @@ const hasSlides = !hasVideo && slides.length > 1;
       ></video>
       <span class="work-video-tag" aria-hidden="true">Video</span>
       <span class="work-overlay" aria-hidden="true">
-        <span class="overlay-meta">{artwork.data.medium}{artwork.data.year ? ` Â· ${artwork.data.year}` : ''}</span>
+        <span class="overlay-meta">{artwork.data.medium}{artwork.data.year ? ` · ${artwork.data.year}` : ''}</span>
         <span class="overlay-artist">{artist?.data.name ?? 'Artist'}</span>
         <span class="overlay-title">{artwork.data.title}</span>
-        <span class="overlay-view">View work â†’</span>
+        <span class="overlay-view">View work →</span>
       </span>
     </a>
   ) : hasSlides ? (
@@ -87,10 +87,10 @@ const hasSlides = !hasVideo && slides.length > 1;
           />
         ))}
       <span class="work-overlay" aria-hidden="true">
-        <span class="overlay-meta">{artwork.data.medium}{artwork.data.year ? ` Â· ${artwork.data.year}` : ''}</span>
+        <span class="overlay-meta">{artwork.data.medium}{artwork.data.year ? ` · ${artwork.data.year}` : ''}</span>
         <span class="overlay-artist">{artist?.data.name ?? 'Artist'}</span>
         <span class="overlay-title">{artwork.data.title}</span>
-        <span class="overlay-view">View work â†’</span>
+        <span class="overlay-view">View work →</span>
       </span>
       </a>
       <button class="work-slide-arrow work-slide-arrow--prev" type="button" data-slide-prev aria-label="Previous image">
@@ -116,10 +116,10 @@ const hasSlides = !hasVideo && slides.length > 1;
         transition:name={`work-image-${artwork.id}`}
       />
       <span class="work-overlay" aria-hidden="true">
-        <span class="overlay-meta">{artwork.data.medium}{artwork.data.year ? ` Â· ${artwork.data.year}` : ''}</span>
+        <span class="overlay-meta">{artwork.data.medium}{artwork.data.year ? ` · ${artwork.data.year}` : ''}</span>
         <span class="overlay-artist">{artist?.data.name ?? 'Artist'}</span>
         <span class="overlay-title">{artwork.data.title}</span>
-        <span class="overlay-view">View work â†’</span>
+        <span class="overlay-view">View work →</span>
       </span>
     </a>
   )}

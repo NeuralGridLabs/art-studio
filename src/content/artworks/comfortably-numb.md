@@ -8,6 +8,7 @@ alt: "Comfortably Numb by Anil Shahi"
 width: 2400
 height: 1621
 medium: "Oil on canvas"
+category: "Painting"
 dimensions: "60 inch X 90 inch"
 year: 2024
 ---

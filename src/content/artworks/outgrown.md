@@ -8,5 +8,6 @@ width: 1006
 height: 988
 year: 2026
 medium: "Aquatint"
+category: "Printmaking"
 dimensions: "23cm x 23cm"
 ---

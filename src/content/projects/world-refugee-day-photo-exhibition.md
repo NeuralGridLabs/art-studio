@@ -10,5 +10,5 @@ summary: "A public photo exhibition shaping a sensitive story of displacement, r
 featured: true
 ---
 
-For World Refugee Day 2023, arbor delivered a large public photo exhibition for UNHCR Nepal. The studioâ€™s role brought together curatorial leadership, photographic expertise, graphic design, print production, gallery preparation, installation and event documentation. Photographs had to be selected and sequenced so visitors could follow a coherent account of displacement, refuge and belonging. arbor also managed large-format printing, framing, signage and opening preparations. The project established exhibition and curation as a substantive arbor practice.
+For World Refugee Day 2023, arbor delivered a large public photo exhibition for UNHCR Nepal. The studio's role brought together curatorial leadership, photographic expertise, graphic design, print production, gallery preparation, installation and event documentation. Photographs had to be selected and sequenced so visitors could follow a coherent account of displacement, refuge and belonging. arbor also managed large-format printing, framing, signage and opening preparations. The project established exhibition and curation as a substantive arbor practice.
 

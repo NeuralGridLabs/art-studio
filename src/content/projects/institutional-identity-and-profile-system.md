@@ -10,5 +10,5 @@ summary: "Identity, guidelines and reports brought into one consistent visual sy
 featured: false
 ---
 
-arbor developed identity and publication material for Nepal Netra Jyoti Sangh in 2025. The archive records successive logo drafts, two brand-guideline directions, an eight-page organisational profile and a longer report updated in May. The work brought a national eye-health organisationâ€™s public materials into a more consistent visual system. arbor tested identity options, defined how the selected mark should be used and extended the system into practical documents rather than stopping at a logo file.
+arbor developed identity and publication material for Nepal Netra Jyoti Sangh in 2025. The archive records successive logo drafts, two brand-guideline directions, an eight-page organisational profile and a longer report updated in May. The work brought a national eye-health organisation's public materials into a more consistent visual system. arbor tested identity options, defined how the selected mark should be used and extended the system into practical documents rather than stopping at a logo file.
 

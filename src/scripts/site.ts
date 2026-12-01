@@ -356,12 +356,12 @@ function setupFilters(on: (...args: any[]) => void) {
 
   const matches = (card: HTMLElement) => {
     const artist = valueOf('artist');
-    const medium = valueOf('medium');
+    const category = valueOf('category');
     const yearFrom = valueOf('yearFrom');
     const yearTo = valueOf('yearTo');
     const year = card.dataset.year ? Number(card.dataset.year) : undefined;
     if (artist && card.dataset.artist !== artist) return false;
-    if (medium && (card.dataset.medium ?? '').toLocaleLowerCase() !== medium.toLocaleLowerCase()) return false;
+    if (category && (card.dataset.category ?? '').toLocaleLowerCase() !== category.toLocaleLowerCase()) return false;
     if (yearFrom && year !== undefined && year < Number(yearFrom)) return false;
     if (yearTo && year !== undefined && year > Number(yearTo)) return false;
     return true;

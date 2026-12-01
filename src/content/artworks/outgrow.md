@@ -8,5 +8,6 @@ width: 1015
 height: 1006
 year: 2025
 medium: "Etching"
+category: "Printmaking"
 dimensions: "23cm x 23cm"
 ---

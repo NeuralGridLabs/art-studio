@@ -10,6 +10,7 @@ alt: "Still in Bloom"
 width: 1280
 height: 806
 medium: "Gouache on Cotton Canvas"
+category: "Painting"
 dimensions: "52 x 33 cm"
 year: 2026
 ---
