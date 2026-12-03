@@ -17,86 +17,296 @@ interface Props {
 }
 
 const { slides, tagline } = Astro.props;
-const marqueeSlides = [...slides, ...slides];
 const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
 ---
-<section
-  class="hero"
-  data-hero-root
-  data-marquee
-  aria-label="Featured artwork marquee"
->
-  <div class="hero-stage" data-hero-stage>
-    <div class="hero-track" data-hero-track>
-      {marqueeSlides.map((slide, index) => {
-        const originalIndex = index % slides.length;
-        const isCopy = index >= slides.length;
-        const eager = originalIndex < 3;
-        return (
-          <div
-            class:list={['hero-slide', { 'is-copy': isCopy, 'has-video': Boolean(slide.video) }]}
-            data-slide
-            data-hero-copy={isCopy ? 'true' : 'false'}
-            data-hero-video-slide={slide.video ? 'true' : undefined}
-            data-title={slide.title}
-            role={isCopy ? undefined : 'group'}
-            aria-roledescription={isCopy ? undefined : 'slide'}
-            aria-label={isCopy ? undefined : `${originalIndex + 1} of ${slides.length}: ${slide.title}`}
-            aria-hidden={isCopy ? 'true' : undefined}
-            inert={isCopy}
-          >
-            <picture class="hero-picture">
-              <source
-                media="(max-width: 768px)"
-                srcset={eager ? slide.mobileImage : placeholder}
-                data-srcset={eager ? undefined : slide.mobileImage}
-              />
-              <img
-                class="hero-image"
-                src={eager ? slide.desktopImage : placeholder}
-                data-src={eager ? undefined : slide.desktopImage}
-                alt={slide.alt}
-                loading="eager"
-                fetchpriority={eager ? 'high' : 'low'}
-                decoding="async"
-                data-hero-image
-              />
-            </picture>
-            {slide.video && (
-              <video
-                class="hero-video"
-                muted
-                loop
-                playsinline
-                preload="none"
-                poster={slide.mobileImage}
-                aria-hidden="true"
-                data-hero-video
-              >
-                <source src={slide.video} type="video/mp4" />
-              </video>
-            )}
-          </div>
-        );
-      })}
-    </div>
-  </div>
 
-  <div class="hero-controls">
-    <button
-      class="hero-toggle"
-      type="button"
-      data-hero-toggle
-      aria-label="Pause marquee"
-      aria-pressed="false"
-    >
-      <svg class="hero-icon-pause" viewBox="0 0 12 12" aria-hidden="true">
-        <rect x="1" y="1" width="3.5" height="10" />
-        <rect x="7.5" y="1" width="3.5" height="10" />
-      </svg>
-      <svg class="hero-icon-play" viewBox="0 0 12 12" aria-hidden="true">
-        <path d="M2 1v10l9-5z" />
-      </svg>
-    </button>
+<section class="zz" data-zz aria-roledescription="carousel" aria-label="Featured artworks">
+  <h1 class="zz-sr">{tagline}</h1>
+
+  <div class="zz-stage" data-zz-stage>
+    {slides.map((slide, i) => {
+      const first = i === 0;
+      return (
+        <div
+          class:list={['zz-slide', { 'is-active': first }]}
+          data-zz-slide
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${slides.length}: ${slide.title}`}
+          inert={!first}
+        >
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcset={first ? slide.mobileImage : placeholder}
+              data-srcset={first ? undefined : slide.mobileImage}
+            />
+            <img
+              class="zz-image"
+              src={first ? slide.desktopImage : placeholder}
+              data-src={first ? undefined : slide.desktopImage}
+              alt={slide.alt}
+              fetchpriority={first ? 'high' : 'auto'}
+              decoding="async"
+              draggable="false"
+            />
+          </picture>
+
+          {slide.video && (
+            <video class="zz-video" muted loop playsinline preload="none" aria-hidden="true">
+              <source src={slide.video} type="video/mp4" />
+            </video>
+          )}
+
+          <a class="zz-link" href={slide.href} draggable="false">
+            <span class="zz-caption">
+              <strong class="zz-title">{slide.title}</strong>
+              <span>{slide.subtitle}</span>
+              <span class="zz-cta">{slide.linkLabel}</span>
+            </span>
+          </a>
+        </div>
+      );
+    })}
   </div>
 </section>
+
+<script>
+  const DELAY = 3000;
+
+  document.querySelectorAll<HTMLElement>('[data-zz]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-zz-stage]')!;
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-zz-slide]')];
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let index = 0;
+    let busy = false;
+    let hover = false;
+    let visible = true;
+    let timer: number | undefined;
+
+    function sync() {
+      window.clearTimeout(timer);
+      const focused = root.querySelector(':focus-visible') !== null;
+      if (slides.length > 1 && !reduced && !busy && !hover && !focused && visible && !document.hidden) {
+        timer = window.setTimeout(() => go(index + 1, 1), DELAY);
+      }
+    }
+
+    async function load(i: number) {
+      const slide = slides[(i + slides.length) % slides.length];
+      if (!slide) return;
+      const source = slide.querySelector('source[data-srcset]') as HTMLSourceElement | null;
+      const img = slide.querySelector<HTMLImageElement>('.zz-image')!;
+      if (source) {
+        source.srcset = source.dataset.srcset!;
+        source.removeAttribute('data-srcset');
+      }
+      if (img.dataset.src) {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      }
+      await img.decode().catch(() => {});
+    }
+
+    function playVideo(i: number) {
+      if (!reduced) slides[i]?.querySelector('video')?.play().catch(() => {});
+    }
+
+    async function go(target: number, dir: number) {
+      const next = (target + slides.length) % slides.length;
+      if (busy || next === index) return;
+      busy = true;
+      window.clearTimeout(timer);
+      await load(next);
+
+      const current = slides[index];
+      const hadFocus = current.contains(document.activeElement);
+      const currentImg = current.querySelector<HTMLImageElement>('.zz-image')!;
+      const layer = document.createElement('div');
+      layer.className = 'zz-strips';
+      layer.setAttribute('aria-hidden', 'true');
+
+      if (!reduced) {
+        const count = window.innerWidth <= 768 ? 5 : 7;
+        const width = 100 / count;
+        const images: HTMLImageElement[] = [];
+
+        for (let s = 0; s < count; s++) {
+          const strip = document.createElement('div');
+          strip.className = 'zz-strip';
+          strip.style.clipPath = `inset(0 calc(${100 - (s + 1) * width}% - 1px) 0 ${s * width}%)`;
+          const img = new Image();
+          img.src = currentImg.currentSrc || currentImg.src;
+          img.alt = '';
+          strip.append(img);
+          layer.append(strip);
+          images.push(img);
+        }
+        await Promise.all(images.map((img) => img.decode().catch(() => {})));
+        stage.append(layer);
+      }
+
+      current.classList.remove('is-active');
+      current.inert = true;
+      current.querySelector('video')?.pause();
+
+      index = next;
+      const incoming = slides[index];
+      incoming.classList.add('is-active');
+      incoming.inert = false;
+      if (hadFocus) incoming.querySelector<HTMLElement>('.zz-link')?.focus({ preventScroll: true });
+
+      if (reduced) {
+        await incoming.animate([{ opacity: 0 }, { opacity: 1 }], 200).finished;
+      } else {
+        incoming.querySelector('.zz-caption')?.animate(
+          [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 600, delay: 650, easing: 'ease-out', fill: 'backwards' }
+        );
+        await Promise.all(
+          [...layer.children].map((strip, s) =>
+            strip.animate(
+              [
+                { transform: 'translateY(0)' },
+                { transform: `translateY(${(s % 2 ? 101 : -101) * dir}%)` },
+              ],
+              { duration: 900, delay: s * 60, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }
+            ).finished
+          )
+        );
+        layer.remove();
+      }
+
+      playVideo(index);
+      busy = false;
+      sync();
+      load(index + 1);
+    }
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(index - 1, -1);
+      if (e.key === 'ArrowRight') go(index + 1, 1);
+    });
+
+    stage.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') { hover = true; sync(); }
+    });
+    stage.addEventListener('pointerleave', () => { hover = false; sync(); });
+
+    let startX: number | null = null;
+    let swiped = false;
+    stage.addEventListener('pointerdown', (e) => { startX = e.clientX; swiped = false; });
+    stage.addEventListener('pointercancel', () => { startX = null; });
+    stage.addEventListener('pointerup', (e) => {
+      if (startX === null) return;
+      const distance = e.clientX - startX;
+      startX = null;
+      if (Math.abs(distance) < 50) return;
+      swiped = true;
+      const dir = distance < 0 ? 1 : -1;
+      go(index + dir, dir);
+    });
+    stage.addEventListener('click', (e) => {
+      if (swiped) { e.preventDefault(); swiped = false; }
+    });
+
+    root.addEventListener('focusin', sync);
+    root.addEventListener('focusout', () => requestAnimationFrame(sync));
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, { threshold: 0.25 }).observe(root);
+
+    playVideo(0);
+    load(1);
+    sync();
+  });
+</script>
+
+<style>
+  .zz-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .zz-stage {
+    position: relative;
+    height: clamp(420px, 78vh, 760px);
+    overflow: hidden;
+    background: #111;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .zz-slide {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+
+  .zz-slide.is-active {
+    visibility: visible;
+  }
+
+  .zz-image,
+  .zz-video,
+  .zz-stage :global(.zz-strip img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  .zz-stage :global(.zz-strips),
+  .zz-stage :global(.zz-strip) {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .zz-stage :global(.zz-strips) {
+    z-index: 2;
+  }
+
+  .zz-link {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .zz-caption {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    padding: 80px clamp(20px, 5vw, 64px) 32px;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+  }
+
+  .zz-title {
+    font-size: clamp(1.6rem, 4vw, 3rem);
+    line-height: 1.1;
+  }
+
+  .zz-cta {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 768px) {
+    .zz-stage {
+      height: 70svh;
+    }
+  }
+</style>
