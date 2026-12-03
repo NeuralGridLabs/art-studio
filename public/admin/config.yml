@@ -1,7 +1,7 @@
 backend:
   name: github
   repo: NeuralGridLabs/art-studio
-  branch: main
+  branch: arbor-redesign
 
 media_folder: public/uploads
 public_folder: /uploads
