@@ -1,0 +1,91 @@
+---
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import siteData from '../content/site.json';
+
+interface IntroImage {
+  image: string;
+  alt: string;
+}
+
+interface IntroStat {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  stats?: IntroStat[];
+}
+
+const { stats = [] } = Astro.props;
+const site = siteData.main;
+const configured = (site.introImages ?? []) as IntroImage[];
+const matchImage = /\.(jpe?g|png|webp)$/i;
+
+const labelFor = (file: string) =>
+  file
+    .replace(/\.[^.]+$/, '')
+    .replace(/[-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+const folderImages: IntroImage[] = (() => {
+  try {
+    const directory = fileURLToPath(new URL('../../public/uploads/intro/', import.meta.url));
+    return readdirSync(directory)
+      .filter((file) => matchImage.test(file))
+      .sort((a, b) => a.localeCompare(b))
+      .map((file) => ({ image: `/uploads/intro/${encodeURIComponent(file)}`, alt: labelFor(file) }));
+  } catch {
+    return [];
+  }
+})();
+
+const images = configured.length > 0 ? configured : folderImages;
+const total = images.length;
+---
+<section class="intro-banner" data-intro-root data-interval="2000">
+  <div
+    class="intro-flip"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Gallery preview"
+    data-intro-flip
+  >
+    <div class="intro-flip-stage" data-intro-stage>
+      {images.map((item, index) => (
+        <div
+          class:list={['intro-page', { 'is-active': index === 0 }]}
+          data-intro-page
+          data-index={index}
+          aria-hidden={index === 0 ? 'false' : 'true'}
+          inert={index !== 0}
+        >
+          <img
+            src={item.image}
+            alt={item.alt}
+            width="1600"
+            height="1200"
+            loading={index < 2 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </div>
+      ))}
+    </div>
+    <p class="sr-only" aria-live="polite" aria-atomic="true" data-intro-live>Image 1 of {total}</p>
+  </div>
+
+  <div class="intro-panel">
+    {stats.length > 0 && (
+      <div class="intro-panel-stats">
+        {stats.map((stat) => (
+          <div>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

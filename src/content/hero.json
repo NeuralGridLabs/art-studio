@@ -1,0 +1,166 @@
+{
+  "slides": [
+    {
+      "image": "cliche-closeuo-2012",
+      "desktopImage": "/uploads/hero/desktop/cliche-closeuo-2012.webp",
+      "mobileImage": "/uploads/hero/mobile/cliche-closeuo-2012.webp",
+      "title": "Cliché Closeup",
+      "subtitle": "",
+      "alt": "Cliché Closeup banner image",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "anil-where-do-dreams-go-to-grow",
+      "desktopImage": "/uploads/hero/desktop/anil-where-do-dreams-go-to-grow.webp",
+      "mobileImage": "/uploads/hero/mobile/anil-where-do-dreams-go-to-grow.webp",
+      "title": "Where Do Dreams Go to Grow?",
+      "subtitle": "Anil Shahi",
+      "alt": "Where Do Dreams Go to Grow? by Anil Shahi",
+      "link": "/artworks/where-do-dreams-go-to-grow/",
+      "linkLabel": "View artwork"
+    },
+    {
+      "image": "full-banner-02",
+      "desktopImage": "/uploads/hero/desktop/full-banner-02.webp",
+      "mobileImage": "/uploads/hero/mobile/full-banner-02.webp",
+      "title": "Banner 7",
+      "subtitle": "",
+      "alt": "Full width banner image 7",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "samip-neverlane",
+      "desktopImage": "/uploads/hero/desktop/samip-neverlane.webp",
+      "mobileImage": "/uploads/hero/mobile/samip-neverlane.webp",
+      "title": "Neverlane",
+      "subtitle": "Samip Limbu",
+      "alt": "Neverlane by Samip Limbu",
+      "link": "/artworks/neverlane/",
+      "linkLabel": "View artwork"
+    },
+    {
+      "image": "workinprogress_22",
+      "desktopImage": "/uploads/hero/desktop/workinprogress_22.webp",
+      "mobileImage": "/uploads/hero/mobile/workinprogress_22.webp",
+      "title": "storehouse III",
+      "subtitle": "Shreenidhi Khadka",
+      "alt": "storehouse III",
+      "link": "/artworks/workinprogress_22/",
+      "linkLabel": "View artwork"
+    },
+    {
+      "image": "banner-video",
+      "desktopImage": "/uploads/hero/desktop/banner-video-poster.webp",
+      "mobileImage": "/uploads/hero/mobile/banner-video-poster.webp",
+      "video": "/uploads/hero/banner-video.mp4",
+      "title": "Studio film",
+      "subtitle": "",
+      "alt": "Featured studio film",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "full-banner-08",
+      "desktopImage": "/uploads/hero/desktop/full-banner-08.webp",
+      "mobileImage": "/uploads/hero/mobile/full-banner-08.webp",
+      "title": "Banner 5",
+      "subtitle": "",
+      "alt": "Full width banner image 5",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "arya-banner-1",
+      "desktopImage": "/uploads/hero/desktop/arya-banner-1.webp",
+      "mobileImage": "/uploads/hero/mobile/arya-banner-1.webp",
+      "title": "Selected work",
+      "subtitle": "Arya Udas",
+      "alt": "Artwork by Arya Udas",
+      "link": "/artists/arya-udas/",
+      "linkLabel": "View artist"
+    },
+    {
+      "image": "full-banner-05",
+      "desktopImage": "/uploads/hero/desktop/full-banner-05.webp",
+      "mobileImage": "/uploads/hero/mobile/full-banner-05.webp",
+      "title": "Banner 3",
+      "subtitle": "",
+      "alt": "Full width banner image 3",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "shreya-video",
+      "desktopImage": "/uploads/hero/desktop/shreya-video-poster.webp",
+      "mobileImage": "/uploads/hero/mobile/shreya-video-poster.webp",
+      "video": "/uploads/hero/shreya-video.mp4",
+      "title": "As a way of Remembering You",
+      "subtitle": "Shreya Bajracharya",
+      "alt": "As a way of Remembering You video",
+      "link": "/artworks/as-a-way-of-remembering-you-video-1/",
+      "linkLabel": "View artwork"
+    },
+    {
+      "image": "banner-u",
+      "desktopImage": "/uploads/hero/desktop/banner-u.webp",
+      "mobileImage": "/uploads/hero/mobile/banner-u.webp",
+      "title": "Banner U",
+      "subtitle": "",
+      "alt": "Full width banner image U",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "samip-outgrow",
+      "desktopImage": "/uploads/hero/desktop/samip-outgrow.webp",
+      "mobileImage": "/uploads/hero/mobile/samip-outgrow.webp",
+      "title": "Outgrow",
+      "subtitle": "Samip Limbu",
+      "alt": "Outgrow by Samip Limbu",
+      "link": "/artworks/outgrow/",
+      "linkLabel": "View artwork"
+    },
+    {
+      "image": "full-banner-01",
+      "desktopImage": "/uploads/hero/desktop/full-banner-01.webp",
+      "mobileImage": "/uploads/hero/mobile/full-banner-01.webp",
+      "title": "Banner 1",
+      "subtitle": "",
+      "alt": "Full width banner image 1",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "full-banner-06",
+      "desktopImage": "/uploads/hero/desktop/full-banner-06.webp",
+      "mobileImage": "/uploads/hero/mobile/full-banner-06.webp",
+      "title": "Banner 4",
+      "subtitle": "",
+      "alt": "Full width banner image 4",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "full-banner-04",
+      "desktopImage": "/uploads/hero/desktop/full-banner-04.webp",
+      "mobileImage": "/uploads/hero/mobile/full-banner-04.webp",
+      "title": "Banner 9",
+      "subtitle": "",
+      "alt": "Full width banner image 9",
+      "link": "/works/",
+      "linkLabel": "View works"
+    },
+    {
+      "image": "full-banner-03",
+      "desktopImage": "/uploads/hero/desktop/full-banner-03.webp",
+      "mobileImage": "/uploads/hero/mobile/full-banner-03.webp",
+      "title": "Banner 8",
+      "subtitle": "",
+      "alt": "Full width banner image 8",
+      "link": "/works/",
+      "linkLabel": "View works"
+    }
+  ]
+}

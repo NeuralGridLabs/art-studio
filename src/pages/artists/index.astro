@@ -1,23 +1,373 @@
+
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { artistLetter } from '../../lib/content';
 
 const artists = await getCollection('artists');
+
+const sorted = [...artists].sort((a, b) =>
+  a.data.name.localeCompare(b.data.name)
+);
+
+const groups = new Map<string, typeof sorted>();
+
+for (const artist of sorted) {
+  const letter = artistLetter(artist.data.name);
+  groups.set(letter, [...(groups.get(letter) ?? []), artist]);
+}
+
+const letters = [...groups.keys()].sort();
 ---
-<Base title="Artists">
-  <h1>Artists</h1>
-  {artists.length === 0 ? (
-    <p>No artists yet.</p>
-  ) : (
-    <ul class="artists-list">
-      {artists.map((artist) => (
-        <li>
-          <a href={`/artists/${artist.id}`}>
-            <span class="artist-name">{artist.data.name}</span>
-            {artist.data.location && <span class="artist-location">{artist.data.location}</span>}
+
+<Base title="Artists" description="Meet the artists in the arbor collection.">
+
+  <!-- PAGE INTRO -->
+  <section class="artists-intro">
+    <div class="container">
+      <span class="eyebrow">The makers</span>
+      <h1>Artists<span>.</span></h1>
+      <p class="artists-description">
+        Meet the artists behind the collection.
+        Explore their practices, perspectives and creative voices.
+      </p>
+    </div>
+  </section>
+
+  <!-- ALPHABET NAVIGATION -->
+  <nav class="az-bar" aria-label="Jump to letter">
+    <div class="container az-inner">
+      <span class="az-label">Explore by name</span>
+      <div class="az-letters">
+        {letters.map((letter) => (
+          <a href={`#letter-${letter === '#' ? 'other' : letter}`}>
+            {letter}
           </a>
-        </li>
-      ))}
-    </ul>
-  )}
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <!-- VERTICAL ARTIST DIRECTORY -->
+  <div class="container artists-directory">
+
+    {letters.map((letter, index) => (
+      <section
+        class="artist-letter-group"
+        id={`letter-${letter === '#' ? 'other' : letter}`}
+      >
+
+        <!-- LARGE LETTER -->
+        <div class="artist-letter">
+          <span class="letter-index">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <h2>{letter}</h2>
+        </div>
+
+        <!-- VERTICAL ARTIST LIST -->
+        <div class="artist-names">
+          {(groups.get(letter) ?? []).map((artist, artistIndex) => (
+            <a
+              class="artist-name-link"
+              href={`/artists/${artist.id}`}
+            >
+              <span class="artist-number">
+                {String(artistIndex + 1).padStart(2, '0')}
+              </span>
+
+              <span class="artist-name">
+                {artist.data.name}
+              </span>
+
+              <span class="artist-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+
+      </section>
+    ))}
+
+  </div>
+
 </Base>
+
+<style>
+/* =========================================
+   ARTISTS PAGE INTRO
+========================================= */
+
+.artists-intro {
+  padding: 75px 0 65px;
+}
+
+.artists-intro .eyebrow {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.artists-intro h1 {
+  font-size: clamp(64px, 9vw, 116px);
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+  font-weight: 400;
+  margin: 0;
+}
+
+.artists-intro h1 span {
+  color: var(--accent, #a83d3d);
+}
+
+.artists-description {
+  max-width: 420px;
+  margin-top: 25px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted, #77716a);
+}
+
+/* =========================================
+   ALPHABET NAVIGATION
+========================================= */
+
+.az-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface, #f3eee7);
+  border-top: 1px solid var(--line, #d8d0c5);
+  border-bottom: 1px solid var(--line, #d8d0c5);
+}
+
+.az-inner {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.az-label {
+  flex-shrink: 0;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted, #77716a);
+}
+
+.az-letters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 17px;
+}
+
+.az-letters a {
+  font-size: 12px;
+  color: var(--text, #e70909);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.az-letters a:hover {
+  color: var(--accent, #a83d3d);
+}
+
+/* =========================================
+   ARTIST DIRECTORY
+========================================= */
+
+.artists-directory {
+  padding-top: 35px;
+  padding-bottom: 120px;
+}
+
+.artist-letter-group {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 45px;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line, #d8d0c5);
+  scroll-margin-top: 100px;
+}
+
+/* LEFT LETTER COLUMN */
+
+.artist-letter {
+  position: sticky;
+  top: 110px;
+  align-self: start;
+}
+
+.letter-index {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent, #a83d3d);
+}
+
+.artist-letter h2 {
+  font-size: clamp(65px, 8vw, 105px);
+  line-height: 0.9;
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  margin: 0;
+  color: #db0909ce;
+}
+
+/* RIGHT ARTIST LIST */
+
+.artist-names {
+  display: flex;
+  flex-direction: column;
+}
+
+.artist-name-link {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 15px;
+  min-height: 76px;
+  padding: 15px 5px;
+  border-bottom: 1px solid var(--line, #d8d0c5);
+  color: var(--text, #292724);
+  text-decoration: none;
+  transition: padding 0.3s ease, color 0.3s ease;
+}
+
+.artist-name-link:last-child {
+  border-bottom: none;
+}
+
+.artist-number {
+  font-size: 11px;
+  color: var(--muted, #898078);
+  letter-spacing: 0.08em;
+}
+
+.artist-name {
+  font-size: clamp(19px, 2.2vw, 27px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  transition: color 0.25s ease;
+}
+
+.artist-arrow {
+  justify-self: end;
+  font-size: 20px;
+  color: var(--accent, #a83d3d);
+  opacity: 0;
+  transform: translate(-5px, 5px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* HOVER EFFECT */
+
+.artist-name-link:hover {
+  padding-left: 15px;
+  color: var(--accent, #a83d3d);
+}
+
+.artist-name-link:hover .artist-name {
+  color: var(--accent, #a83d3d);
+}
+
+.artist-name-link:hover .artist-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .artist-letter-group {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 25px;
+  }
+
+  .az-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .az-letters {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .artists-intro {
+    padding: 55px 0 45px;
+  }
+
+  .artists-intro h1 {
+    font-size: 68px;
+  }
+
+  .artists-description {
+    font-size: 14px;
+  }
+
+  .artists-directory {
+    padding-top: 15px;
+    padding-bottom: 70px;
+  }
+
+  .artist-letter-group {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 32px 0;
+    scroll-margin-top: 125px;
+  }
+
+  .artist-letter {
+    position: static;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .artist-letter h2 {
+    font-size: 52px;
+  }
+
+  .letter-index {
+    margin: 0;
+  }
+
+  .artist-name-link {
+    min-height: 65px;
+    grid-template-columns: 30px minmax(0, 1fr) 25px;
+    gap: 10px;
+  }
+
+  .artist-name {
+    font-size: 19px;
+  }
+
+  .artist-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .az-letters {
+    gap: 15px;
+  }
+
+  .az-letters a {
+    font-size: 11px;
+  }
+}
+</style>

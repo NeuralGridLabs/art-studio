@@ -1,7 +1,7 @@
 backend:
   name: github
   repo: NeuralGridLabs/art-studio
-  branch: main
+  branch: arbor-redesign
 
 media_folder: public/uploads
 public_folder: /uploads
@@ -23,13 +23,68 @@ collections:
         search_fields: [name]
         value_field: "{{slug}}"
         display_fields: [name]
+      - label: Series
+        name: series
+        widget: relation
+        collection: series
+        search_fields: [title]
+        value_field: "{{slug}}"
+        display_fields: [title]
+        required: false
+      - { label: Order in series, name: seriesOrder, widget: number, value_type: int, required: false }
       - { label: Image, name: image, widget: image }
-      - { label: Alt, name: alt, widget: string, required: false }
+      - { label: Thumbnail, name: thumb, widget: image, required: false }
+      - { label: Alt text, name: alt, widget: string, required: false }
+      - { label: Video (optional), name: video, widget: file, required: false, hint: "MP4 shown instead of the main image when present" }
+      - label: Gallery images
+        name: images
+        widget: list
+        required: false
+        hint: "Optional extra images. The first image is the main work."
+        summary: "{{image}}"
+        fields:
+          - { label: Image, name: image, widget: image, required: true }
+          - { label: Alt text, name: alt, widget: string, required: false }
+      - { label: Short description, name: description, widget: text, required: false }
+      - { label: Internal notes (not shown), name: notes, widget: text, required: false }
       - { label: Year, name: year, widget: number, value_type: int, required: false }
-      - { label: Medium, name: medium, widget: string }
-      - { label: Dimensions, name: dimensions, widget: string }
-      - { label: Featured, name: featured, widget: boolean, default: false }
-      - { label: Description, name: body, widget: markdown }
+      - { label: Medium, name: medium, widget: string, required: false, default: "" }
+      - { label: Dimensions, name: dimensions, widget: string, required: false, default: "" }
+      - label: Category
+        name: category
+        widget: select
+        required: false
+        options: [Painting, Photography, Sculpture, Prints, Works on Paper, Drawing, Textile, Ceramics]
+      - label: Mood
+        name: mood
+        widget: select
+        required: false
+        options: [Calm, Bold, Romantic, Transcendent]
+      - label: Subject
+        name: subject
+        widget: select
+        required: false
+        options: [Landscape, Cityscape, Seascape, Interior, Portrait, Abstract]
+      - { label: Colours, name: colors, widget: list, required: false, default: [] }
+      - { label: Image width (px), name: width, widget: number, value_type: int }
+      - { label: Image height (px), name: height, widget: number, value_type: int }
+      - { label: Credit, name: credit, widget: string, required: false, default: "" }
+      - { label: Source URL, name: source, widget: string, required: false }
+      - { label: Featured in hero, name: featured, widget: boolean, default: false }
+      - { label: New, name: isNew, widget: boolean, default: false }
+      - label: Tile focus (e.g. 50% 35%)
+        name: focus
+        widget: string
+        required: false
+        default: "50% 50%"
+        hint: Focal point kept visible when the artwork fills a square tile.
+      - label: Hero focus (e.g. 50% 35%)
+        name: heroFocus
+        widget: string
+        required: false
+        default: "50% 50%"
+        hint: Focal point used when the artwork fills the hero stage.
+      - { label: Long description, name: body, widget: markdown }
 
   - name: artists
     label: Artists
@@ -42,7 +97,51 @@ collections:
       - { label: Name, name: name, widget: string }
       - { label: Photo, name: photo, widget: image, required: false }
       - { label: Location, name: location, widget: string, required: false }
-      - { label: Bio, name: body, widget: markdown }
+      - { label: Nationality, name: nationality, widget: string, required: false }
+      - { label: Born, name: born, widget: string, required: false }
+      - { label: Statement, name: statement, widget: markdown, required: false }
+      - { label: Statement heading, name: statementTitle, widget: string, required: false }
+      - { label: Internal notes (not shown), name: notes, widget: text, required: false }
+      - { label: Biography, name: body, widget: markdown }
+
+  - name: series
+    label: Series
+    folder: src/content/series
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Artist
+        name: artist
+        widget: relation
+        collection: artists
+        search_fields: [name]
+        value_field: "{{slug}}"
+        display_fields: [name]
+      - { label: Year, name: year, widget: number, value_type: int, required: false }
+      - { label: Cover image, name: cover, widget: image, required: false, hint: "Leave empty to use the first work in the series." }
+      - { label: Statement, name: body, widget: markdown }
+
+  - name: projects
+    label: Projects
+    folder: src/content/projects
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Client, name: client, widget: string }
+      - { label: Date / year, name: year, widget: string }
+      - { label: Discipline, name: discipline, widget: string }
+      - { label: Image, name: image, widget: image }
+      - { label: Thumbnail, name: thumb, widget: image, required: false }
+      - { label: Alt text, name: alt, widget: string, required: false }
+      - { label: Short summary, name: summary, widget: text }
+      - { label: Featured on home, name: featured, widget: boolean, default: false }
+      - { label: Description, name: body, widget: markdown }
 
   - name: site
     label: Site settings
@@ -59,6 +158,51 @@ collections:
               - { label: ID, name: id, widget: hidden, default: main }
               - { label: Title, name: title, widget: string }
               - { label: Tagline, name: tagline, widget: string }
-              - { label: About, name: about, widget: text }
+              - { label: About (2-3 sentences), name: about, widget: text }
+              - { label: Meta description, name: metaDescription, widget: text }
               - { label: Email, name: email, widget: string }
+              - { label: Website, name: website, widget: string }
               - { label: Instagram, name: instagram, widget: string }
+              - { label: Intro eyebrow, name: introEyebrow, widget: string, required: false, default: "An online gallery" }
+              - label: Intro heading
+                name: introTitle
+                widget: string
+                required: false
+                default: "Art worth slowing down for."
+                hint: "Shown in the home intro banner."
+              - label: Intro paragraph
+                name: introText
+                widget: text
+                required: false
+                default: "A considered collection of works and the people behind them — easy to browse, simple to save, always on screen."
+                hint: "Shown in the home intro banner."
+              - label: Intro slideshow images
+                name: introImages
+                widget: list
+                required: false
+                hint: "Recommended 1600x1200. Leave empty to use public/uploads/intro/."
+                summary: "{{image}}"
+                fields:
+                  - { label: Image, name: image, widget: image, required: true }
+                  - { label: Alt text, name: alt, widget: string, required: true }
+      - name: hero
+        label: Hero slides
+        file: src/content/hero.json
+        format: json
+        fields:
+          - label: Slides
+            name: slides
+            widget: list
+            allow_add: true
+            allow_delete: true
+            summary: "{{title}}"
+            fields:
+              - { label: Desktop image, name: desktopImage, widget: image, required: true, hint: "2400x1350, 16:9" }
+              - { label: Mobile image, name: mobileImage, widget: image, required: true, hint: "1200x1500, 4:5" }
+              - { label: Video (optional), name: video, widget: file, required: false, hint: "MP4 used instead of the images when present" }
+              - { label: Title, name: title, widget: string, required: true }
+              - { label: Subtitle, name: subtitle, widget: string, required: false }
+              - { label: Alt text, name: alt, widget: string, required: true, hint: "Describe the collage for screen readers" }
+              - { label: Link, name: link, widget: string, required: false, default: "/works/" }
+              - { label: Link label, name: linkLabel, widget: string, required: false, default: "View works" }
+              - { label: Image key, name: image, widget: string, required: false, hint: "File name without extension" }

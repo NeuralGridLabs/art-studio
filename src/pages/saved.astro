@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ArtworkCard from '../components/ArtworkCard.astro';
+
+const works = await getCollection('artworks');
+const ordered = [...works].sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+<Base title="Saved" description="Works you’ve saved from the arbor collection.">
+  <div class="container page-head">
+    <span class="eyebrow">Your list</span>
+    <h1>Saved</h1>
+  </div>
+
+  <div class="container saved-body" data-saved-page>
+    <p class="results-count" data-saved-count-label aria-live="polite">0 works saved</p>
+    <div class="art-grid" data-saved-grid>
+      {ordered.map((work, index) => <ArtworkCard artwork={work} order={index} />)}
+    </div>
+    <div class="empty-state" data-saved-empty hidden>
+      <h2>Nothing saved yet</h2>
+      <p class="muted">Tap the heart on any work to keep it here.</p>
+      <a class="btn" href="/works">Browse works</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,882 @@
+[
+  {
+    "slug": "a-river-landscape",
+    "title": "A River Landscape",
+    "image": "/uploads/a-river-landscape.webp",
+    "thumb": "/uploads/a-river-landscape-thumb.webp",
+    "width": 1600,
+    "height": 1063,
+    "alt": "A River Landscape by Th\u00e9odore Rousseau",
+    "year": 1845,
+    "medium": "Oil on wood",
+    "dimensions": "16.4 \u00d7 24.9 in.",
+    "category": "Painting",
+    "subject": "Landscape",
+    "mood": "Calm",
+    "colors": [
+      "Brown",
+      "Black",
+      "Olive",
+      "Green"
+    ],
+    "color_hexes": [
+      "#7a5c43",
+      "#1a1a1a",
+      "#6f7440",
+      "#3f6b4a"
+    ],
+    "credit": "Bequest of Richard De Wolfe Brixey, 1943",
+    "source": "https://www.metmuseum.org/art/collection/search/437519",
+    "isNew": true,
+    "featured": false
+  },
+  {
+    "slug": "beaker-with-geometric-textile-pattern",
+    "title": "Beaker with Geometric Textile Pattern",
+    "image": "/uploads/beaker-with-geometric-textile-pattern.webp",
+    "thumb": "/uploads/beaker-with-geometric-textile-pattern-thumb.webp",
+    "width": 843,
+    "height": 1265,
+    "alt": "Beaker with Geometric Textile Pattern by Nasca",
+    "year": null,
+    "medium": "Ceramic and pigment",
+    "dimensions": "8.6 \u00d7 4.3 in.",
+    "category": "Ceramics",
+    "subject": "Abstract",
+    "mood": "Bold",
+    "colors": [
+      "Rose",
+      "Brown",
+      "Cream"
+    ],
+    "color_hexes": [
+      "#a86b76",
+      "#7a5c43",
+      "#d8d1c3"
+    ],
+    "credit": "Kate S. Buckingham Endowment",
+    "source": "https://www.artic.edu/artworks/91304",
+    "isNew": true,
+    "featured": true
+  },
+  {
+    "slug": "drawing",
+    "title": "Drawing",
+    "image": "/uploads/drawing.webp",
+    "thumb": "/uploads/drawing-thumb.webp",
+    "width": 1600,
+    "height": 1244,
+    "alt": "Drawing",
+    "year": 1822,
+    "medium": "Watercolor on paper",
+    "dimensions": "7.8 \u00d7 9.8 in.",
+    "category": "Works on Paper",
+    "subject": "Abstract",
+    "mood": "Romantic",
+    "colors": [
+      "Black",
+      "Cream",
+      "Rose",
+      "Violet"
+    ],
+    "color_hexes": [
+      "#1a1a1a",
+      "#d8d1c3",
+      "#a86b76",
+      "#6a5585"
+    ],
+    "credit": "Gift of Mrs. Robert W. de Forest, 1933",
+    "source": "https://www.metmuseum.org/art/collection/search/3408",
+    "isNew": true,
+    "featured": false
+  },
+  {
+    "slug": "fishing-craft-near-the-cliffs-at-collioure",
+    "title": "Fishing Craft near the Cliffs at Collioure",
+    "image": "/uploads/fishing-craft-near-the-cliffs-at-collioure.webp",
+    "thumb": "/uploads/fishing-craft-near-the-cliffs-at-collioure-thumb.webp",
+    "width": 1600,
+    "height": 1090,
+    "alt": "Fishing Craft near the Cliffs at Collioure by Adolphe Appian",
+    "year": 1878,
+    "medium": "Etching on China paper colle laid down on white wove paper",
+    "dimensions": "7.4 \u00d7 10.8 in.",
+    "category": "Prints",
+    "subject": "Abstract",
+    "mood": "Transcendent",
+    "colors": [
+      "Cream",
+      "Brown"
+    ],
+    "color_hexes": [
+      "#d8d1c3",
+      "#7a5c43"
+    ],
+    "credit": "Elizabeth Hammond Stickney Collection",
+    "source": "https://www.artic.edu/artworks/65",
+    "isNew": true,
+    "featured": false
+  },
+  {
+    "slug": "four-servants-part-of-telemachus-leading-theoclymenus-to-pen",
+    "title": "Four Servants, part of Telemachus Leading Theoclymenus to Penelope from The Story of Odysseus",
+    "image": "/uploads/four-servants-part-of-telemachus-leading-theoclymenus-to-pen.webp",
+    "thumb": "/uploads/four-servants-part-of-telemachus-leading-theoclymenus-to-pen-thumb.webp",
+    "width": 843,
+    "height": 1026,
+    "alt": "Four Servants, part of Telemachus Leading Theoclymenus to Penelope from The Story of Odysseus by Jan van Leefdael",
+    "year": 1650,
+    "medium": "Wool and silk, slit and double interlocking tapestry weave\nWarp: Count: 8 warps per cm; wool: S-ply of three Z-spun elements; diameter: 0.8\u20131.0 mm\nWeft: Count: varies from 17 to 30 wefts per cm; wool: S-ply of two Z-spun elements; diameters: 0.3\u20131.0 mm; silk: three yarns of S-ply of two Z-twisted elements; diameters: 0.6\u20131.0 mm; wool and silk: paired yarns of S-ply of two Z-spun wool elements and S-ply of two Z-twisted silk elements; diameters: 0.5\u20131.2 mm",
+    "dimensions": "138.2 \u00d7 167.2 in.",
+    "category": "Textile",
+    "subject": "Abstract",
+    "mood": "Calm",
+    "colors": [
+      "Rose",
+      "Olive",
+      "Black",
+      "Brown"
+    ],
+    "color_hexes": [
+      "#a86b76",
+      "#6f7440",
+      "#1a1a1a",
+      "#7a5c43"
+    ],
+    "credit": "Gift of Charles J. Singer through the Antiquarian Society",
+    "source": "https://www.artic.edu/artworks/462",
+    "isNew": true,
+    "featured": false
+  },
+  {
+    "slug": "general-george-armstrong-custer",
+    "title": "General George Armstrong Custer",
+    "image": "/uploads/general-george-armstrong-custer.webp",
+    "thumb": "/uploads/general-george-armstrong-custer-thumb.webp",
+    "width": 1600,
+    "height": 2580,
+    "alt": "General George Armstrong Custer by Brady's National Photographic Portrait Galleries",
+    "year": 1860,
+    "medium": "Albumen print (carte-de-visite)",
+    "dimensions": "3.4 \u00d7 2.2 in.",
+    "category": "Photography",
+    "subject": "Abstract",
+    "mood": "Bold",
+    "colors": [
+      "Cream",
+      "Rose"
+    ],
+    "color_hexes": [
+      "#d8d1c3",
+      "#a86b76"
+    ],
+    "credit": "Gift of Harold Allen",
+    "source": "https://www.artic.edu/artworks/31707",
+    "isNew": true,
+    "featured": true
+  },
+  {
+    "slug": "interior-of-saint-peter-s-rome",
+    "title": "Interior of Saint Peter's, Rome",
+    "image": "/uploads/interior-of-saint-peter-s-rome.webp",
+    "thumb": "/uploads/interior-of-saint-peter-s-rome-thumb.webp",
+    "width": 1600,
+    "height": 1195,
+    "alt": "Interior of Saint Peter's, Rome by Giovanni Paolo Panini",
+    "year": 1754,
+    "medium": "Oil on canvas",
+    "dimensions": "29.1 \u00d7 39.3 in.",
+    "category": "Painting",
+    "subject": "Interior",
+    "mood": "Romantic",
+    "colors": [
+      "Brown",
+      "Black",
+      "Green",
+      "Olive"
+    ],
+    "color_hexes": [
+      "#7a5c43",
+      "#1a1a1a",
+      "#3f6b4a",
+      "#6f7440"
+    ],
+    "credit": "Purchase, 1871",
+    "source": "https://www.metmuseum.org/art/collection/search/437246",
+    "isNew": true,
+    "featured": false
+  },
+  {
+    "slug": "jar-with-tubular-handles-peonies-endless-knot-pendant-balls",
+    "title": "Jar with Tubular Handles, Peonies, \u201cEndless Knot,\u201d Pendant Balls, and Pendant Lozenges",
+    "image": "/uploads/jar-with-tubular-handles-peonies-endless-knot-pendant-balls.webp",
+    "thumb": "/uploads/jar-with-tubular-handles-peonies-endless-knot-pendant-balls-thumb.webp",
+    "width": 1600,
+    "height": 2439,
+    "alt": "Jar with Tubular Handles, Peonies, \u201cEndless Knot,\u201d Pendant Balls, and Pendant Lozenges",
+    "year": 1644,
+    "medium": "Porcelain with underglaze molded decoration",
+    "dimensions": "13.8 \u00d7 7.9 in.",
+    "category": "Ceramics",
+    "subject": "Abstract",
+    "mood": "Transcendent",
+    "colors": [
+      "Rose",
+      "Violet",
+      "Olive",
+      "Cream"
+    ],
+    "color_hexes": [
+      "#a86b76",
+      "#6a5585",
+      "#6f7440",
+      "#d8d1c3"
+    ],
+    "credit": "Gift of Charles L. Hutchinson and Martin A. Ryerson",
+    "source": "https://www.artic.edu/artworks/135",
+    "isNew": true,
+    "featured": false
+  },
+  {
+    "slug": "julia-jackson",
+    "title": "Julia Jackson",
+    "image": "/uploads/julia-jackson.webp",
+    "thumb": "/uploads/julia-jackson-thumb.webp",
+    "width": 1600,
+    "height": 2018,
+    "alt": "Julia Jackson by Julia Margaret Cameron",
+    "year": 1867,
+    "medium": "Albumen print",
+    "dimensions": "10.9 \u00d7 8.7 in.",
+    "category": "Photography",
+    "subject": "Abstract",
+    "mood": "Calm",
+    "colors": [
+      "Black",
+      "Brown",
+      "Rose"
+    ],
+    "color_hexes": [
+      "#1a1a1a",
+      "#7a5c43",
+      "#a86b76"
+    ],
+    "credit": "Harriott A. Fox Endowment",
+    "source": "https://www.artic.edu/artworks/29230",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "landscape-painting-of-figure-in-woodland-setting",
+    "title": "Landscape Painting of Figure in Woodland Setting",
+    "image": "/uploads/landscape-painting-of-figure-in-woodland-setting.webp",
+    "thumb": "/uploads/landscape-painting-of-figure-in-woodland-setting-thumb.webp",
+    "width": 1600,
+    "height": 600,
+    "alt": "Landscape Painting of Figure in Woodland Setting by Unidentified artist",
+    "year": null,
+    "medium": "Album leaf; color on silk",
+    "dimensions": "4.9 \u00d7 14.5 in.",
+    "category": "Textile",
+    "subject": "Landscape",
+    "mood": "Bold",
+    "colors": [
+      "Brown",
+      "Cream"
+    ],
+    "color_hexes": [
+      "#7a5c43",
+      "#d8d1c3"
+    ],
+    "credit": "Gift of Mrs. Carlo Foa, 1946",
+    "source": "https://www.metmuseum.org/art/collection/search/53577",
+    "isNew": false,
+    "featured": true
+  },
+  {
+    "slug": "miniature-jar-with-textile-pattern-or-abstract-fish-motifs",
+    "title": "Miniature Jar with Textile Pattern or Abstract Fish Motifs",
+    "image": "/uploads/miniature-jar-with-textile-pattern-or-abstract-fish-motifs.webp",
+    "thumb": "/uploads/miniature-jar-with-textile-pattern-or-abstract-fish-motifs-thumb.webp",
+    "width": 1600,
+    "height": 1176,
+    "alt": "Miniature Jar with Textile Pattern or Abstract Fish Motifs by Inca",
+    "year": 1450,
+    "medium": "Ceramic and pigment",
+    "dimensions": "2.4 \u00d7 4.1 in.",
+    "category": "Ceramics",
+    "subject": "Abstract",
+    "mood": "Romantic",
+    "colors": [
+      "Green",
+      "Rose",
+      "Cream",
+      "Violet"
+    ],
+    "color_hexes": [
+      "#3f6b4a",
+      "#a86b76",
+      "#d8d1c3",
+      "#6a5585"
+    ],
+    "credit": "S. B. Williams Fund and Edward E. Ayer Endowment in memory of Charles L. Hutchinson",
+    "source": "https://www.artic.edu/artworks/4847",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "piet",
+    "title": "Piet\u00e0",
+    "image": "/uploads/piet.webp",
+    "thumb": "/uploads/piet-thumb.webp",
+    "width": 1600,
+    "height": 2083,
+    "alt": "Piet\u00e0 by Hubert Gerhard",
+    "year": 1595,
+    "medium": "Bronze",
+    "dimensions": "11.6 \u00d7 6.5 in.",
+    "category": "Sculpture",
+    "subject": "Abstract",
+    "mood": "Transcendent",
+    "colors": [
+      "Black",
+      "Cream",
+      "Violet",
+      "Rose"
+    ],
+    "color_hexes": [
+      "#1a1a1a",
+      "#d8d1c3",
+      "#6a5585",
+      "#a86b76"
+    ],
+    "credit": "Gift of Anthony and Lois Blumka, 2013",
+    "source": "https://www.metmuseum.org/art/collection/search/627606",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "plan-and-view-of-the-city-of-arras",
+    "title": "Plan and view of the city of Arras",
+    "image": "/uploads/plan-and-view-of-the-city-of-arras.webp",
+    "thumb": "/uploads/plan-and-view-of-the-city-of-arras-thumb.webp",
+    "width": 1600,
+    "height": 388,
+    "alt": "Plan and view of the city of Arras by Stefano della Bella",
+    "year": 1641,
+    "medium": "Etching",
+    "dimensions": "4.2 \u00d7 20.1 in.",
+    "category": "Prints",
+    "subject": "Cityscape",
+    "mood": "Calm",
+    "colors": [
+      "Cream",
+      "Rose"
+    ],
+    "color_hexes": [
+      "#d8d1c3",
+      "#a86b76"
+    ],
+    "credit": "Bequest of Phyllis Massar, 2011",
+    "source": "https://www.metmuseum.org/art/collection/search/411207",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "portrait-of-a-man",
+    "title": "Portrait of a Man",
+    "image": "/uploads/portrait-of-a-man.webp",
+    "thumb": "/uploads/portrait-of-a-man-thumb.webp",
+    "width": 1600,
+    "height": 2338,
+    "alt": "Portrait of a Man by Anthony van Dyck",
+    "year": 1618,
+    "medium": "Oil on wood",
+    "dimensions": "41.7 \u00d7 28.6 in.",
+    "category": "Painting",
+    "subject": "Portrait",
+    "mood": "Bold",
+    "colors": [
+      "Black",
+      "Brown"
+    ],
+    "color_hexes": [
+      "#1a1a1a",
+      "#7a5c43"
+    ],
+    "credit": "Marquand Collection, Gift of Henry G. Marquand, 1889",
+    "source": "https://www.metmuseum.org/art/collection/search/436254",
+    "isNew": false,
+    "featured": true
+  },
+  {
+    "slug": "portrait-of-farrukh-khan-amin-al-dawla-kashi",
+    "title": "Portrait of Farrukh Khan Amin al-Dawla Kashi",
+    "image": "/uploads/portrait-of-farrukh-khan-amin-al-dawla-kashi.webp",
+    "thumb": "/uploads/portrait-of-farrukh-khan-amin-al-dawla-kashi-thumb.webp",
+    "width": 1104,
+    "height": 1563,
+    "alt": "Portrait of Farrukh Khan Amin al-Dawla Kashi by Abu`l Hasan Ghaffari, known as Sani' al-Mulk",
+    "year": null,
+    "medium": "Graphite on paper",
+    "dimensions": "27.6 \u00d7 39.1 in.",
+    "category": "Works on Paper",
+    "subject": "Portrait",
+    "mood": "Romantic",
+    "colors": [
+      "Cream",
+      "Rose"
+    ],
+    "color_hexes": [
+      "#d8d1c3",
+      "#a86b76"
+    ],
+    "credit": "Purchase, 2017 NoRuz at The Met Benefit, 2018",
+    "source": "https://www.metmuseum.org/art/collection/search/786123",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "portrait-of-mirza-hashem-amin-khalvat",
+    "title": "Portrait of Mirza Hashem Amin Khalvat",
+    "image": "/uploads/portrait-of-mirza-hashem-amin-khalvat.webp",
+    "thumb": "/uploads/portrait-of-mirza-hashem-amin-khalvat-thumb.webp",
+    "width": 1120,
+    "height": 1568,
+    "alt": "Portrait of Mirza Hashem Amin Khalvat by Abu`l Hasan Ghaffari, known as Sani' al-Mulk",
+    "year": null,
+    "medium": "Graphite on paper",
+    "dimensions": "28.0 \u00d7 39.2 in.",
+    "category": "Works on Paper",
+    "subject": "Portrait",
+    "mood": "Transcendent",
+    "colors": [
+      "Rose",
+      "Cream"
+    ],
+    "color_hexes": [
+      "#a86b76",
+      "#d8d1c3"
+    ],
+    "credit": "Purchase, 2017 NoRuz at The Met Benefit, 2018",
+    "source": "https://www.metmuseum.org/art/collection/search/786120",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "portrait-of-the-artist",
+    "title": "Portrait of the Artist",
+    "image": "/uploads/portrait-of-the-artist.webp",
+    "thumb": "/uploads/portrait-of-the-artist-thumb.webp",
+    "width": 1600,
+    "height": 1914,
+    "alt": "Portrait of the Artist by Charles Loring Elliott",
+    "year": 1850,
+    "medium": "Oil on canvas",
+    "dimensions": "30.1 \u00d7 24.5 in.",
+    "category": "Painting",
+    "subject": "Portrait",
+    "mood": "Calm",
+    "colors": [
+      "Black",
+      "Olive"
+    ],
+    "color_hexes": [
+      "#1a1a1a",
+      "#6f7440"
+    ],
+    "credit": "Gift of Robert Hoe Jr., 1887",
+    "source": "https://www.metmuseum.org/art/collection/search/10852",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "remembrance-of-italy",
+    "title": "Remembrance of Italy",
+    "image": "/uploads/remembrance-of-italy.webp",
+    "thumb": "/uploads/remembrance-of-italy-thumb.webp",
+    "width": 843,
+    "height": 1217,
+    "alt": "Remembrance of Italy by Jean Baptiste Camille Corot",
+    "year": 1866,
+    "medium": "Etching on tan laid paper",
+    "dimensions": "11.6 \u00d7 8.7 in.",
+    "category": "Prints",
+    "subject": "Abstract",
+    "mood": "Bold",
+    "colors": [
+      "Black",
+      "Gold",
+      "Brown",
+      "Cream"
+    ],
+    "color_hexes": [
+      "#1a1a1a",
+      "#b28d3c",
+      "#7a5c43",
+      "#d8d1c3"
+    ],
+    "credit": "Elizabeth Hammond Stickney Collection",
+    "source": "https://www.artic.edu/artworks/27",
+    "isNew": false,
+    "featured": true
+  },
+  {
+    "slug": "seascape",
+    "title": "Seascape",
+    "image": "/uploads/seascape.webp",
+    "thumb": "/uploads/seascape-thumb.webp",
+    "width": 1600,
+    "height": 1297,
+    "alt": "Seascape by Walter Shirlaw",
+    "year": null,
+    "medium": "Watercolor and charcoal on off-white laid paper",
+    "dimensions": "10.5 \u00d7 18.4 in.",
+    "category": "Works on Paper",
+    "subject": "Seascape",
+    "mood": "Romantic",
+    "colors": [
+      "Cream",
+      "Green",
+      "Rose"
+    ],
+    "color_hexes": [
+      "#d8d1c3",
+      "#3f6b4a",
+      "#a86b76"
+    ],
+    "credit": "Gift of Arthur M. Herschensohn, 1967",
+    "source": "https://www.metmuseum.org/art/collection/search/12580",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "seascape-fantasy",
+    "title": "Seascape Fantasy",
+    "image": "/uploads/seascape-fantasy.webp",
+    "thumb": "/uploads/seascape-fantasy-thumb.webp",
+    "width": 1600,
+    "height": 817,
+    "alt": "Seascape Fantasy",
+    "year": 1770,
+    "medium": "Oil on wood",
+    "dimensions": "17.2 \u00d7 35.2 in.",
+    "category": "Painting",
+    "subject": "Seascape",
+    "mood": "Transcendent",
+    "colors": [
+      "Black",
+      "Brown",
+      "Olive"
+    ],
+    "color_hexes": [
+      "#1a1a1a",
+      "#7a5c43",
+      "#6f7440"
+    ],
+    "credit": "Gift of Edgar William and Bernice Chrysler Garbisch, 1972",
+    "source": "https://www.metmuseum.org/art/collection/search/13001",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "self-portrait",
+    "title": "Self-Portrait",
+    "image": "/uploads/self-portrait.webp",
+    "thumb": "/uploads/self-portrait-thumb.webp",
+    "width": 1600,
+    "height": 2090,
+    "alt": "Self-Portrait by Walter Shirlaw",
+    "year": 1878,
+    "medium": "Oil on canvas",
+    "dimensions": "27.6 \u00d7 21.0 in.",
+    "category": "Painting",
+    "subject": "Portrait",
+    "mood": "Calm",
+    "colors": [
+      "Black"
+    ],
+    "color_hexes": [
+      "#1a1a1a"
+    ],
+    "credit": "Gift of Joseph M. Rogers",
+    "source": "https://www.artic.edu/artworks/11",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "self-portrait-etching-at-a-window",
+    "title": "Self-Portrait Etching at a Window",
+    "image": "/uploads/self-portrait-etching-at-a-window.webp",
+    "thumb": "/uploads/self-portrait-etching-at-a-window-thumb.webp",
+    "width": 1600,
+    "height": 1929,
+    "alt": "Self-Portrait Etching at a Window by Rembrandt van Rijn",
+    "year": 1648,
+    "medium": "Etching, drypoint and burin in black on ivory laid paper",
+    "dimensions": "6.2 \u00d7 5.1 in.",
+    "category": "Prints",
+    "subject": "Portrait",
+    "mood": "Bold",
+    "colors": [
+      "Black",
+      "Green",
+      "Cream",
+      "Rose"
+    ],
+    "color_hexes": [
+      "#1a1a1a",
+      "#3f6b4a",
+      "#d8d1c3",
+      "#a86b76"
+    ],
+    "credit": "Amanda S. Johnson and Marion J. Livingston Endowment and Clarence Buckingham Collection",
+    "source": "https://www.artic.edu/artworks/181616",
+    "isNew": false,
+    "featured": true
+  },
+  {
+    "slug": "still-life",
+    "title": "Still Life",
+    "image": "/uploads/still-life.webp",
+    "thumb": "/uploads/still-life-thumb.webp",
+    "width": 1600,
+    "height": 1248,
+    "alt": "Still Life by Georg Flegel",
+    "year": 1625,
+    "medium": "Oil on wood",
+    "dimensions": "10.6 \u00d7 13.4 in.",
+    "category": "Painting",
+    "subject": "Abstract",
+    "mood": "Romantic",
+    "colors": [
+      "Black",
+      "Olive",
+      "Brown",
+      "Rose"
+    ],
+    "color_hexes": [
+      "#1a1a1a",
+      "#6f7440",
+      "#7a5c43",
+      "#a86b76"
+    ],
+    "credit": "Gift of Dr. W. Bopp, 1921",
+    "source": "https://www.metmuseum.org/art/collection/search/436305",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "still-life-286248",
+    "title": "[Still Life]",
+    "image": "/uploads/still-life-286248.webp",
+    "thumb": "/uploads/still-life-286248-thumb.webp",
+    "width": 1600,
+    "height": 2247,
+    "alt": "[Still Life] by Louis-R\u00e9my Robert",
+    "year": 1850,
+    "medium": "Paper negative",
+    "dimensions": "10.6 \u00d7 7.4 in.",
+    "category": "Works on Paper",
+    "subject": "Abstract",
+    "mood": "Transcendent",
+    "colors": [
+      "Brown",
+      "Gold",
+      "Black",
+      "Cream"
+    ],
+    "color_hexes": [
+      "#7a5c43",
+      "#b28d3c",
+      "#1a1a1a",
+      "#d8d1c3"
+    ],
+    "credit": "Gilman Collection, Purchase, Anonymous Gifts, by exchange, 2005",
+    "source": "https://www.metmuseum.org/art/collection/search/286248",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "the-age-of-bronze-l-age-d-airain",
+    "title": "The Age of Bronze (L'Age d'airain)",
+    "image": "/uploads/the-age-of-bronze-l-age-d-airain.webp",
+    "thumb": "/uploads/the-age-of-bronze-l-age-d-airain-thumb.webp",
+    "width": 1600,
+    "height": 2399,
+    "alt": "The Age of Bronze (L'Age d'airain) by Auguste Rodin",
+    "year": 1876,
+    "medium": "Bronze",
+    "dimensions": "72.0 \u00d7 49.1 in.",
+    "category": "Sculpture",
+    "subject": "Abstract",
+    "mood": "Calm",
+    "colors": [
+      "Cream",
+      "Black",
+      "Rose",
+      "Olive"
+    ],
+    "color_hexes": [
+      "#d8d1c3",
+      "#1a1a1a",
+      "#a86b76",
+      "#6f7440"
+    ],
+    "credit": "Gift of Mrs. John W. Simpson, 1907",
+    "source": "https://www.metmuseum.org/art/collection/search/189265",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "the-elephant-from-the-berain-grotesques-series",
+    "title": "The Elephant, from The Berain Grotesques Series",
+    "image": "/uploads/the-elephant-from-the-berain-grotesques-series.webp",
+    "thumb": "/uploads/the-elephant-from-the-berain-grotesques-series-thumb.webp",
+    "width": 1600,
+    "height": 1088,
+    "alt": "The Elephant, from The Berain Grotesques Series by Jean Baptiste Monnoyer",
+    "year": 1688,
+    "medium": "Wool and silk, slit and double interlocking tapestry weave",
+    "dimensions": "181.6 \u00d7 120.8 in.",
+    "category": "Textile",
+    "subject": "Abstract",
+    "mood": "Bold",
+    "colors": [
+      "Gold",
+      "Black",
+      "Brown",
+      "Rose"
+    ],
+    "color_hexes": [
+      "#b28d3c",
+      "#1a1a1a",
+      "#7a5c43",
+      "#a86b76"
+    ],
+    "credit": "Robert Allerton Endowment",
+    "source": "https://www.artic.edu/artworks/2102",
+    "isNew": false,
+    "featured": true
+  },
+  {
+    "slug": "the-feast-central-part-from-the-story-of-artemisia",
+    "title": "The Feast [central part] from The Story of Artemisia",
+    "image": "/uploads/the-feast-central-part-from-the-story-of-artemisia.webp",
+    "thumb": "/uploads/the-feast-central-part-from-the-story-of-artemisia-thumb.webp",
+    "width": 1600,
+    "height": 3427,
+    "alt": "The Feast [central part] from The Story of Artemisia by Antoine Caron",
+    "year": 1607,
+    "medium": "Wool and silk, slit and double interlocking tapestry weave",
+    "dimensions": "74.8 \u00d7 157.4 in.",
+    "category": "Textile",
+    "subject": "Abstract",
+    "mood": "Romantic",
+    "colors": [
+      "Black",
+      "Green",
+      "Brown"
+    ],
+    "color_hexes": [
+      "#1a1a1a",
+      "#3f6b4a",
+      "#7a5c43"
+    ],
+    "credit": "Gift of Charles J. Singer through the Antiquarian Society of the Art Institute of Chicago",
+    "source": "https://www.artic.edu/artworks/464",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "the-petitions-right-part-from-the-story-of-artemisia",
+    "title": "The Petitions [right part] from The Story of Artemisia",
+    "image": "/uploads/the-petitions-right-part-from-the-story-of-artemisia.webp",
+    "thumb": "/uploads/the-petitions-right-part-from-the-story-of-artemisia-thumb.webp",
+    "width": 1600,
+    "height": 3651,
+    "alt": "The Petitions [right part] from The Story of Artemisia by Antoine Caron",
+    "year": 1607,
+    "medium": "Wool and silk, slit and double interlocking tapestry weave",
+    "dimensions": "71.6 \u00d7 163.6 in.",
+    "category": "Textile",
+    "subject": "Abstract",
+    "mood": "Transcendent",
+    "colors": [
+      "Brown",
+      "Green",
+      "Black"
+    ],
+    "color_hexes": [
+      "#7a5c43",
+      "#3f6b4a",
+      "#1a1a1a"
+    ],
+    "credit": "Gift of Charles J. Singer through the Antiquarian Society of the Art Institute of Chicago",
+    "source": "https://www.artic.edu/artworks/463",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "the-tub",
+    "title": "The Tub",
+    "image": "/uploads/the-tub.webp",
+    "thumb": "/uploads/the-tub-thumb.webp",
+    "width": 1600,
+    "height": 1194,
+    "alt": "The Tub by Edgar Degas",
+    "year": 1888,
+    "medium": "Bronze",
+    "dimensions": "8.5 \u00d7 17.9 in.",
+    "category": "Sculpture",
+    "subject": "Abstract",
+    "mood": "Calm",
+    "colors": [
+      "Brown",
+      "Violet",
+      "Black",
+      "Rose"
+    ],
+    "color_hexes": [
+      "#7a5c43",
+      "#6a5585",
+      "#1a1a1a",
+      "#a86b76"
+    ],
+    "credit": "H.O. Havemeyer Collection, Bequest of Mrs. H.O. Havemeyer, 1929",
+    "source": "https://www.metmuseum.org/art/collection/search/196488",
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "slug": "woman-before-an-aquarium",
+    "title": "Woman before an Aquarium",
+    "image": "/uploads/woman-before-an-aquarium.webp",
+    "thumb": "/uploads/woman-before-an-aquarium-thumb.webp",
+    "width": 1600,
+    "height": 1278,
+    "alt": "Woman before an Aquarium by Henri Matisse",
+    "year": 1921,
+    "medium": "Oil on canvas",
+    "dimensions": "31.9 \u00d7 39.4 in.",
+    "category": "Painting",
+    "subject": "Portrait",
+    "mood": "Bold",
+    "colors": [
+      "Black",
+      "Brown",
+      "Violet",
+      "Rose"
+    ],
+    "color_hexes": [
+      "#1a1a1a",
+      "#7a5c43",
+      "#6a5585",
+      "#a86b76"
+    ],
+    "credit": "Helen Birch Bartlett Memorial Collection",
+    "source": "https://www.artic.edu/artworks/27984",
+    "isNew": false,
+    "featured": true
+  }
+]

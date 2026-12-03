@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = await getCollection('projects');
+const ordered = [...projects].sort((a, b) => b.data.year.localeCompare(a.data.year) || a.data.title.localeCompare(b.data.title));
+const clients = [...new Set(projects.map((project) => project.data.client))].sort();
+---
+
+<Base title="Projects" description="Selected arbor studio projects from WHO, UNHCR, GIZ and partners.">
+  <div class="container page-head page-head--works">
+    <div>
+      <span class="eyebrow">Selected work</span>
+      <h1>Projects</h1>
+      <p class="page-note">Art, film and publications made for public-interest stories. Hover a piece to see the client behind it.</p>
+    </div>
+  </div>
+
+  <div class="container projects-body" data-projects-page>
+    <div class="project-filters" role="group" aria-label="Filter projects by client">
+      <button class="project-filter is-active" type="button" data-project-filter="all" aria-pressed="true">All projects</button>
+      {clients.map((client) => (
+        <button class="project-filter" type="button" data-project-filter={client} aria-pressed="false">{client}</button>
+      ))}
+    </div>
+
+    <p class="projects-note muted">Project imagery is placeholder until final assets are supplied.</p>
+
+    <div class="project-grid" data-project-grid>
+      {ordered.map((project, index) => <ProjectCard project={project} order={index} />)}
+    </div>
+    <div class="empty-state" data-projects-empty hidden>
+      <h2>No projects found</h2>
+    </div>
+  </div>
+</Base>

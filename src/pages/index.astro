@@ -1,19 +1,136 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Gallery from '../components/Gallery.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
+import ArtworkCard from '../components/ArtworkCard.astro';
+import ArtistCard from '../components/ArtistCard.astro';
 import siteData from '../content/site.json';
+import heroData from '../content/hero.json';
+import { artistRefId, categoryTiles as getCategoryTiles, thumbFor } from '../lib/content';
 
 const site = siteData.main;
-const artworks = await getCollection('artworks', ({ data }) => data.featured);
+const aboutParagraphs = site.about.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
+const introLead = aboutParagraphs[0] ?? '';
+const introRest = aboutParagraphs.slice(1).join(' ');
+const [works, artists] = await Promise.all([
+  getCollection('artworks'),
+  getCollection('artists'),
+]);
+const artistNames = new Map(artists.map((artist) => [artist.id, artist.data.name]));
+const worksByArtist = new Map<string, typeof works>();
+for (const work of works) {
+  const id = artistRefId(work.data.artist);
+  worksByArtist.set(id, [...(worksByArtist.get(id) ?? []), work]);
+}
+
+const slides = heroData.slides.map((slide) => {
+  const imageBase = slide.image ? `/uploads/hero/desktop/${slide.image}.webp` : '';
+  const mobileBase = slide.image ? `/uploads/hero/mobile/${slide.image}.webp` : '';
+  return {
+    image: slide.image ?? '',
+    desktopImage: slide.desktopImage || imageBase,
+    mobileImage: slide.mobileImage || mobileBase,
+    video: slide.video ?? '',
+    alt: slide.alt,
+    title: slide.title,
+    subtitle: slide.subtitle ?? '',
+    href: slide.link ?? '/works/',
+    linkLabel: slide.linkLabel ?? 'View works',
+  };
+});
+
+const recentArtistIds = ['shreenidhi', 'aarya-maharjan', 'arya-udas', 'shreya-bajracharya', 'samip-limbu', 'anil-shahi'];
+const featured = recentArtistIds.flatMap((artistId) =>
+  works
+    .filter((work) => artistRefId(work.data.artist) === artistId)
+    .sort((a, b) => Number(Boolean(b.data.featured)) - Number(Boolean(a.data.featured)) || (a.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) - (b.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) || a.id.localeCompare(b.id))
+    .slice(0, 2),
+);
+const categoryTiles = getCategoryTiles(works).slice(0, 6);
+const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.name)).slice(0, 4);
 ---
-<Base>
-  <section class="hero">
-    <h1 class="studio-name">{site.title}</h1>
-    <p class="tagline">{site.tagline}</p>
+
+<Base description={site.metaDescription}>
+  <HeroCarousel slides={slides} tagline={site.tagline} />
+  <section class="home-intro">
+    <div class="container home-intro-inner">
+      <div class="home-intro-heading">
+        <span class="eyebrow eyebrow--gold">Welcome to <em>Arbor</em></span>
+        <h2 class="home-intro-title">Art that asks you to <em>linger.</em></h2>
+      </div>
+      <div class="home-intro-lead">
+        <span class="home-intro-lead-mark" aria-hidden="true">“</span>
+        <p><em>Arbor</em>{introLead.replace(/^Arbor/, '')}</p>
+      </div>
+      <div class="home-intro-note">
+        <span class="home-intro-note-label">The wider frame</span>
+        <span class="home-intro-note-rule" aria-hidden="true"></span>
+        <p>{introRest}</p>
+      </div>
+    </div>
+    <span class="home-intro-watermark" aria-hidden="true">arbor</span>
   </section>
-  <section>
-    <h2 class="section-title">Featured Works</h2>
-    <Gallery artworks={artworks} />
+  <section class="section">
+    <div class="container">
+      <div class="section-head centered">
+        <span class="eyebrow">Selected</span>
+        <h2>Featured works</h2>
+        <a class="section-link" href="/works">All works <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="art-grid">
+        {featured.map((work, index) => (
+          <ArtworkCard
+            artwork={work}
+            order={index}
+            square
+            contain={work.id === 'i-would-give-you-the-whole-sky'}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head centered">
+        <span class="eyebrow">Explore</span>
+        <h2>Browse by category</h2>
+        <p class="section-note">From painting and print to photography and objects — follow what draws you in.</p>
+      </div>
+      <div class="category-tiles">
+        {categoryTiles.map((tile) => (
+          <a class="category-tile" href={`/works?category=${encodeURIComponent(tile.label)}`}>
+            <img src={tile.image} alt="" loading="lazy" decoding="async" width="600" height="750" />
+            <span class="category-tile-label">
+              <strong>{tile.label}</strong>
+              <span>{tile.count}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head centered">
+        <span class="eyebrow">The makers</span>
+        <h2>Artists</h2>
+        <p class="section-note">Meet the makers behind the collection.</p>
+        <a class="section-link" href="/artists">All artists <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="artist-grid">
+        {artistList.map((artist) => (
+          <ArtistCard artist={artist} works={worksByArtist.get(artist.id) ?? []} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-cta">
+    <div class="container contact-cta-inner">
+      <strong>Questions about a work?</strong>
+      <a class="btn" href="/contact">Get in touch <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 </Base>

@@ -1,0 +1,102 @@
+---
+interface Slide {
+  image: string;
+  desktopImage: string;
+  mobileImage: string;
+  video?: string;
+  alt: string;
+  title: string;
+  subtitle: string;
+  href: string;
+  linkLabel: string;
+}
+
+interface Props {
+  slides: Slide[];
+  tagline: string;
+}
+
+const { slides, tagline } = Astro.props;
+const marqueeSlides = [...slides, ...slides];
+const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
+---
+<section
+  class="hero"
+  data-hero-root
+  data-marquee
+  aria-label="Featured artwork marquee"
+>
+  <div class="hero-stage" data-hero-stage>
+    <div class="hero-track" data-hero-track>
+      {marqueeSlides.map((slide, index) => {
+        const originalIndex = index % slides.length;
+        const isCopy = index >= slides.length;
+        const eager = originalIndex < 3;
+        return (
+          <div
+            class:list={['hero-slide', { 'is-copy': isCopy, 'has-video': Boolean(slide.video) }]}
+            data-slide
+            data-hero-copy={isCopy ? 'true' : 'false'}
+            data-hero-video-slide={slide.video ? 'true' : undefined}
+            data-title={slide.title}
+            role={isCopy ? undefined : 'group'}
+            aria-roledescription={isCopy ? undefined : 'slide'}
+            aria-label={isCopy ? undefined : `${originalIndex + 1} of ${slides.length}: ${slide.title}`}
+            aria-hidden={isCopy ? 'true' : undefined}
+            inert={isCopy}
+          >
+            <picture class="hero-picture">
+              <source
+                media="(max-width: 768px)"
+                srcset={eager ? slide.mobileImage : placeholder}
+                data-srcset={eager ? undefined : slide.mobileImage}
+              />
+              <img
+                class="hero-image"
+                src={eager ? slide.desktopImage : placeholder}
+                data-src={eager ? undefined : slide.desktopImage}
+                alt={slide.alt}
+                loading="eager"
+                fetchpriority={eager ? 'high' : 'low'}
+                decoding="async"
+                data-hero-image
+              />
+            </picture>
+            {slide.video && (
+              <video
+                class="hero-video"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster={slide.mobileImage}
+                aria-hidden="true"
+                data-hero-video
+              >
+                <source src={slide.video} type="video/mp4" />
+              </video>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="hero-controls">
+    <button
+      class="hero-toggle"
+      type="button"
+      data-hero-toggle
+      aria-label="Pause marquee"
+      aria-pressed="false"
+    >
+      <svg class="hero-icon-pause" viewBox="0 0 12 12" aria-hidden="true">
+        <rect x="1" y="1" width="3.5" height="10" />
+        <rect x="7.5" y="1" width="3.5" height="10" />
+      </svg>
+      <svg class="hero-icon-play" viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M2 1v10l9-5z" />
+      </svg>
+    </button>
+  </div>
+</section>

@@ -1,11 +1,132 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Gallery from '../components/Gallery.astro';
+import ArtworkCard from '../components/ArtworkCard.astro';
+import { artistRefId } from '../lib/content';
 
-const artworks = await getCollection('artworks');
+const [works, artists] = await Promise.all([
+  getCollection('artworks'),
+  getCollection('artists'),
+]);
+const categoryGroups = new Map<string, string>();
+for (const work of works) {
+  const raw = (work.data.category?.trim() || work.data.medium?.trim() || '').trim();
+  if (!raw) continue;
+  const key = raw.toLocaleLowerCase();
+  if (!categoryGroups.has(key)) categoryGroups.set(key, raw);
+}
+const categories = [...categoryGroups.entries()]
+  .map(([value, label]) => ({ value, label }))
+  .sort((a, b) => a.label.localeCompare(b.label));
+const years = [...new Set(works.map((work) => work.data.year).filter((year): year is number => Boolean(year)))].sort((a, b) => a - b);
+const artistOptions = [...artists]
+  .filter((artist) => works.some((work) => artistRefId(work.data.artist) === artist.id))
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
+const recentArtistIds = ['shreenidhi', 'aarya-maharjan', 'arya-udas', 'shreya-bajracharya', 'samip-limbu'];
+const recentArtistOrder = new Map(recentArtistIds.map((id, index) => [id, index]));
+const isRecentArtist = (work: (typeof works)[number]) => recentArtistIds.includes(artistRefId(work.data.artist));
+const ordered = [
+  ...works
+    .filter(isRecentArtist)
+    .sort((a, b) => {
+      const artistGap =
+        (recentArtistOrder.get(artistRefId(a.data.artist)) ?? recentArtistIds.length) -
+        (recentArtistOrder.get(artistRefId(b.data.artist)) ?? recentArtistIds.length);
+      if (artistGap) return artistGap;
+      const seriesGap = (a.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) - (b.data.seriesOrder ?? Number.MAX_SAFE_INTEGER);
+      if (seriesGap) return seriesGap;
+      return a.id.localeCompare(b.id);
+    }),
+  ...works
+    .filter((work) => !isRecentArtist(work))
+    .sort((a, b) => a.data.title.localeCompare(b.data.title)),
+];
 ---
-<Base title="Works">
-  <h1>Works</h1>
-  <Gallery artworks={artworks} />
+
+<Base title="Works" description="Browse the arbor collection by category, artist, medium and year.">
+  <div class="container page-head page-head--works">
+    <div>
+      <span class="eyebrow">The collection</span>
+      <h1>Works</h1>
+      <p class="page-note">Browse by what draws you in — category, artist, medium or year. The art stays front and centre.</p>
+    </div>
+    <button class="filter-toggle" type="button" data-filter-toggle aria-expanded="true" aria-controls="works-filters">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      <span>Filter &amp; sort</span>
+      <small data-filter-toggle-label>Hide</small>
+    </button>
+  </div>
+
+  <div class="works-toolbar" data-works-page data-page-size="12">
+    <div class="container">
+      <div class="filter-panel" id="works-filters" data-filter-panel>
+      <div class="filter-row">
+        <label class="field">
+          <span>Category</span>
+          <select data-filter="category">
+            <option value="">All categories</option>
+            {categories.map((category) => <option value={category.label}>{category.label}</option>)}
+          </select>
+        </label>
+        <label class="field">
+          <span>Artist</span>
+          <select data-filter="artist">
+            <option value="">All artists</option>
+            {artistOptions.map((artist) => <option value={artist.id}>{artist.data.name}</option>)}
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Year from</span>
+          <select data-filter="yearFrom">
+            <option value="">Any</option>
+            {years.map((year) => <option value={year}>{year}</option>)}
+          </select>
+        </label>
+        <label class="field">
+          <span>Year to</span>
+          <select data-filter="yearTo">
+            <option value="">Any</option>
+            {years.map((year) => <option value={year}>{year}</option>)}
+          </select>
+        </label>
+        <label class="field">
+          <span>Sort</span>
+          <select data-filter="sort">
+            <option value="curated">Curated</option>
+            <option value="title">Title A–Z</option>
+            <option value="artist">Artist A–Z</option>
+            <option value="year">Newest first</option>
+          </select>
+        </label>
+        <div class="field density-field">
+          <span>Columns</span>
+          <div class="density-toggle" role="group" aria-label="Grid density">
+            <button type="button" data-density="3" aria-pressed="false">3</button>
+            <button type="button" data-density="4" aria-pressed="true">4</button>
+            <button type="button" data-density="5" aria-pressed="false">5</button>
+          </div>
+        </div>
+      </div>
+      <div class="filter-status">
+        <p class="results-count" data-results-count aria-live="polite">{works.length} works</p>
+        <div class="active-filters" data-active-filters aria-label="Active filters"></div>
+        <button class="clear-btn" type="button" data-clear-filters>Clear all</button>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container works-body">
+    <div class="art-grid" data-works-grid data-density="4">
+      {ordered.map((work, index) => <ArtworkCard artwork={work} order={index} />)}
+    </div>
+    <div class="empty-state" data-empty-state hidden>
+      <h2>No works found</h2>
+      <button class="btn" type="button" data-clear-filters>Clear all filters</button>
+    </div>
+    <div class="load-more-wrap">
+      <button class="btn btn--ghost" type="button" data-load-more hidden>Load more works</button>
+    </div>
+  </div>
 </Base>

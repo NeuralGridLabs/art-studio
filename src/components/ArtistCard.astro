@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { thumbFor } from '../lib/content';
+
+interface Props {
+  artist: CollectionEntry<'artists'>;
+  works: CollectionEntry<'artworks'>[];
+}
+
+const { artist, works } = Astro.props;
+const previews = works.slice(0, 4);
+---
+<a class="artist-card" href={`/artists/${artist.id}`} data-artist-card data-slug={artist.id} data-name={artist.data.name}>
+  <span class="artist-media">
+    {artist.data.photo ? (
+      <img src={artist.data.photo} alt="" loading="lazy" decoding="async" width="600" height="750" />
+    ) : previews.length > 0 ? (
+      <span class="artist-collage">
+        {previews.map((work) => (
+          <img src={thumbFor(work)} alt="" loading="lazy" decoding="async" width="300" height="375" />
+        ))}
+      </span>
+    ) : (
+      <span class="artist-initial" aria-hidden="true">{artist.data.name.charAt(0)}</span>
+    )}
+  </span>
+  <span class="artist-card-info">
+    <strong>{artist.data.name}</strong>
+    <span class="muted">{works.length} {works.length === 1 ? 'work' : 'works'}</span>
+  </span>
+</a>

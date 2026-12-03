@@ -1,45 +1,56 @@
-# Slow Light Studio
+# arbor
 
-An Astro 5 site for an art studio, with content collections and Sveltia CMS at `/admin`.
+arbor is an online gallery of artworks, artists and client projects. Built with Astro content collections and a git-based CMS at `/admin`.
 
-## Run locally
+## Stack
+
+- Astro (static output), TypeScript and `.astro` components
+- Plain CSS design tokens in `src/styles/global.css`
+- Vanilla TypeScript for all client-side behaviour in `src/scripts/site.ts`
+- Content collections for artworks, artists, projects and site settings
+- Sveltia CMS configured in `public/admin/config.yml`
+
+Requires Node.js 22+ and npm (see `engines` in `package.json`).
+
+## Commands
 
 ```sh
 npm install
-npm run dev
-```
-
-The dev server runs at `http://localhost:4321`.
-
-## Build
-
-```sh
-npm run build
+npx astro dev --background   # start detached dev server
+npx astro dev status
+npx astro dev logs
+npx astro dev stop
+npm run build                # type-check content and build to dist/
 npm run preview
+node scripts/visual-check.mjs  # Playwright screenshots + layout checks
 ```
 
-Production output is written to `dist/`.
+## Structure
 
-## Admins: using `/admin`
+```
+src/
+  components/  header, footer, hero slideshow, artwork/artist cards, search, lightbox
+  content/     artists, artworks, projects, site.json
+  layouts/     Base.astro
+  lib/         content helpers
+  pages/       home, works, projects, project detail, artists, artist detail, artwork detail, about, contact, saved, 404, admin
+  scripts/     site.ts
+  styles/      global.css
+public/
+  admin/       CMS config
+  uploads/     artwork images and thumbnails
+screenshots/  before/ and after/ captures at 375, 768 and 1440
+```
 
-- Use **Chrome** or **Edge** (required for local file system access).
-- Start the dev server (`npm run dev`) and open `http://localhost:4321/admin`.
-- Click **“Work with Local Repository”** and select this project folder to edit content locally. Changes are written directly to the content files in `src/content/` and media in `public/uploads/`.
-- The CMS is configured for a GitHub backend (`NeuralGridLabs/art-studio`, `main`). When using the hosted/repo workflow, authenticate with GitHub as configured for Sveltia CMS.
+## Routes
 
-Collections available in the CMS:
-- **Artworks**: title, artist (relation), image, alt, year, medium, dimensions, featured, and description (body).
-- **Artists**: name, photo, location, and bio (body).
-- **Site settings**: title, tagline, about, email, instagram (edits `src/content/site.json`).
+Home, Works, Projects, project detail, Artists, artist detail, artwork detail, About, Contact, Saved and Search (keyboard shortcut and mobile tab).
 
-## Deploy
+## Content model
 
-### Netlify
-- **Build command:** `npm run build`
-- **Publish directory:** `dist`
+- **Artworks**: title, artist, image, thumbnail, alt, year, medium, dimensions, category, mood, subject, colours, pixel dimensions, credit, source, `featured`, `isNew`, `heroFocus` and a short description.
+- **Artists**: name, optional photo, location, nationality, born and a short biography.
+- **Projects**: title, client, date/year, discipline, placeholder image, thumbnail, alt, short summary, `featured` and a full description.
+- **Site settings**: title, tagline, about, meta description, email and social links.
 
-### Cloudflare Pages
-- **Build command:** `npm run build`
-- **Build output directory:** `dist`
-
-Use Node 22+ in your deployment environment (see `engines` in `package.json`).
+`heroFocus` controls the focal point of an artwork in the home slideshow; `featured` adds it to the Featured works grid. The theme toggle persists globally across every page through `localStorage`.

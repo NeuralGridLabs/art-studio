@@ -1,44 +1,54 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import siteData from '../content/site.json';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import PageChrome from '../components/PageChrome.astro';
 
 interface Props {
   title?: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const { title, description } = Astro.props;
 const site = siteData.main;
-const pageTitle = title ? `${title} | ${site.title}` : site.title;
+const pageTitle = title ? `${title} | ${site.title}` : `${site.title} — ${site.tagline}`;
+const pageDescription = description ?? site.metaDescription;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var theme = stored === 'light' || stored === 'dark' ? stored : system;
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="description" content={pageDescription} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
+    <ClientRouter />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="site-title" href="/">{site.title}</a>
-        <nav aria-label="Primary">
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/works">Works</a></li>
-            <li><a href="/artists">Artists</a></li>
-            <li><a href="/about">About</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+    <Header />
     <main id="main">
       <slot />
     </main>
-    <footer class="site-footer">
-      <p>&copy; {new Date().getFullYear()} {site.title}</p>
-      <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.instagram}>Instagram</a></p>
-    </footer>
+    <Footer />
+    <PageChrome />
+    <SearchDialog />
+    <script>
+      import '../scripts/site';
+    </script>
   </body>
 </html>

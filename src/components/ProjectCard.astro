@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  order?: number;
+}
+
+const { project, order = 0 } = Astro.props;
+---
+<article class="project-card" data-project-card data-order={order} data-client={project.data.client} data-year={project.data.year}>
+  <a class="project-media" href={`/projects/${project.id}`} aria-label={`View ${project.data.title}`}>
+    <img
+      src={project.data.thumb ?? project.data.image}
+      alt={project.data.alt ?? project.data.title}
+      loading="lazy"
+      decoding="async"
+      width="800"
+      height="1000"
+      data-fade
+    />
+    <span class="project-overlay" aria-hidden="true">
+      <span class="project-overlay-label">Client</span>
+      <span class="project-overlay-client">{project.data.client}</span>
+      <span class="project-overlay-year">{project.data.year}</span>
+      <span class="project-overlay-title">{project.data.title}</span>
+      <span class="project-overlay-view">View project →</span>
+    </span>
+  </a>
+  <div class="project-caption">
+    <span class="project-caption-title">{project.data.title}</span>
+    <span class="project-caption-client">{project.data.client}</span>
+  </div>
+</article>

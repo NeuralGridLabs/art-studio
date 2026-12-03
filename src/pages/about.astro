@@ -3,12 +3,81 @@ import Base from '../layouts/Base.astro';
 import siteData from '../content/site.json';
 
 const site = siteData.main;
-const paragraphs = site.about.split(/\n\s*\n/);
+
+const mission = [
+  'We want to promote and represent artists whose narratives speak to both the broader world and their own personal experiences. We believe that every artistic practice holds the potential to challenge existing perspectives, reveal overlooked stories, and create new ways of seeing.',
+  'Beyond presenting artworks, our mission is to contribute to an ecosystem in which artistic practice can be pursued, valued, and sustained. By bringing practitioners, collectors, and audiences into closer conversation, we hope to challenge the perception of art as an uncertain or unconventional career path and instead contribute to a culture where creative work is recognised as a viable and meaningful pursuit.',
+  'We see community not simply as something to gather, but something to build, nurture, and continually redefine.',
+];
+
+const vision = [
+  'We envision the studio as a growing presence in the contemporary art world, one that contributes to the visibility, recognition, and circulation of Nepali artistic practices beyond their immediate contexts.',
+  'As we grow alongside our artists, collaborators, and audiences, we aspire to see the artists we represent participate in prominent art fairs, exhibitions, and markets, occupying spaces where their practices can encounter new audiences and enter wider conversations.',
+  'Ultimately, we hope to play a part in how Nepali art is positioned and perceived globally. Not simply to find a place within the existing art world, but to contribute to how that world continues to take shape.',
+];
+
 ---
-<Base title="About">
-  <h1>About</h1>
-  {paragraphs.map((p) => <p>{p}</p>)}
-  <h2>Contact</h2>
-  <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
-  <p>Instagram: <a href={site.instagram}>{site.instagram}</a></p>
+
+<Base title="About" description={site.about}>
+  <section class="about-hero">
+    <div class="about-hero-banner">
+      <img src="/uploads/intro/06-open-air-dusk.webp" alt="arbor open-air installation at dusk" width="1800" height="900" />
+    </div>
+    <div class="container about-hero-caption">
+      <span class="eyebrow eyebrow--gold">About the studio</span>
+      <h1>Art is the centre of <em>our practice.</em></h1>
+    </div>
+  </section>
+
+  <section class="section about-story">
+    <div class="container about-story-grid">
+      <div>
+        <span class="eyebrow">Who we are</span>
+        <h2>Connecting artists, collectors and art enthusiasts.</h2>
+      </div>
+      <div class="about-story-copy">
+        <p>The studio is an emerging platform taking part in the contemporary art scene in Nepal with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts.</p>
+        <p>With a commitment to active engagement and thoughtful curation, we present work across all media including painting, drawing, sculpture, print, installation, photography and video. We aspire to build bridges between emerging and established artists, and to bring Nepali art to national and international audiences.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-manifesto about-mission">
+    <div class="container about-manifesto-inner">
+      <div class="about-manifesto-heading">
+        <span class="eyebrow eyebrow--gold">Purpose</span>
+        <h2>Our <em>Mission</em></h2>
+      </div>
+      <div class="about-manifesto-copy">
+        {mission.slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}
+        <blockquote class="about-pullquote">{mission[2]}</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-vision">
+    <div class="container about-vision-grid">
+      <div class="about-vision-heading">
+        <span class="eyebrow eyebrow--gold">Direction</span>
+        <h2>Our <em>Vision</em></h2>
+      </div>
+      <div class="about-vision-copy">
+        {vision.slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}
+        <blockquote class="about-vision-quote">{vision[2]}</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-next">
+    <div class="container about-next-inner">
+      <div>
+        <span class="eyebrow">What comes next</span>
+        <h2>More original art, more artists, wider audiences.</h2>
+      </div>
+      <div>
+        <p>The studio welcomes cultural projects, independent exhibitions, commissioned illustration, artist collaborations, visual research and work with institutions that want to support contemporary art in Nepal.</p>
+        <a class="btn" href="/contact">Start a conversation <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 </Base>
