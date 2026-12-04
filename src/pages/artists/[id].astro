@@ -31,7 +31,7 @@ const artistSeries = allSeries
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
 const seriesPreviews = artistSeries.map((item) => ({
   series: item,
-  works: sortSeriesWorks(works.filter((work) => seriesRefId(work.data.series) === item.id)).slice(0, 3),
+  works: sortSeriesWorks(works.filter((work) => seriesRefId(work.data.series) === item.id)),
 }));
 const bio = (artist.body ?? '').replace(/\s+/g, ' ').trim();
 ---
@@ -43,9 +43,9 @@ const bio = (artist.body ?? '').replace(/\s+/g, ' ').trim();
         {artist.data.photo ? (
           <img src={artist.data.photo} alt={`Portrait of ${artist.data.name}`} width="900" height="1125" />
         ) : previews.length ? (
-          <div class="artist-collage artist-collage--large">
-            {previews.map((preview) => (
-              <img src={preview.src} alt={preview.alt} loading="lazy" decoding="async" width="450" height="562" />
+          <div class="hover-cover hover-cover--hero" data-hover-cover>
+            {previews.map((preview, index) => (
+              <img class:list={{ 'is-active': index === 0 }} src={preview.src} alt={preview.alt} decoding="async" width="900" height="1125" />
             ))}
           </div>
         ) : (
@@ -59,7 +59,6 @@ const bio = (artist.body ?? '').replace(/\s+/g, ' ').trim();
           {artist.data.location && <li>{artist.data.location}</li>}
           {artist.data.nationality && <li>{artist.data.nationality}</li>}
           {artist.data.born && <li>Born {artist.data.born}</li>}
-          <li>{artistWorks.length} {artistWorks.length === 1 ? 'work' : 'works'}</li>
         </ul>
         {bio && <p class="artist-bio">{bio}</p>}
       </div>
@@ -73,14 +72,14 @@ const bio = (artist.body ?? '').replace(/\s+/g, ' ').trim();
         </div>
         <div class="artist-series-grid">
           {seriesPreviews.map(({ series, works }) => (
-            <a class="artist-series-card" href={`/series/${series.id}`}>
-              <span class="artist-series-thumbs">
-                {works.map((work) => (
-                  <img src={thumbFor(work)} alt={work.data.alt ?? work.data.title} loading="lazy" decoding="async" width="300" height="240" />
+            <a class="artist-series-card" href={`/series/${series.id}`} data-hover-cover>
+              <span class="hover-cover hover-cover--series">
+                {works.map((work, index) => (
+                  <img class:list={{ 'is-active': index === 0 }} src={thumbFor(work)} alt={index === 0 ? work.data.alt ?? work.data.title : ''} loading="lazy" decoding="async" width="600" height="480" />
                 ))}
               </span>
               <strong>{series.data.title}</strong>
-              <span>{works.length} {works.length === 1 ? 'work' : 'works'} →</span>
+              <span>No. of works: {works.length} →</span>
             </a>
           ))}
         </div>
@@ -98,3 +97,74 @@ const bio = (artist.body ?? '').replace(/\s+/g, ' ').trim();
     </div>
   </article>
 </Base>
+
+<script>
+  // Cycles through the images while the cursor is over a cover
+  let timer: number | undefined;
+  let active: Element | null = null;
+
+  function show(host: Element, index: number) {
+    const selector = host.matches('.hover-cover') ? 'img' : '.hover-cover img';
+    host.querySelectorAll(selector).forEach((img, i, all) => {
+      img.classList.toggle('is-active', i === index % all.length);
+    });
+  }
+
+  function stop() {
+    window.clearInterval(timer);
+    if (active) show(active, 0);
+    active = null;
+  }
+
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const host = (e.target as Element).closest('[data-hover-cover]');
+    if (host === active) return;
+    stop();
+    if (!host) return;
+    active = host;
+    let index = 1;
+    show(host, index);
+    timer = window.setInterval(() => show(host, ++index), 1000);
+  });
+
+  document.documentElement.addEventListener('pointerleave', stop);
+  document.addEventListener('astro:before-swap', stop);
+</script>
+
+<style>
+  .artist-details .artist-bio {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    max-width: 70ch;
+  }
+
+  .hover-cover {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .hover-cover--hero {
+    aspect-ratio: 4 / 5;
+  }
+
+  .hover-cover--series {
+    aspect-ratio: 5 / 4;
+  }
+
+  .hover-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .hover-cover img.is-active {
+    opacity: 1;
+  }
+</style>

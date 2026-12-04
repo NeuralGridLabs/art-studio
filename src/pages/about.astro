@@ -4,6 +4,15 @@ import siteData from '../content/site.json';
 
 const site = siteData.main;
 
+// Add the email for portfolio submissions between the quotes
+const joinEmail = '';
+const joinHref = joinEmail ? `mailto:${joinEmail}?subject=Artist portfolio submission` : '/contact';
+
+const about = [
+  'arbor is an emerging platform taking part in the contemporary art scene in Nepal with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts.',
+  'With a commitment to active engagement and thoughtful curation, we present work across all media including painting, drawing, sculpture, print, installation, photography and video. We aspire to build bridges between emerging and established artists, and to bring Nepali art to national and international audiences.',
+];
+
 const mission = [
   'We want to promote and represent artists whose narratives speak to both the broader world and their own personal experiences. We believe that every artistic practice holds the potential to challenge existing perspectives, reveal overlooked stories, and create new ways of seeing.',
   'Beyond presenting artworks, our mission is to contribute to an ecosystem in which artistic practice can be pursued, valued, and sustained. By bringing practitioners, collectors, and audiences into closer conversation, we hope to challenge the perception of art as an uncertain or unconventional career path and instead contribute to a culture where creative work is recognised as a viable and meaningful pursuit.',
@@ -11,11 +20,16 @@ const mission = [
 ];
 
 const vision = [
-  'We envision the studio as a growing presence in the contemporary art world, one that contributes to the visibility, recognition, and circulation of Nepali artistic practices beyond their immediate contexts.',
+  'We envision arbor as a growing presence in the contemporary art world, one that contributes to the visibility, recognition, and circulation of Nepali artistic practices beyond their immediate contexts.',
   'As we grow alongside our artists, collaborators, and audiences, we aspire to see the artists we represent participate in prominent art fairs, exhibitions, and markets, occupying spaces where their practices can encounter new audiences and enter wider conversations.',
   'Ultimately, we hope to play a part in how Nepali art is positioned and perceived globally. Not simply to find a place within the existing art world, but to contribute to how that world continues to take shape.',
 ];
 
+const sections = [
+  { id: 'who', title: 'Who we are', highlight: '', paragraphs: about, className: 'about-story' },
+  { id: 'mission', title: 'Our', highlight: ' Mission', paragraphs: mission, className: 'about-manifesto about-mission' },
+  { id: 'vision', title: 'Our', highlight: ' Vision', paragraphs: vision, className: 'about-vision' },
+];
 ---
 
 <Base title="About" description={site.about}>
@@ -29,55 +43,91 @@ const vision = [
     </div>
   </section>
 
-  <section class="section about-story">
-    <div class="container about-story-grid">
-      <div>
-        <span class="eyebrow">Who we are</span>
-        <h2>Connecting artists, collectors and art enthusiasts.</h2>
+  {sections.map((section) => (
+    <section class={`ab-section ${section.className}`} aria-labelledby={`${section.id}-title`}>
+      <div class="container ab-inner">
+        <h2 class="ab-title" id={`${section.id}-title`}>
+          {section.title}
+          {section.highlight && <span class="ab-red">{section.highlight}</span>}
+        </h2>
+        <div class="ab-copy">
+          {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
       </div>
-      <div class="about-story-copy">
-        <p>The studio is an emerging platform taking part in the contemporary art scene in Nepal with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts.</p>
-        <p>With a commitment to active engagement and thoughtful curation, we present work across all media including painting, drawing, sculpture, print, installation, photography and video. We aspire to build bridges between emerging and established artists, and to bring Nepali art to national and international audiences.</p>
-      </div>
-    </div>
-  </section>
+    </section>
+  ))}
 
-  <section class="about-manifesto about-mission">
-    <div class="container about-manifesto-inner">
-      <div class="about-manifesto-heading">
-        <span class="eyebrow eyebrow--gold">Purpose</span>
-        <h2>Our <em>Mission</em></h2>
-      </div>
-      <div class="about-manifesto-copy">
-        {mission.slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}
-        <blockquote class="about-pullquote">{mission[2]}</blockquote>
-      </div>
-    </div>
-  </section>
-
-  <section class="section about-vision">
-    <div class="container about-vision-grid">
-      <div class="about-vision-heading">
-        <span class="eyebrow eyebrow--gold">Direction</span>
-        <h2>Our <em>Vision</em></h2>
-      </div>
-      <div class="about-vision-copy">
-        {vision.slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}
-        <blockquote class="about-vision-quote">{vision[2]}</blockquote>
-      </div>
-    </div>
-  </section>
-
-  <section class="section about-next">
-    <div class="container about-next-inner">
-      <div>
-        <span class="eyebrow">What comes next</span>
-        <h2>More original art, more artists, wider audiences.</h2>
-      </div>
-      <div>
-        <p>The studio welcomes cultural projects, independent exhibitions, commissioned illustration, artist collaborations, visual research and work with institutions that want to support contemporary art in Nepal.</p>
-        <a class="btn" href="/contact">Start a conversation <span aria-hidden="true">→</span></a>
+  <section class="ab-section ab-join" aria-labelledby="join-title">
+    <div class="container ab-inner">
+      <h2 class="ab-title" id="join-title">Join Us</h2>
+      <div class="ab-copy">
+        <p>Artists can apply by submitting their portfolio through our email. Our team reviews every submission and contacts shortlisted artists directly.</p>
+        <a class="btn ab-btn" href={joinHref}>Submit your portfolio <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 </Base>
+
+<style>
+  .ab-section {
+    padding-block: clamp(48px, 7vw, 88px);
+  }
+
+  .ab-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: min(960px, 90%);
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  .ab-title {
+    margin: 0;
+    font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+    font-style: normal;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .ab-red {
+    color: #e5383b;
+  }
+
+  .ab-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+    width: 100%;
+    max-width: none;
+  }
+
+  .ab-copy p {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    color: inherit;
+    font-size: clamp(1.15rem, 1.5vw, 1.3rem);
+    line-height: 1.75;
+    text-align: justify;
+    text-align-last: left;
+    hyphens: manual;
+  }
+
+  .ab-join .ab-copy p {
+    text-align: center;
+    text-align-last: center;
+    max-width: 680px;
+  }
+
+  .ab-btn {
+    margin-top: 12px;
+  }
+
+  .ab-join {
+    border-top: 1px solid rgb(127 127 127 / 0.25);
+  }
+</style>

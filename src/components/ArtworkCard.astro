@@ -134,8 +134,29 @@ const hasSlides = !hasVideo && slides.length > 1;
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg>
   </button>
   <div class="work-caption">
-    <span class="work-caption-title">{artwork.data.title}</span>
     <span class="work-caption-artist">{artist?.data.name ?? 'Artist'}</span>
+    <span class="work-caption-title">{artwork.data.title}</span>
   </div>
 </article>
 
+<style>
+  .work-card .work-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    text-align: left;
+  }
+
+  .work-card .work-caption-artist {
+    margin: 0;
+    font-style: normal;
+    text-align: left;
+  }
+
+  .work-card .work-caption-title {
+    margin: 0;
+    font-style: italic;
+    text-align: left;
+  }
+</style>

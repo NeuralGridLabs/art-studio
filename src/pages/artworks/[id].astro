@@ -258,7 +258,6 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
         </div>
 
         <div class="artwork-info">
-          {work.data.category && <span class="eyebrow">{work.data.category}</span>}
           <h1 class={titleClass.trim() || undefined}>{work.data.title}</h1>
           <div class="artwork-artist-block">
             <span class="artist-label">Artist</span>
@@ -266,6 +265,12 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
             {artistSummary && <p class="artist-summary">{artistSummary}</p>}
             {artist && <a class="text-link" href={`/artists/${artistId}/`}>Read more</a>}
           </div>
+          {work.data.category && (
+            <p class="artwork-size">
+              <span>Category</span>
+              {work.data.category}
+            </p>
+          )}
           {work.data.medium && (
             <p class="artwork-size">
               <span>Medium</span>
@@ -298,7 +303,7 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
           {series && (
             <div class="series-card statement-card" data-statement-card>
               <span class="eyebrow">Series</span>
-              <strong>Part of the series {series.data.title}</strong>
+              <strong>{series.data.title}</strong>
               {seriesSummary && <p data-statement-preview>{seriesSummary}</p>}
               <div data-statement-full hidden>
                 {seriesParagraphs.map((paragraph) => <p>{paragraph}</p>)}

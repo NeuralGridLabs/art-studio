@@ -50,7 +50,7 @@ const pageDescription = `${series.data.title}${meta.length ? ` — ${meta.join('
         <span class="eyebrow">Series</span>
         <h1>{series.data.title}</h1>
         <a class="series-artist-link" href={`/artists/${artistId}`}>{artist?.data.name ?? 'Artist'}</a>
-        <p class="series-count">{works.length} {works.length === 1 ? 'work' : 'works'}</p>
+        <p class="series-count">No. of works: {works.length}</p>
       </div>
       {works[0] && (
         <img class="series-cover" src={seriesCover(series, works)} alt="" aria-hidden="true" />
@@ -147,3 +147,10 @@ const pageDescription = `${series.data.title}${meta.length ? ` — ${meta.join('
     />
   )}
 </Base>
+
+<style>
+  .series-about .series-artist-copy {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+</style>
