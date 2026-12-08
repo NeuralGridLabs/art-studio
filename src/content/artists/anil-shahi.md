@@ -2,4 +2,10 @@
 name: "Anil Shahi"
 ---
 
-My work addresses social inequality, racism, and rigid class structures through satirical yet empathetic visual narratives that reflect everyday urban life. Inspired by ancient mythic imagination without direct reference, I reinterpret stories of land being opened, protected, and sustained as metaphors for human effort and survival in the contemporary Kathmandu Valley. Creation, in my practice, is an ongoing process shaped by labor, patience, and resilience. The city becomes a shared space for migrants, workers, and dreamers who navigate dense environments, limited choices, and constant uncertainty, while still holding on to belief and aspiration. Through a blend of realistic forms, surreal atmospheres, and symbolic elements, my paintings and installations explore how individuals and communities quietly carve space for themselves within social constraints. My work carries a sense of hope, suggesting that strength lies not in extraordinary power but in everyday faith, imagination, and the persistent will to shape a meaningful life.
+Anil Shahi is a visual artist and art educator based in Kathmandu.
+
+He holds a Master’s degree in Fine Art from Tribhuvan University and has served as a lecturer at Kathmandu University’s School of Arts and the Department of Art and Design.
+
+Shahi’s works deal with social imbalance, racism, and the rigid class structures prevalent in society. His paintings serve as satirical commentaries on social inequality, infused with subtle wit and humor. His artworks carry a sense of hopefulness toward the everyday way of living.
+
+He often merges mythological narratives with aspects of modern life, capturing the constant rush and transformation of contemporary existence. His work presents a thoughtful blend of realistic rendering, surreal moods, and symbolic presence.

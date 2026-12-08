@@ -9,7 +9,7 @@ thumb: "/uploads/arya-udas/i-would-give-you-the-whole-sky-thumb.webp"
 alt: "I would give you the whole sky"
 width: 294
 height: 1280
-medium: "Gouache & Pencil Color on Cotton Canvas"
+medium: "Gouache and pencil color on cotton canvas"
 category: "Painting"
 dimensions: "34.5 x 105 cm"
 year: 2026

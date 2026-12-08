@@ -7,9 +7,9 @@ thumb: "/uploads/anil-shahi/where-do-dreams-go-to-grow-thumb.webp"
 alt: "Where Do Dreams Go to Grow? by Anil Shahi"
 width: 2400
 height: 1833
-medium: "Oil on Canvas"
+medium: "Oil on canvas"
 category: "Painting"
-dimensions: "162 cm X 213 cm"
+dimensions: "162 x 213 cm"
 year: 2025
 ---
 

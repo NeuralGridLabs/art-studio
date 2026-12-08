@@ -7,9 +7,9 @@ thumb: "/uploads/anil-shahi/hand-of-hope-thumb.webp"
 alt: "Hand of Hope by Anil Shahi"
 width: 1440
 height: 2400
-medium: "Oil on Canvas"
+medium: "Oil on canvas"
 category: "Painting"
-dimensions: "91 cm X 152 cm"
+dimensions: "91 x 152 cm"
 year: 2025
 ---
 

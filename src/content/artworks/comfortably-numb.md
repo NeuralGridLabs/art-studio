@@ -9,7 +9,7 @@ width: 2400
 height: 1621
 medium: "Oil on canvas"
 category: "Painting"
-dimensions: "60 inch X 90 inch"
+dimensions: "60 x 90 in"
 year: 2024
 ---
 

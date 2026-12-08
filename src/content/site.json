@@ -1,16 +1,18 @@
 {
-  "main": {
-    "id": "main",
-    "title": "arbor",
-    "tagline": "Art, up close. Anywhere.",
-    "about": "Arbor is an emerging platform taking part in the contemporary art scene in Nepal with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts.\n\nWith a commitment to active engagement and thoughtful curation, we present work across all media including painting, drawing, sculpture, print, installation, photography and video. We aspire to build bridges between emerging and established artists, and to bring Nepali art to national and international audiences.",
-    "metaDescription": "arbor is an online gallery of artworks and artists. Browse the collection, discover artists and save the works you love.",
-    "email": "hello@arbor.gallery",
-    "website": "https://www.grafxint.com",
-    "instagram": "https://instagram.com/grafxint",
-    "introEyebrow": "An online gallery",
-    "introTitle": "Art worth slowing down for.",
-    "introText": "A considered collection of works and the people behind them — easy to browse, simple to save, always on screen.",
-    "introImages": []
-  }
+    "main":  {
+                 "id":  "main",
+                 "title":  "arbor",
+                 "tagline":  "A space for art",
+                 "about":  "Arbor is an emerging platform taking part in the contemporary art scene in Nepal with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts.\n\nWith a commitment to active engagement and thoughtful curation, we present work across all media including painting, drawing, sculpture, print, installation, photography and video. We aspire to build bridges between emerging and established artists, and to bring Nepali art to national and international audiences.",
+                 "metaDescription":  "Discover original artworks and artists at Arbor, the art studio of GraFX International, based in Nepal.",
+                 "email":  "hello@arbor.gallery",
+                 "website":  "https://www.grafxint.com",
+                 "instagram":  "https://instagram.com/grafxint",
+                 "introEyebrow":  "An online gallery",
+                 "introTitle":  "Art worth slowing down for.",
+                 "introText":  "A considered collection of works and the people behind them — easy to browse, simple to save, always on screen.",
+                 "introImages":  [
+
+                                 ]
+             }
 }

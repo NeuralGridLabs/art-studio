@@ -9,5 +9,5 @@ height: 1000
 year: 2025
 medium: "Aquatint"
 category: "Printmaking"
-dimensions: "23cm x 23cm"
+dimensions: "23 x 23 cm"
 ---

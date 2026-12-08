@@ -9,8 +9,8 @@ alt: "Autumn Bloom by Samip Limbu"
 width: 1400
 height: 594
 year: 2026
-medium: "Aquatint and Gouache on Paper"
-category: "Printmaking"
-dimensions: "90.2cm x 38.5cm"
+medium: "Aquatint and gouache on paper"
+category: "Printmaking|Painting"
+dimensions: "90.2 x 38.5 cm"
 featured: true
 ---

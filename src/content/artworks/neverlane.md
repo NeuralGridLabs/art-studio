@@ -9,8 +9,8 @@ alt: "Neverlane by Samip Limbu"
 width: 1400
 height: 790
 year: 2026
-medium: "Aquatint and Gouache on paper"
-category: "Printmaking"
-dimensions: "101.5cm x 57cm"
+medium: "Aquatint and gouache on paper"
+category: "Printmaking|Painting"
+dimensions: "101.5 x 57 cm"
 featured: true
 ---

@@ -144,14 +144,15 @@ export function sourceLabel(url?: string): string {
 export function categoryTiles<T extends { data: { category?: string; medium?: string; image: string; alt?: string } }>(works: T[]) {
   const groups = new Map<string, { label: string; count: number; image: string }>();
   for (const work of works) {
-    const raw = (work.data.category?.trim() || work.data.medium?.trim() || '').trim();
-    if (!raw) continue;
-    const key = raw.toLocaleLowerCase();
-    const existing = groups.get(key);
-    if (existing) {
-      existing.count += 1;
-    } else {
-      groups.set(key, { label: raw, count: 1, image: thumbFor(work as any) });
+    const raws = (work.data.category?.trim() || work.data.medium?.trim() || '').split('|').map((s) => s.trim()).filter(Boolean);
+    for (const raw of raws) {
+      const key = raw.toLocaleLowerCase();
+      const existing = groups.get(key);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        groups.set(key, { label: raw, count: 1, image: thumbFor(work as any) });
+      }
     }
   }
   return [...groups.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));

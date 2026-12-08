@@ -9,7 +9,7 @@ alt: "Blue chrysanthemums printed on sheer fabric over a pale mountain outline, 
 width: 2000
 height: 1325
 year: 2026
-medium: "Screenprint on Organza"
+medium: "Screenprint on organza"
 category: "Printmaking"
-dimensions: "81.28cm x 50.8cm"
+dimensions: "81.28 x 50.8 cm"
 ---

@@ -361,7 +361,7 @@ function setupFilters(on: (...args: any[]) => void) {
     const yearTo = valueOf('yearTo');
     const year = card.dataset.year ? Number(card.dataset.year) : undefined;
     if (artist && card.dataset.artist !== artist) return false;
-    if (category && (card.dataset.category ?? '').toLocaleLowerCase() !== category.toLocaleLowerCase()) return false;
+    if (category && !(card.dataset.category ?? '').toLocaleLowerCase().split('|').map((s) => s.trim()).includes(category.toLocaleLowerCase())) return false;
     if (yearFrom && year !== undefined && year < Number(yearFrom)) return false;
     if (yearTo && year !== undefined && year > Number(yearTo)) return false;
     return true;

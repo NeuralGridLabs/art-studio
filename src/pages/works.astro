@@ -10,10 +10,11 @@ const [works, artists] = await Promise.all([
 ]);
 const categoryGroups = new Map<string, string>();
 for (const work of works) {
-  const raw = (work.data.category?.trim() || work.data.medium?.trim() || '').trim();
-  if (!raw) continue;
-  const key = raw.toLocaleLowerCase();
-  if (!categoryGroups.has(key)) categoryGroups.set(key, raw);
+  const raws = (work.data.category?.trim() || work.data.medium?.trim() || '').split('|').map((s) => s.trim()).filter(Boolean);
+  for (const raw of raws) {
+    const key = raw.toLocaleLowerCase();
+    if (!categoryGroups.has(key)) categoryGroups.set(key, raw);
+  }
 }
 const categories = [...categoryGroups.entries()]
   .map(([value, label]) => ({ value, label }))
@@ -46,9 +47,8 @@ const ordered = [
 <Base title="Works" description="Browse the arbor collection by category, artist, medium and year.">
   <div class="container page-head page-head--works">
     <div>
-      <span class="eyebrow">The collection</span>
-      <h1>Works</h1>
-      <p class="page-note">Browse by what draws you in — category, artist, medium or year. The art stays front and centre.</p>
+      <h1>The Collection</h1>
+      <p class="page-note">Explore original artworks across painting, printmaking, installation and other media. Browse by artist, medium or year, and discover the ideas behind individual works.</p>
     </div>
     <button class="filter-toggle" type="button" data-filter-toggle aria-expanded="true" aria-controls="works-filters">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
@@ -64,7 +64,7 @@ const ordered = [
         <label class="field">
           <span>Category</span>
           <select data-filter="category">
-            <option value="">All categories</option>
+            <option value="">All Works</option>
             {categories.map((category) => <option value={category.label}>{category.label}</option>)}
           </select>
         </label>
@@ -91,7 +91,7 @@ const ordered = [
           </select>
         </label>
         <label class="field">
-          <span>Sort</span>
+          <span>Sort by</span>
           <select data-filter="sort">
             <option value="curated">Curated</option>
             <option value="title">Title A–Z</option>
@@ -129,4 +129,13 @@ const ordered = [
       <button class="btn btn--ghost" type="button" data-load-more hidden>Load more works</button>
     </div>
   </div>
+<script is:inline>
+(function () {
+  var g = document.querySelector('[data-works-grid]');
+  if (!g) return;
+  var c = Array.prototype.slice.call(g.children);
+  for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = c[i]; c[i] = c[j]; c[j] = t; }
+  c.forEach(function (el, n) { g.appendChild(el); el.setAttribute('data-order', n); });
+})();
+</script>
 </Base>

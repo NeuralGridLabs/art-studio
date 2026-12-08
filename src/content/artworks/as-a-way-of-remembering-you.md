@@ -1,5 +1,5 @@
-﻿---
-title: "As a way of Remembering You"
+---
+title: "As a way of Remembering You: Installation views"
 artist: "shreya-bajracharya"
 series: "as-a-way-of-remembering-you"
 seriesOrder: 1

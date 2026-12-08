@@ -9,5 +9,5 @@ height: 1371
 year: 2026
 medium: "Aquatint"
 category: "Printmaking"
-dimensions: "23cm x 14cm"
+dimensions: "23 x 14 cm"
 ---

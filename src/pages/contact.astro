@@ -11,19 +11,17 @@ const prefill = work ? `I'd like to know more about “${work.data.title}”.` :
 
 <Base title="Contact" description={`Contact arbor at ${site.email}.`}>
   <div class="container page-head">
-    <span class="eyebrow">Say hello</span>
-    <h1>Contact</h1>
+    <h1>Let&rsquo;s Talk About Art</h1>
   </div>
 
   <div class="container contact-layout">
     <div class="contact-aside">
-      <p class="contact-lead">Questions about a work, an artist, or everything in between?</p>
+      <p class="contact-lead">Whether you are interested in an artwork, would like to explore an artistic collaboration or simply want to know more about Arbor, we would be pleased to hear from you.</p>
       <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
       <div class="contact-social">
         <a href={site.instagram} target="_blank" rel="me noopener">Instagram ↗</a>
-        <a href={site.website} target="_blank" rel="noopener">Website ↗</a>
+        <a href="https://grafxint.com" target="_blank" rel="noopener">GraFX International &#8599;</a>
       </div>
-      <p class="muted">Send us a message and we’ll get back to you.</p>
     </div>
 
     <form class="contact-form" data-contact-form novalidate>
@@ -32,20 +30,29 @@ const prefill = work ? `I'd like to know more about “${work.data.title}”.` :
         <input name="name" type="text" autocomplete="name" required />
       </label>
       <label class="field">
-        <span>Email</span>
+        <span>Email address</span>
         <input name="email" type="email" autocomplete="email" required />
       </label>
       <label class="field">
-        <span>Work</span>
-        <input name="work" type="text" value={work?.data.title ?? ''} readonly placeholder="Optional" />
+        <span>Nature of enquiry</span>
+        <select name="enquiry">
+          <option value="Artwork">Artwork</option>
+          <option value="Collaboration">Collaboration</option>
+          <option value="Artist submission">Artist submission</option>
+          <option value="General">General</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Artwork of interest (optional)</span>
+        <input name="work" type="text" value={work?.data.title ?? ''} readonly={Boolean(work)} />
       </label>
       <label class="field field--full">
         <span>Message</span>
         <textarea name="message" rows="6" required>{prefill}</textarea>
       </label>
-      <button class="btn" type="submit">Send message</button>
-      <p class="form-success" data-contact-success role="status" hidden>Thanks — your message was noted.</p>
-      <p class="form-error" data-contact-error role="alert" hidden>Please add your name, email and a message.</p>
+      <button class="btn" type="submit">Send Enquiry</button>
+      <p class="form-success" data-contact-success role="status" hidden>Thank you for contacting Arbor. Your enquiry has been received. We will reply using the email address you provided.</p>
+      <p class="form-error" data-contact-error role="alert" hidden>Please enter your name, a valid email address and a message.</p>
     </form>
   </div>
 </Base>

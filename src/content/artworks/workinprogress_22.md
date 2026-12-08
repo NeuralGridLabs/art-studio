@@ -9,7 +9,7 @@ alt: "storehouse III"
 width: 1400
 height: 1067
 year: 2026
-medium: "Screenprint on Organza"
+medium: "Screenprint on organza"
 category: "Printmaking"
-dimensions: "45.72cm×60.96cm"
+dimensions: "45.72 x 60.96 cm"
 ---

@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
   <div class="container footer-inner">
     <div class="footer-brand">
       <a class="wordmark" href="/"><img src="/arbor-logo.png" alt={site.title} width="4167" height="4167" loading="lazy" decoding="async" /></a>
-      <p>{site.tagline}</p>
+      <p>The art studio of <a href="https://grafxint.com" target="_blank" rel="noopener">GraFX International</a></p>
       <a class="footer-email" href={`mailto:${site.email}`}>{site.email}</a>
       <div class="footer-social">
         <a href={site.instagram} target="_blank" rel="me noopener" aria-label="Instagram">
@@ -32,17 +32,17 @@ const year = new Date().getFullYear();
     </nav>
 
     <div class="footer-newsletter">
-      <h2>New work, occasionally.</h2>
+      <h2>Notes from the Studio</h2>
       <form class="newsletter-form" data-newsletter-form novalidate>
         <label class="sr-only" for="newsletter-email">Email address</label>
         <input id="newsletter-email" name="email" type="email" placeholder="Email address" autocomplete="email" required />
-        <button class="btn" type="submit">Join</button>
-        <p class="form-success" data-newsletter-success role="status" hidden>Thanks — your message was noted.</p>
+        <button class="btn" type="submit">Subscribe</button>
+        <p class="form-success" data-newsletter-success role="status" hidden>Thank you for subscribing. Please check your inbox if confirmation is required.</p>
       </form>
     </div>
   </div>
   <div class="container footer-bottom">
-    <p>© {year} {site.title}</p>
+    <p>&copy; {year} GraFX International. All rights reserved.</p>
     <button class="footer-top" type="button" data-back-to-top>Back to top ↑</button>
   </div>
 </footer>

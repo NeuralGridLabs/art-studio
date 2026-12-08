@@ -6,17 +6,13 @@ import ArtworkCard from '../components/ArtworkCard.astro';
 import ArtistCard from '../components/ArtistCard.astro';
 import siteData from '../content/site.json';
 import heroData from '../content/hero.json';
-import { artistRefId, categoryTiles as getCategoryTiles, thumbFor } from '../lib/content';
+import { artistRefId, categoryTiles as getCategoryTiles } from '../lib/content';
 
 const site = siteData.main;
-const aboutParagraphs = site.about.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
-const introLead = aboutParagraphs[0] ?? '';
-const introRest = aboutParagraphs.slice(1).join(' ');
 const [works, artists] = await Promise.all([
   getCollection('artworks'),
   getCollection('artists'),
 ]);
-const artistNames = new Map(artists.map((artist) => [artist.id, artist.data.name]));
 const worksByArtist = new Map<string, typeof works>();
 for (const work of works) {
   const id = artistRefId(work.data.artist);
@@ -52,31 +48,42 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
 
 <Base description={site.metaDescription}>
   <HeroCarousel slides={slides} tagline={site.tagline} />
+
   <section class="home-intro">
     <div class="container home-intro-inner">
       <div class="home-intro-heading">
-        <span class="eyebrow eyebrow--gold">Welcome to <em>Arbor</em></span>
-        <h2 class="home-intro-title">Art that asks you to <em>linger.</em></h2>
+        <span class="eyebrow eyebrow--gold"><em>Arbor</em> &middot; The art studio of GraFX International</span>
+        <h2 class="home-intro-title">A Space for Art and <em>Imagination</em></h2>
       </div>
       <div class="home-intro-lead">
-        <span class="home-intro-lead-mark" aria-hidden="true">“</span>
-        <p><em>Arbor</em>{introLead.replace(/^Arbor/, '')}</p>
+        <span class="home-intro-lead-mark" aria-hidden="true">&ldquo;</span>
+        <p>
+          <em>Arbor</em> is the art studio of <a class="text-link" href="https://grafxint.com" target="_blank" rel="noopener">GraFX International</a>,
+          bringing together original artworks, individual perspectives and creative exploration. Rooted in Nepal, the studio offers
+          artists a space to experiment, express themselves and present their work.
+        </p>
+        <div class="home-intro-actions">
+          <a class="btn" href="/works">Explore the Collection <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--ghost" href="/artists">Meet the Artists</a>
+        </div>
       </div>
       <div class="home-intro-note">
-        <span class="home-intro-note-label">The wider frame</span>
+        <span class="home-intro-note-label">A Different Side of GraFX</span>
         <span class="home-intro-note-rule" aria-hidden="true"></span>
-        <p>{introRest}</p>
+        <p>At GraFX International, much of our work begins with a message to communicate. Arbor offers another kind of space, where an idea may begin with a colour, a memory, a question or simply the desire to create. Here, art has room to take its own direction.</p>
       </div>
     </div>
     <span class="home-intro-watermark" aria-hidden="true">arbor</span>
   </section>
+
   <section class="section">
     <div class="container">
       <div class="section-head centered">
-        <h2>Featured works</h2>
-        <a class="section-link" href="/works">All works <span aria-hidden="true">→</span></a>
+        <h2>Selected Works</h2>
+        <p class="section-note">Discover original artworks across different media, each shaped by the artist's experiences, interests and imagination.</p>
+        <a class="section-link" href="/works">View All Artworks <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="art-grid">
+      <div class="art-grid" id="featured-grid">
         {featured.map((work, index) => (
           <ArtworkCard
             artwork={work}
@@ -92,8 +99,9 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
   <section class="section section--alt">
     <div class="container">
       <div class="section-head centered">
-        <h2>Browse by category</h2>
-        <p class="section-note">From painting and print to photography and objects — follow what draws you in.</p>
+        <h2>Art in Many Forms</h2>
+        <p class="section-note">From painting and printmaking to installation and digital art, Arbor presents different materials, methods and artistic perspectives.</p>
+        <a class="section-link" href="/works">Explore by Medium <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="category-tiles">
         {categoryTiles.map((tile) => (
@@ -112,8 +120,9 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
   <section class="section">
     <div class="container">
       <div class="section-head centered">
-        <h2>Artists</h2>
-        <a class="section-link" href="/artists">All artists <span aria-hidden="true">→</span></a>
+        <h2>Meet the Artists</h2>
+        <p class="section-note">Behind every artwork is a person with a particular way of seeing the world. Discover the artists, their practices and the works that bring their ideas to life.</p>
+        <a class="section-link" href="/artists">Discover the Artists <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="artist-grid">
         {artistList.map((artist) => (
@@ -125,8 +134,30 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
 
   <section class="contact-cta">
     <div class="container contact-cta-inner">
-      <strong>Questions about a work?</strong>
-      <a class="btn" href="/contact">Get in touch <span aria-hidden="true">→</span></a>
+      <strong>Interested in an artwork? We would be pleased to hear from you.</strong>
+      <a class="btn" href="/contact">Contact the studio <span aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
+<script is:inline>
+(function () {
+  var g = document.getElementById('featured-grid');
+  if (!g) return;
+  var c = Array.prototype.slice.call(g.children);
+  for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = c[i]; c[i] = c[j]; c[j] = t; }
+  c.forEach(function (el) { g.appendChild(el); });
+})();
+</script>
 </Base>
+
+<style>
+  .home-intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .contact-cta { background: #c1272d; color: #fff; }
+  .contact-cta strong { color: #fff; }
+  .contact-cta .btn { background: #fff; color: #c1272d; border-color: #fff; }
+  .contact-cta .btn:hover { background: #f6e4e4; color: #8f1d22; }
+</style>

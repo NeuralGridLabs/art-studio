@@ -1,57 +1,65 @@
 ---
 import Base from '../layouts/Base.astro';
-import siteData from '../content/site.json';
-
-const site = siteData.main;
 
 // Add the email for portfolio submissions between the quotes
 const joinEmail = '';
 const joinHref = joinEmail ? `mailto:${joinEmail}?subject=Artist portfolio submission` : '/contact';
 
-const about = [
-  'arbor is an emerging platform taking part in the contemporary art scene in Nepal with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts.',
-  'With a commitment to active engagement and thoughtful curation, we present work across all media including painting, drawing, sculpture, print, installation, photography and video. We aspire to build bridges between emerging and established artists, and to bring Nepali art to national and international audiences.',
-];
-
-const mission = [
-  'We want to promote and represent artists whose narratives speak to both the broader world and their own personal experiences. We believe that every artistic practice holds the potential to challenge existing perspectives, reveal overlooked stories, and create new ways of seeing.',
-  'Beyond presenting artworks, our mission is to contribute to an ecosystem in which artistic practice can be pursued, valued, and sustained. By bringing practitioners, collectors, and audiences into closer conversation, we hope to challenge the perception of art as an uncertain or unconventional career path and instead contribute to a culture where creative work is recognised as a viable and meaningful pursuit.',
-  'We see community not simply as something to gather, but something to build, nurture, and continually redefine.',
-];
-
-const vision = [
-  'We envision arbor as a growing presence in the contemporary art world, one that contributes to the visibility, recognition, and circulation of Nepali artistic practices beyond their immediate contexts.',
-  'As we grow alongside our artists, collaborators, and audiences, we aspire to see the artists we represent participate in prominent art fairs, exhibitions, and markets, occupying spaces where their practices can encounter new audiences and enter wider conversations.',
-  'Ultimately, we hope to play a part in how Nepali art is positioned and perceived globally. Not simply to find a place within the existing art world, but to contribute to how that world continues to take shape.',
-];
+const intro =
+  'Arbor is the art studio of GraFX International, a Nepal-based visual communication and creative studio. It was conceived as a place where art could be explored beyond the demands of commissioned work: a space for original ideas, individual practices and the freedom to experiment.';
 
 const sections = [
-  { id: 'who', title: 'Who we are', highlight: '', paragraphs: about, className: 'about-story' },
-  { id: 'mission', title: 'Our', highlight: ' Mission', paragraphs: mission, className: 'about-manifesto about-mission' },
-  { id: 'vision', title: 'Our', highlight: ' Vision', paragraphs: vision, className: 'about-vision' },
+  {
+    id: 'behind',
+    title: 'The Art Behind',
+    highlight: ' GraFX',
+    paragraph:
+      'Our work at GraFX International has always involved images, ideas and the ways people communicate through them. Arbor grows from this creative foundation but follows a different direction. While visual communication often begins with a defined purpose, artistic exploration may begin without a predetermined outcome. Arbor gives that possibility a space of its own.',
+  },
+  {
+    id: 'artists',
+    title: 'Artists at the',
+    highlight: ' Centre',
+    paragraph:
+      'Every artist brings something personal to their work: an experience, a place, an observation or an idea that has taken time to find its form. We present these perspectives through the works themselves and, wherever possible, in the artists’ own words.',
+  },
+  {
+    id: 'build',
+    title: 'What We Hope to',
+    highlight: ' Build',
+    paragraph:
+      'We hope to bring more artists and audiences together through original artworks, artistic exchanges, exhibitions and collaborations. As the studio develops, we want it to remain open to new ideas, different practices and the pleasure of making art.',
+  },
 ];
 ---
 
-<Base title="About" description={site.about}>
+<Base title="About Arbor" description="Arbor is the art studio of GraFX International, a space for original art, individual practices and experiment.">
   <section class="about-hero">
     <div class="about-hero-banner">
       <img src="/uploads/intro/06-open-air-dusk.webp" alt="arbor open-air installation at dusk" width="1800" height="900" />
     </div>
     <div class="container about-hero-caption">
-      <span class="eyebrow eyebrow--gold">About the studio</span>
-      <h1>Art is the centre of <em>our practice.</em></h1>
+      <span class="eyebrow eyebrow--gold">The art studio of GraFX International</span>
+      <h1>A Home for <em>Original Art</em></h1>
+    </div>
+  </section>
+
+  <section class="ab-section">
+    <div class="container ab-inner">
+      <div class="ab-copy">
+        <p>{intro}</p>
+      </div>
     </div>
   </section>
 
   {sections.map((section) => (
-    <section class={`ab-section ${section.className}`} aria-labelledby={`${section.id}-title`}>
+    <section class="ab-section" aria-labelledby={`${section.id}-title`}>
       <div class="container ab-inner">
         <h2 class="ab-title" id={`${section.id}-title`}>
-          {section.title}
-          {section.highlight && <span class="ab-red">{section.highlight}</span>}
+          {section.title}<span class="ab-red">{section.highlight}</span>
         </h2>
         <div class="ab-copy">
-          {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <p>{section.paragraph}</p>
         </div>
       </div>
     </section>
@@ -62,7 +70,11 @@ const sections = [
       <h2 class="ab-title" id="join-title">Join Us</h2>
       <div class="ab-copy">
         <p>Artists can apply by submitting their portfolio through our email. Our team reviews every submission and contacts shortlisted artists directly.</p>
-        <a class="btn ab-btn" href={joinHref}>Submit your portfolio <span aria-hidden="true">→</span></a>
+        <div class="ab-actions">
+          <a class="btn ab-btn" href={joinHref}>Submit your portfolio <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost ab-btn" href="/works">Explore the Collection</a>
+          <a class="btn btn--ghost ab-btn" href="/contact">Start a Conversation</a>
+        </div>
       </div>
     </div>
   </section>
@@ -121,6 +133,13 @@ const sections = [
     text-align: center;
     text-align-last: center;
     max-width: 680px;
+  }
+
+  .ab-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
   }
 
   .ab-btn {

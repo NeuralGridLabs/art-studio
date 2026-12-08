@@ -268,7 +268,7 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
           {work.data.category && (
             <p class="artwork-size">
               <span>Category</span>
-              {work.data.category}
+              {work.data.category.split('|').map((s) => s.trim()).join(', ')}
             </p>
           )}
           {work.data.medium && (
@@ -349,7 +349,7 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
           )}
 
           <div class="artwork-actions">
-            <a class="btn" href={`/contact?work=${encodeURIComponent(work.id)}`}>Ask about this work</a>
+            <a class="btn" href={`/contact?work=${encodeURIComponent(work.id)}`}>Enquire about this work</a>
             <button class="btn btn--ghost" type="button" data-copy-link data-copy-label={Astro.url.toString()}>Copy link</button>
             <button class="icon-btn heart-btn heart-btn--inline" type="button" data-save-work={work.id} data-title={work.data.title} aria-pressed="false" aria-label={`Save ${work.data.title}`}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg>

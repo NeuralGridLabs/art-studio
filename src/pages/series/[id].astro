@@ -50,7 +50,6 @@ const pageDescription = `${series.data.title}${meta.length ? ` — ${meta.join('
         <span class="eyebrow">Series</span>
         <h1>{series.data.title}</h1>
         <a class="series-artist-link" href={`/artists/${artistId}`}>{artist?.data.name ?? 'Artist'}</a>
-        <p class="series-count">No. of works: {works.length}</p>
       </div>
       {works[0] && (
         <img class="series-cover" src={seriesCover(series, works)} alt="" aria-hidden="true" />
