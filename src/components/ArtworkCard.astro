@@ -140,23 +140,35 @@ const hasSlides = !hasVideo && slides.length > 1;
 </article>
 
 <style>
+  .work-card {
+    min-width: 0;
+  }
+
   .work-card .work-caption {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
+    min-width: 0;
+    max-width: 100%;
     text-align: left;
   }
 
   .work-card .work-caption-artist {
     margin: 0;
+    max-width: 100%;
     font-style: normal;
     text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .work-card .work-caption-title {
     margin: 0;
+    max-width: 100%;
     font-style: italic;
     text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 </style>

@@ -58,8 +58,7 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
       <div class="home-intro-lead">
         <span class="home-intro-lead-mark" aria-hidden="true">“</span>
         <p>
-          <em>Arbor</em> is the art studio of <a class="text-link" href="https://grafxint.com" target="_blank" rel="noopener">GraFX International</a>,       
-          bringing together original artworks, individual perspectives and creative exploration. Rooted in Nepal, the studio offers
+          <em>Arbor</em> is the art studio of <a class="text-link" href="https://grafxint.com" target="_blank" rel="noopener">GraFX International</a>,<br />bringing together original artworks, individual perspectives and creative exploration. Rooted in Nepal, the studio offers
           artists a space to experiment, express themselves and present their work.
         </p>
         <div class="home-intro-actions">
@@ -67,11 +66,10 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
           <a class="btn btn--ghost" href="/artists">Meet the Artists</a>
         </div>
       </div>
-        <div class="home-intro-note">
+      <div class="home-intro-note">
         <span class="home-intro-note-label">More about Arbor</span>
         <span class="home-intro-note-rule" aria-hidden="true"></span>
-        <p>Arbor is an emerging platform taking part in the contemporary art scene in Nepal, with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts.</p>
-        <p>With a commitment to active engagement and thoughtful curation, we present work across all media including painting, drawing, sculpture, print, installation, photography and video. We aspire to build bridges between emerging and established artists, and to bring Nepali art to national and international audiences.</p>
+        <p>Arbor is an emerging platform taking part in the contemporary art scene in Nepal, with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts. With a commitment to active engagement and thoughtful curation, we present work across all media including painting, drawing, sculpture, print, installation, photography and video. We aspire to build bridges between emerging and established artists, and to bring Nepali art to national and international audiences.</p>
       </div>
     </div>
     <span class="home-intro-watermark" aria-hidden="true">arbor</span>
@@ -84,13 +82,12 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
         <p class="section-note">Discover original artworks across different media, each shaped by the artist's experiences, interests and imagination.</p>
         <a class="section-link" href="/works">View All Artworks <span aria-hidden="true">→</span></a>
       </div>
-      <div class="art-grid">
+      <div class="art-grid" id="featured-grid">
         {featured.map((work, index) => (
           <ArtworkCard
             artwork={work}
             order={index}
             square
-            contain={work.id === 'i-would-give-you-the-whole-sky'}
           />
         ))}
       </div>
@@ -139,6 +136,19 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
       <a class="btn" href="/contact">Contact the studio <span aria-hidden="true">→</span></a>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      var g = document.getElementById('featured-grid');
+      if (!g) return;
+      var c = Array.prototype.slice.call(g.children);
+      for (var i = c.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = c[i]; c[i] = c[j]; c[j] = t;
+      }
+      c.forEach(function (el) { g.appendChild(el); });
+    })();
+  </script>
 </Base>
 
 <style>
@@ -147,5 +157,36 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 24px;
+  }
+
+  .contact-cta {
+    margin-top: 72px;
+    padding: 20px 0;
+    background: #c1272d;
+    color: #fff;
+  }
+
+  .contact-cta .contact-cta-inner {
+    padding-top: 0;
+    padding-bottom: 0;
+    min-height: 0;
+  }
+
+  .contact-cta strong {
+    color: #fff;
+  }
+
+  .contact-cta .btn {
+    background: #fff;
+    color: #c1272d;
+    border-color: #fff;
+  }
+
+  .contact-cta .btn:hover {
+    background: #f6e4e4;
+    color: #8f1d22;
+  }
+    .artist-grid {
+    gap: 56px 44px;
   }
 </style>

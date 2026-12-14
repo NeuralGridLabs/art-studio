@@ -143,6 +143,7 @@ const workDescriptionParagraphs = (work.body ?? '')
 const workSummary = firstSentences(work.body, 2);
 const meta = [artist?.data.name, work.data.medium, work.data.year ? String(work.data.year) : ''].filter(Boolean);
 const pageDescription = `${work.data.title}${meta.length ? ` — ${meta.join(', ')}` : ''}.`;
+const dimensionsText = (work.data.dimensions ?? '').replace(/\s*[×xX]\s*/g, ' x ');
 const pager = useArtistNav
   ? { prev: artistPrev, next: artistNext, label: 'Artist navigation', prevLabel: `← Previous by ${artist?.data.name ?? 'artist'}`, nextLabel: `Next by ${artist?.data.name ?? 'artist'} →` }
   : seriesPrev && seriesNext
@@ -279,7 +280,7 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
           )}
           {(work.data.dimensions || work.data.year) && (
             <p class="artwork-size">
-              {work.data.dimensions && <><span>Size</span>{work.data.dimensions}</>}
+              {work.data.dimensions && <><span>Size</span>{dimensionsText}</>}
               {work.data.year && <><span>Year</span>{work.data.year}</>}
             </p>
           )}
@@ -388,3 +389,20 @@ const sectionWorks = showArtistWorks ? artistWorks.filter((item) => item.id !== 
 
   <Lightbox image={work.data.image} alt={work.data.alt ?? work.data.title} caption={work.data.title} />
 </Base>
+
+<style>
+  .artwork-info h1 {
+    font-size: clamp(2rem, 3.6vw, 3rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.03em !important;
+  }
+
+  .artwork-info h1.artwork-title--medium {
+    font-size: clamp(1.7rem, 3vw, 2.4rem) !important;
+  }
+
+  .artwork-info h1.artwork-title--long,
+  .artwork-info h1.artwork-title--shreya {
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem) !important;
+  }
+</style>

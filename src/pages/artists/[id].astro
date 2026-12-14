@@ -132,6 +132,12 @@ const bio = (artist.body ?? '').replace(/\s+/g, ' ').trim();
 </script>
 
 <style>
+  .artist-details h1 {
+    font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
   .artist-details .artist-bio {
     font-size: 1.2rem;
     line-height: 1.8;
