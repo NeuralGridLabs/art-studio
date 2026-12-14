@@ -72,7 +72,7 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
         <p>Arbor is an emerging platform taking part in the contemporary art scene in Nepal, with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts. With a commitment to active engagement and thoughtful curation, we present work across all media including painting, drawing, sculpture, print, installation, photography and video. We aspire to build bridges between emerging and established artists, and to bring Nepali art to national and international audiences.</p>
       </div>
     </div>
-    <span class="home-intro-watermark" aria-hidden="true">arbor</span>
+    <img class="home-intro-watermark" src="/arbor-watermark.png" alt="" aria-hidden="true" />
   </section>
 
   <section class="section">
@@ -152,11 +152,37 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
 </Base>
 
 <style>
+  .home-intro {
+    padding-bottom: 160px;
+    overflow: hidden;
+  }
+
   .home-intro-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 24px;
+  }
+
+  /* Logo watermark: sits below the text, right side */
+  .home-intro-watermark {
+    position: absolute !important;
+    top: auto !important;
+    left: auto !important;
+    right: 0% !important;
+    bottom: -4% !important;
+    transform: none !important;
+    width: min(520px, 60vw) !important;
+    height: auto !important;
+    max-width: none !important;
+    opacity: 0.1;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .artist-grid {
+    gap: 56px 44px;
   }
 
   .contact-cta {
@@ -185,8 +211,5 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
   .contact-cta .btn:hover {
     background: #f6e4e4;
     color: #8f1d22;
-  }
-    .artist-grid {
-    gap: 56px 44px;
   }
 </style>
