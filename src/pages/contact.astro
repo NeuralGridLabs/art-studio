@@ -9,9 +9,9 @@ const work = workId ? await getEntry('artworks', workId) : undefined;
 const prefill = work ? `I'd like to know more about “${work.data.title}”.` : '';
 ---
 
-<Base title="Contact" description={`Contact arbor at ${site.email}.`}>
+<Base title="Contact" description="Contact Arbor, the art studio of GraFX International, about an artwork, a collaboration or the studio.">
   <div class="container page-head">
-    <h1>Let&rsquo;s Talk About Art</h1>
+        <h1>We&rsquo;re glad to hear from you</h1>
   </div>
 
   <div class="container contact-layout">
@@ -20,7 +20,7 @@ const prefill = work ? `I'd like to know more about “${work.data.title}”.` :
       <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
       <div class="contact-social">
         <a href={site.instagram} target="_blank" rel="me noopener">Instagram ↗</a>
-        <a href="https://grafxint.com" target="_blank" rel="noopener">GraFX International &#8599;</a>
+        <a href="https://grafxint.com" target="_blank" rel="noopener">GraFX International ↗</a>
       </div>
     </div>
 

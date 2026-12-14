@@ -7,8 +7,12 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <a class="wordmark" href="/"><img src="/arbor-logo.png" alt={site.title} width="4167" height="4167" loading="lazy" decoding="async" /></a>
+      <a class="wordmark" href="/">
+        <img class="logo-light" src="/arbor-logo-light.png" alt={site.title} loading="lazy" decoding="async" />
+        <img class="logo-dark" src="/arbor-logo-dark.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      </a>
       <p>The art studio of <a href="https://grafxint.com" target="_blank" rel="noopener">GraFX International</a></p>
+      <p>Original art and artistic exploration from Nepal.</p>
       <a class="footer-email" href={`mailto:${site.email}`}>{site.email}</a>
       <div class="footer-social">
         <a href={site.instagram} target="_blank" rel="me noopener" aria-label="Instagram">
@@ -29,10 +33,12 @@ const year = new Date().getFullYear();
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/saved">Saved</a>
+      <a href="https://grafxint.com" target="_blank" rel="noopener">Explore GraFX International ↗</a>
     </nav>
 
     <div class="footer-newsletter">
       <h2>Notes from the Studio</h2>
+      <p>Occasional updates on new artworks, artists, exhibitions and life at Arbor.</p>
       <form class="newsletter-form" data-newsletter-form novalidate>
         <label class="sr-only" for="newsletter-email">Email address</label>
         <input id="newsletter-email" name="email" type="email" placeholder="Email address" autocomplete="email" required />
@@ -42,7 +48,26 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="container footer-bottom">
-    <p>&copy; {year} GraFX International. All rights reserved.</p>
+    <p>© {year} GraFX International. All rights reserved.</p>
     <button class="footer-top" type="button" data-back-to-top>Back to top ↑</button>
   </div>
 </footer>
+
+<style>
+  .footer-brand .wordmark img {
+    height: 150px;
+    width: auto;
+  }
+
+  .footer-brand .wordmark img.logo-dark {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .footer-brand .wordmark img.logo-light {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .footer-brand .wordmark img.logo-dark {
+    display: block;
+  }
+</style>

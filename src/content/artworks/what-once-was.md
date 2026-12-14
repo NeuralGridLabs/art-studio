@@ -1,4 +1,4 @@
-﻿---
+---
 title: "What once was"
 artist: "aarya-maharjan"
 series: "otherwise"
@@ -11,7 +11,7 @@ width: 553
 height: 565
 medium: "Acrylic beads and wire"
 category: "Installation"
-dimensions: "2.5 x 2.5 in"
+dimensions: "6.4 x 6.4 cm"
 year: 2026
 ---
 

@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Not yet"
 artist: "aarya-maharjan"
 series: "otherwise"
@@ -11,7 +11,7 @@ width: 517
 height: 779
 medium: "Acrylic beads and wire"
 category: "Installation"
-dimensions: "14.3 x 20.8 in"
+dimensions: "36.3 x 52.8 cm"
 year: 2026
 focus: "50% 45%"
 images:

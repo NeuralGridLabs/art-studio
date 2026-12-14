@@ -10,11 +10,10 @@ const [works, artists] = await Promise.all([
 ]);
 const categoryGroups = new Map<string, string>();
 for (const work of works) {
-  const raws = (work.data.category?.trim() || work.data.medium?.trim() || '').split('|').map((s) => s.trim()).filter(Boolean);
-  for (const raw of raws) {
-    const key = raw.toLocaleLowerCase();
-    if (!categoryGroups.has(key)) categoryGroups.set(key, raw);
-  }
+  const raw = (work.data.category?.trim() || work.data.medium?.trim() || '').trim();
+  if (!raw) continue;
+  const key = raw.toLocaleLowerCase();
+  if (!categoryGroups.has(key)) categoryGroups.set(key, raw);
 }
 const categories = [...categoryGroups.entries()]
   .map(([value, label]) => ({ value, label }))
@@ -44,7 +43,7 @@ const ordered = [
 ];
 ---
 
-<Base title="Works" description="Browse the arbor collection by category, artist, medium and year.">
+<Base title="Works" description="Explore original artworks at Arbor, the art studio of GraFX International. Browse by artist, category or year.">
   <div class="container page-head page-head--works">
     <div>
       <h1>The Collection</h1>
@@ -129,13 +128,4 @@ const ordered = [
       <button class="btn btn--ghost" type="button" data-load-more hidden>Load more works</button>
     </div>
   </div>
-<script is:inline>
-(function () {
-  var g = document.querySelector('[data-works-grid]');
-  if (!g) return;
-  var c = Array.prototype.slice.call(g.children);
-  for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = c[i]; c[i] = c[j]; c[j] = t; }
-  c.forEach(function (el, n) { g.appendChild(el); el.setAttribute('data-order', n); });
-})();
-</script>
 </Base>

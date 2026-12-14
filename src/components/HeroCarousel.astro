@@ -32,7 +32,7 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
           data-zz-slide
           role="group"
           aria-roledescription="slide"
-          aria-label={`${i + 1} of ${slides.length}: ${slide.title}`}
+          aria-label={`${i + 1} of ${slides.length}: ${slide.title || 'Featured artwork'}`}
           inert={!first}
         >
           <picture>
@@ -58,12 +58,14 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
             </video>
           )}
 
-          <a class="zz-link" href={slide.href} draggable="false">
-            <span class="zz-caption">
-              <strong class="zz-title">{slide.title}</strong>
-              <span>{slide.subtitle}</span>
-              <span class="zz-cta">{slide.linkLabel}</span>
-            </span>
+          <a class="zz-link" href={slide.href} aria-label={slide.title ? undefined : slide.linkLabel} draggable="false">
+            {slide.title && (
+              <span class="zz-caption">
+                <strong class="zz-title">{slide.title}</strong>
+                {slide.subtitle && <span>{slide.subtitle}</span>}
+                <span class="zz-cta">{slide.linkLabel}</span>
+              </span>
+            )}
           </a>
         </div>
       );
@@ -72,7 +74,9 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 </section>
 
 <script>
-  const DELAY = 3000;
+  const DELAY = 2000;
+  // Every change moves left to right; the effect changes each time
+  const EFFECTS = ['wipe', 'strips', 'slide', 'fade'] as const;
 
   document.querySelectorAll<HTMLElement>('[data-zz]').forEach((root) => {
     const stage = root.querySelector<HTMLElement>('[data-zz-stage]')!;
@@ -80,6 +84,7 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let index = 0;
+    let step = 0;
     let busy = false;
     let hover = false;
     let visible = true;
@@ -120,6 +125,8 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
       window.clearTimeout(timer);
       await load(next);
 
+      const effect = EFFECTS[step++ % EFFECTS.length];
+      const sign = dir >= 0 ? 1 : -1;
       const current = slides[index];
       const hadFocus = current.contains(document.activeElement);
       const currentImg = current.querySelector<HTMLImageElement>('.zz-image')!;
@@ -128,14 +135,16 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
       layer.setAttribute('aria-hidden', 'true');
 
       if (!reduced) {
-        const count = window.innerWidth <= 768 ? 5 : 7;
+        const count = effect === 'strips' ? (window.innerWidth <= 768 ? 5 : 7) : 1;
         const width = 100 / count;
         const images: HTMLImageElement[] = [];
 
         for (let s = 0; s < count; s++) {
           const strip = document.createElement('div');
           strip.className = 'zz-strip';
-          strip.style.clipPath = `inset(0 calc(${100 - (s + 1) * width}% - 1px) 0 ${s * width}%)`;
+          if (count > 1) {
+            strip.style.clipPath = `inset(0 calc(${100 - (s + 1) * width}% - 1px) 0 ${s * width}%)`;
+          }
           const img = new Image();
           img.src = currentImg.currentSrc || currentImg.src;
           img.alt = '';
@@ -164,16 +173,41 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
           [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
           { duration: 600, delay: 650, easing: 'ease-out', fill: 'backwards' }
         );
+
+        const ease = 'cubic-bezier(.7,0,.2,1)';
+        const strips = [...layer.children] as HTMLElement[];
         await Promise.all(
-          [...layer.children].map((strip, s) =>
-            strip.animate(
+          strips.map((strip, s) => {
+            if (effect === 'wipe') {
+              return strip.animate(
+                [
+                  { clipPath: 'inset(0 0 0 0)' },
+                  { clipPath: sign > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' },
+                ],
+                { duration: 1000, easing: ease, fill: 'forwards' }
+              ).finished;
+            }
+            if (effect === 'slide') {
+              return strip.animate(
+                [{ transform: 'translateX(0)' }, { transform: `translateX(${101 * sign}%)` }],
+                { duration: 900, easing: ease, fill: 'forwards' }
+              ).finished;
+            }
+            if (effect === 'strips') {
+              const order = sign > 0 ? s : strips.length - 1 - s;
+              return strip.animate(
+                [{ transform: 'translateX(0)' }, { transform: `translateX(${101 * sign}%)` }],
+                { duration: 800, delay: order * 70, easing: ease, fill: 'forwards' }
+              ).finished;
+            }
+            return strip.animate(
               [
-                { transform: 'translateY(0)' },
-                { transform: `translateY(${(s % 2 ? 101 : -101) * dir}%)` },
+                { opacity: 1, transform: 'scale(1)' },
+                { opacity: 0, transform: 'scale(1.06)' },
               ],
-              { duration: 900, delay: s * 60, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }
-            ).finished
-          )
+              { duration: 900, easing: 'ease-in-out', fill: 'forwards' }
+            ).finished;
+          })
         );
         layer.remove();
       }

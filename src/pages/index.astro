@@ -52,25 +52,26 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
   <section class="home-intro">
     <div class="container home-intro-inner">
       <div class="home-intro-heading">
-        <span class="eyebrow eyebrow--gold"><em>Arbor</em> &middot; The art studio of GraFX International</span>
+        <span class="eyebrow eyebrow--gold"><em>Arbor</em> · The art studio of GraFX International</span>
         <h2 class="home-intro-title">A Space for Art and <em>Imagination</em></h2>
       </div>
       <div class="home-intro-lead">
-        <span class="home-intro-lead-mark" aria-hidden="true">&ldquo;</span>
+        <span class="home-intro-lead-mark" aria-hidden="true">“</span>
         <p>
-          <em>Arbor</em> is the art studio of <a class="text-link" href="https://grafxint.com" target="_blank" rel="noopener">GraFX International</a>,
+          <em>Arbor</em> is the art studio of <a class="text-link" href="https://grafxint.com" target="_blank" rel="noopener">GraFX International</a>,       
           bringing together original artworks, individual perspectives and creative exploration. Rooted in Nepal, the studio offers
           artists a space to experiment, express themselves and present their work.
         </p>
         <div class="home-intro-actions">
-          <a class="btn" href="/works">Explore the Collection <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="/works">Explore the Collection <span aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="/artists">Meet the Artists</a>
         </div>
       </div>
-      <div class="home-intro-note">
-        <span class="home-intro-note-label">A Different Side of GraFX</span>
+        <div class="home-intro-note">
+        <span class="home-intro-note-label">More about Arbor</span>
         <span class="home-intro-note-rule" aria-hidden="true"></span>
-        <p>At GraFX International, much of our work begins with a message to communicate. Arbor offers another kind of space, where an idea may begin with a colour, a memory, a question or simply the desire to create. Here, art has room to take its own direction.</p>
+        <p>Arbor is an emerging platform taking part in the contemporary art scene in Nepal, with a mission to build a thriving artistic community by connecting artists, collectors, and art enthusiasts.</p>
+        <p>With a commitment to active engagement and thoughtful curation, we present work across all media including painting, drawing, sculpture, print, installation, photography and video. We aspire to build bridges between emerging and established artists, and to bring Nepali art to national and international audiences.</p>
       </div>
     </div>
     <span class="home-intro-watermark" aria-hidden="true">arbor</span>
@@ -81,9 +82,9 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
       <div class="section-head centered">
         <h2>Selected Works</h2>
         <p class="section-note">Discover original artworks across different media, each shaped by the artist's experiences, interests and imagination.</p>
-        <a class="section-link" href="/works">View All Artworks <span aria-hidden="true">&rarr;</span></a>
+        <a class="section-link" href="/works">View All Artworks <span aria-hidden="true">→</span></a>
       </div>
-      <div class="art-grid" id="featured-grid">
+      <div class="art-grid">
         {featured.map((work, index) => (
           <ArtworkCard
             artwork={work}
@@ -101,7 +102,7 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
       <div class="section-head centered">
         <h2>Art in Many Forms</h2>
         <p class="section-note">From painting and printmaking to installation and digital art, Arbor presents different materials, methods and artistic perspectives.</p>
-        <a class="section-link" href="/works">Explore by Medium <span aria-hidden="true">&rarr;</span></a>
+        <a class="section-link" href="/works">Explore by Medium <span aria-hidden="true">→</span></a>
       </div>
       <div class="category-tiles">
         {categoryTiles.map((tile) => (
@@ -122,7 +123,7 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
       <div class="section-head centered">
         <h2>Meet the Artists</h2>
         <p class="section-note">Behind every artwork is a person with a particular way of seeing the world. Discover the artists, their practices and the works that bring their ideas to life.</p>
-        <a class="section-link" href="/artists">Discover the Artists <span aria-hidden="true">&rarr;</span></a>
+        <a class="section-link" href="/artists">Discover the Artists <span aria-hidden="true">→</span></a>
       </div>
       <div class="artist-grid">
         {artistList.map((artist) => (
@@ -135,18 +136,9 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
   <section class="contact-cta">
     <div class="container contact-cta-inner">
       <strong>Interested in an artwork? We would be pleased to hear from you.</strong>
-      <a class="btn" href="/contact">Contact the studio <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn" href="/contact">Contact the studio <span aria-hidden="true">→</span></a>
     </div>
   </section>
-<script is:inline>
-(function () {
-  var g = document.getElementById('featured-grid');
-  if (!g) return;
-  var c = Array.prototype.slice.call(g.children);
-  for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = c[i]; c[i] = c[j]; c[j] = t; }
-  c.forEach(function (el) { g.appendChild(el); });
-})();
-</script>
 </Base>
 
 <style>
@@ -156,8 +148,4 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
     gap: 12px;
     margin-top: 24px;
   }
-  .contact-cta { background: #c1272d; color: #fff; }
-  .contact-cta strong { color: #fff; }
-  .contact-cta .btn { background: #fff; color: #c1272d; border-color: #fff; }
-  .contact-cta .btn:hover { background: #f6e4e4; color: #8f1d22; }
 </style>

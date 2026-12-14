@@ -26,7 +26,8 @@ const mobileLinks = [
 <header class="site-header" data-site-header>
   <div class="container header-bar">
     <a class="wordmark" href="/" aria-label={`${site.title} home`}>
-      <img src="/arbor-logo.png" alt={site.title} width="4167" height="4167" decoding="async" />
+      <img class="logo-light" src="/arbor-logo-light.png" alt={site.title} decoding="async" />
+      <img class="logo-dark" src="/arbor-logo-dark.png" alt="" aria-hidden="true" decoding="async" />
     </a>
 
     <nav class="primary-nav" aria-label="Primary">
@@ -78,7 +79,8 @@ const mobileLinks = [
   <div class="mobile-nav" id="mobile-nav" data-mobile-nav>
     <div class="mobile-nav-head">
       <span class="wordmark">
-        <img src="/arbor-logo.png" alt={site.title} width="4167" height="4167" decoding="async" />
+        <img class="logo-light" src="/arbor-logo-light.png" alt={site.title} decoding="async" />
+        <img class="logo-dark" src="/arbor-logo-dark.png" alt="" aria-hidden="true" decoding="async" />
       </span>
       <button class="mobile-nav-close" type="button" data-mobile-close aria-label="Close menu">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -119,7 +121,7 @@ const mobileLinks = [
 
 <style>
   .site-header .header-bar {
-    min-height: 96px;
+    min-height: 124px;
     align-items: center;
   }
 
@@ -132,18 +134,31 @@ const mobileLinks = [
 
   .site-header .wordmark img {
     display: block;
-    height: 80px;
+    height: 110px;
     width: auto;
     max-width: none;
   }
 
+  /* Light logo by default, dark logo in dark mode */
+  .site-header .wordmark img.logo-dark {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .site-header .wordmark img.logo-light {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .site-header .wordmark img.logo-dark {
+    display: block;
+  }
+
   @media (max-width: 768px) {
     .site-header .header-bar {
-      min-height: 72px;
+      min-height: 88px;
     }
 
     .site-header .wordmark img {
-      height: 56px;
+      height: 72px;
     }
   }
 </style>
