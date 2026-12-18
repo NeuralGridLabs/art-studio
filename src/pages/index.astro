@@ -40,7 +40,7 @@ const featured = recentArtistIds.flatMap((artistId) =>
   works
     .filter((work) => artistRefId(work.data.artist) === artistId)
     .sort((a, b) => Number(Boolean(b.data.featured)) - Number(Boolean(a.data.featured)) || (a.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) - (b.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) || a.id.localeCompare(b.id))
-    .slice(0, 2),
+    .slice(0, 1),
 );
 const categoryTiles = getCategoryTiles(works).slice(0, 6);
 const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.name)).slice(0, 4);
@@ -122,7 +122,7 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
         <p class="section-note">Behind every artwork is a person with a particular way of seeing the world. Discover the artists, their practices and the works that bring their ideas to life.</p>
         <a class="section-link" href="/artists">Discover the Artists <span aria-hidden="true">→</span></a>
       </div>
-      <div class="artist-grid">
+      <div class="artist-grid home-artist-grid">
         {artistList.map((artist) => (
           <ArtistCard artist={artist} works={worksByArtist.get(artist.id) ?? []} />
         ))}
@@ -152,6 +152,26 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
 </Base>
 
 <style>
+  @media (max-width: 760px) {
+    .home-intro {
+      padding-bottom: 4rem;
+    }
+
+    .home-intro-watermark {
+      width: min(190px, 52vw) !important;
+      bottom: -2% !important;
+    }
+
+    .artist-grid {
+      gap: 2rem 1rem;
+    }
+
+    .contact-cta {
+      margin-top: 3rem;
+      padding-block: 1.25rem;
+    }
+  }
+
   .home-intro {
     padding-bottom: 160px;
     overflow: hidden;
@@ -183,6 +203,10 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
 
   .artist-grid {
     gap: 56px 44px;
+  }
+
+  :global(.home-artist-grid .artist-card-info strong) {
+    color: #111;
   }
 
   .contact-cta {
