@@ -38,7 +38,7 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
           <picture>
             <source
               media="(max-width: 768px)"
-              srcset={first ? slide.mobileImage : placeholder}
+              srcset={first ? slide.mobileImage : undefined}
               data-srcset={first ? undefined : slide.mobileImage}
             />
             <img
@@ -74,17 +74,13 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 </section>
 
 <script>
-  const DELAY = 2000;
-  // Every change moves left to right; the effect changes each time
-  const EFFECTS = ['wipe', 'strips', 'slide', 'fade'] as const;
-
+  const DELAY = 5200;
   document.querySelectorAll<HTMLElement>('[data-zz]').forEach((root) => {
     const stage = root.querySelector<HTMLElement>('[data-zz-stage]')!;
     const slides = [...root.querySelectorAll<HTMLElement>('[data-zz-slide]')];
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let index = 0;
-    let step = 0;
     let busy = false;
     let hover = false;
     let visible = true;
@@ -125,34 +121,18 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
       window.clearTimeout(timer);
       await load(next);
 
-      const effect = EFFECTS[step++ % EFFECTS.length];
-      const sign = dir >= 0 ? 1 : -1;
       const current = slides[index];
       const hadFocus = current.contains(document.activeElement);
       const currentImg = current.querySelector<HTMLImageElement>('.zz-image')!;
       const layer = document.createElement('div');
-      layer.className = 'zz-strips';
+      layer.className = 'zz-transition';
       layer.setAttribute('aria-hidden', 'true');
 
       if (!reduced) {
-        const count = effect === 'strips' ? (window.innerWidth <= 768 ? 5 : 7) : 1;
-        const width = 100 / count;
-        const images: HTMLImageElement[] = [];
-
-        for (let s = 0; s < count; s++) {
-          const strip = document.createElement('div');
-          strip.className = 'zz-strip';
-          if (count > 1) {
-            strip.style.clipPath = `inset(0 calc(${100 - (s + 1) * width}% - 1px) 0 ${s * width}%)`;
-          }
-          const img = new Image();
-          img.src = currentImg.currentSrc || currentImg.src;
-          img.alt = '';
-          strip.append(img);
-          layer.append(strip);
-          images.push(img);
-        }
-        await Promise.all(images.map((img) => img.decode().catch(() => {})));
+        const outgoing = new Image();
+        outgoing.src = currentImg.currentSrc || currentImg.src;
+        outgoing.alt = '';
+        layer.append(outgoing);
         stage.append(layer);
       }
 
@@ -169,46 +149,30 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
       if (reduced) {
         await incoming.animate([{ opacity: 0 }, { opacity: 1 }], 200).finished;
       } else {
-        incoming.querySelector('.zz-caption')?.animate(
-          [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 600, delay: 650, easing: 'ease-out', fill: 'backwards' }
+        const mobile = window.matchMedia('(max-width: 768px)').matches;
+        const duration = mobile ? 1050 : 1450;
+        const ease = 'cubic-bezier(.25,.46,.45,.94)';
+        const incomingImage = incoming.querySelector<HTMLImageElement>('.zz-image');
+        const reveal = incoming.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration, easing: ease, fill: 'both' }
         );
-
-        const ease = 'cubic-bezier(.7,0,.2,1)';
-        const strips = [...layer.children] as HTMLElement[];
-        await Promise.all(
-          strips.map((strip, s) => {
-            if (effect === 'wipe') {
-              return strip.animate(
-                [
-                  { clipPath: 'inset(0 0 0 0)' },
-                  { clipPath: sign > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' },
-                ],
-                { duration: 1000, easing: ease, fill: 'forwards' }
-              ).finished;
-            }
-            if (effect === 'slide') {
-              return strip.animate(
-                [{ transform: 'translateX(0)' }, { transform: `translateX(${101 * sign}%)` }],
-                { duration: 900, easing: ease, fill: 'forwards' }
-              ).finished;
-            }
-            if (effect === 'strips') {
-              const order = sign > 0 ? s : strips.length - 1 - s;
-              return strip.animate(
-                [{ transform: 'translateX(0)' }, { transform: `translateX(${101 * sign}%)` }],
-                { duration: 800, delay: order * 70, easing: ease, fill: 'forwards' }
-              ).finished;
-            }
-            return strip.animate(
-              [
-                { opacity: 1, transform: 'scale(1)' },
-                { opacity: 0, transform: 'scale(1.06)' },
-              ],
-              { duration: 900, easing: 'ease-in-out', fill: 'forwards' }
-            ).finished;
-          })
+        const imageMotion = incomingImage?.animate(
+          [{ transform: 'scale(1.075)' }, { transform: 'scale(1)' }],
+          { duration: duration + 450, easing: 'cubic-bezier(.2,.65,.3,1)', fill: 'both' }
         );
+        const dissolve = layer.animate(
+          [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.025)' }],
+          { duration, easing: ease, fill: 'forwards' }
+        );
+        const captionMotion = incoming.querySelector('.zz-caption')?.animate(
+          [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
+          { duration: mobile ? 450 : 600, delay: duration * 0.35, easing: 'ease-out', fill: 'both' }
+        );
+        await Promise.all([reveal.finished, dissolve.finished, imageMotion?.finished, captionMotion?.finished]);
+        reveal.cancel();
+        imageMotion?.cancel();
+        captionMotion?.cancel();
         layer.remove();
       }
 
@@ -310,6 +274,26 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     z-index: 2;
   }
 
+  .zz-stage :global(.zz-transition),
+  .zz-stage :global(.zz-transition img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .zz-stage :global(.zz-transition) {
+    z-index: 4;
+    overflow: hidden;
+    will-change: opacity, transform;
+  }
+
+  .zz-stage :global(.zz-transition img) {
+    max-width: none;
+    object-fit: cover;
+  }
+
   .zz-link {
     position: absolute;
     inset: 0;
@@ -340,7 +324,8 @@ const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 
   @media (max-width: 768px) {
     .zz-stage {
-      height: 70svh;
+      height: min(62svh, 34rem);
+      min-height: 24rem;
     }
   }
 </style>

@@ -336,6 +336,12 @@ function setupFilters(on: (...args: any[]) => void) {
   let visible = pageSize;
 
   if (filterToggle && filterPanel) {
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      filterPanel.hidden = true;
+      filterToggle.setAttribute('aria-expanded', 'false');
+      if (filterToggleLabel) filterToggleLabel.textContent = 'Show';
+    }
+
     on(filterToggle, 'click', () => {
       const open = filterPanel.hidden;
       filterPanel.hidden = !open;

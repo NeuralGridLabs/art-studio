@@ -74,7 +74,10 @@ const hasSlides = !hasVideo && slides.length > 1;
       <a class="work-media" href={`/artworks/${artwork.id}`} aria-label={`View ${artwork.data.title}`}>
         {slides.map((slide, index) => (
           <img
-            class:list={index > 0 && ['work-slide--extra']}
+            class:list={[
+              'work-slide',
+              { 'work-slide--extra': index > 0, 'is-active': index === 0 },
+            ]}
             src={slide.thumb}
             alt={slide.alt}
             width={artwork.data.width}
@@ -83,7 +86,6 @@ const hasSlides = !hasVideo && slides.length > 1;
             decoding="async"
             data-fade
             data-card-slide
-            transition:name={index === 0 ? `work-image-${artwork.id}` : undefined}
           />
         ))}
       <span class="work-overlay" aria-hidden="true">
@@ -113,7 +115,6 @@ const hasSlides = !hasVideo && slides.length > 1;
         loading="lazy"
         decoding="async"
         data-fade
-        transition:name={`work-image-${artwork.id}`}
       />
       <span class="work-overlay" aria-hidden="true">
         <span class="overlay-meta">{artwork.data.medium}{artwork.data.year ? ` · ${artwork.data.year}` : ''}</span>
