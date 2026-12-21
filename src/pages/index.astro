@@ -82,7 +82,7 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
         <p class="section-note">Discover original artworks across different media, each shaped by the artist's experiences, interests and imagination.</p>
         <a class="section-link" href="/works">View All Artworks <span aria-hidden="true">→</span></a>
       </div>
-      <div class="art-grid" id="featured-grid">
+      <div class="art-grid" id="featured-grid" data-density="3">
         {featured.map((work, index) => (
           <ArtworkCard
             artwork={work}
@@ -124,7 +124,7 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
       </div>
       <div class="artist-grid home-artist-grid">
         {artistList.map((artist) => (
-          <ArtistCard artist={artist} works={worksByArtist.get(artist.id) ?? []} />
+          <ArtistCard artist={artist} works={worksByArtist.get(artist.id) ?? []} homepage />
         ))}
       </div>
     </div>
@@ -205,10 +205,6 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
     gap: 56px 44px;
   }
 
-  :global(.home-artist-grid .artist-card-info strong) {
-    color: #111;
-  }
-
   .contact-cta {
     margin-top: 72px;
     padding: 20px 0;
@@ -235,5 +231,15 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
   .contact-cta .btn:hover {
     background: #f6e4e4;
     color: #8f1d22;
+  }
+
+  @media (max-width: 760px) {
+    .home-intro {
+      padding-bottom: 15rem !important;
+    }
+
+    .home-intro-watermark {
+      bottom: 0 !important;
+    }
   }
 </style>

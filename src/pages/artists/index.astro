@@ -347,7 +347,7 @@ const letters = [...groups.keys()].sort();
 
   .artist-name-link {
     min-height: 65px;
-    grid-template-columns: 30px minmax(0, 1fr) 25px;
+    grid-template-columns: 30px minmax(0, 1fr);
     gap: 10px;
   }
 
@@ -356,8 +356,7 @@ const letters = [...groups.keys()].sort();
   }
 
   .artist-arrow {
-    opacity: 1;
-    transform: none;
+    display: none;
   }
 
   .az-letters {
