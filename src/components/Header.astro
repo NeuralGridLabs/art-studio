@@ -24,9 +24,6 @@ const mobileLinks = [
         <img class="logo-light" src="/header-arbor-logo-light.png" alt={site.title} decoding="async" />
         <img class="logo-dark" src="/header-arbor-logo-dark.png" alt="" aria-hidden="true" decoding="async" />
       </a>
-      <span class="grafx-mark" role="img" aria-label="GraFX International">
-        <img src="/logo512.png" alt="" width="512" height="512" decoding="async" />
-      </span>
     </div>
 
     <nav class="primary-nav" aria-label="Primary">
@@ -155,25 +152,6 @@ const mobileLinks = [
     object-position: center;
   }
 
-  .grafx-mark {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 3.4rem;
-    height: 3.4rem;
-    text-decoration: none;
-    transition: width 240ms ease, height 240ms ease;
-  }
-
-  .grafx-mark img {
-    display: block;
-    flex: 0 0 100%;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
   .site-header .wordmark img.logo-dark {
     display: none;
   }
@@ -184,11 +162,6 @@ const mobileLinks = [
 
   :global([data-theme='dark']) .site-header .wordmark img.logo-dark {
     display: block;
-  }
-
-  .site-header[data-scrolled='true'] .grafx-mark {
-    width: 3rem;
-    height: 3rem;
   }
 
   .site-header[data-scrolled='true'] .brand-lockup > .wordmark img {
@@ -218,11 +191,6 @@ const mobileLinks = [
       gap: 0.2rem;
     }
 
-    .grafx-mark {
-      width: 2.5rem;
-      height: 2.5rem;
-    }
-
     .header-actions {
       gap: 0;
     }
@@ -230,11 +198,6 @@ const mobileLinks = [
     .header-actions .icon-btn {
       width: 2rem;
       height: 2rem;
-    }
-
-    .site-header[data-scrolled='true'] .grafx-mark {
-      width: 2.3rem;
-      height: 2.3rem;
     }
 
     .site-header[data-scrolled='true'] .brand-lockup > .wordmark img {

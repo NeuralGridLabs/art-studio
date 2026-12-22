@@ -56,7 +56,6 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
         <h2 class="home-intro-title">A Space for Art and <em>Imagination</em></h2>
       </div>
       <div class="home-intro-lead">
-        <span class="home-intro-lead-mark" aria-hidden="true">“</span>
         <p>
           <em>Arbor</em> is the art studio of <a class="text-link" href="https://grafxint.com" target="_blank" rel="noopener">GraFX International</a>,<br />bringing together original artworks, individual perspectives and creative exploration. Rooted in Nepal, the studio offers
           artists a space to experiment, express themselves and present their work.
@@ -132,7 +131,6 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
 
   <section class="contact-cta">
     <div class="container contact-cta-inner">
-      <strong>Interested in an artwork? We would be pleased to hear from you.</strong>
       <a class="btn" href="/contact">Contact the studio <span aria-hidden="true">→</span></a>
     </div>
   </section>
@@ -166,6 +164,10 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
       gap: 2rem 1rem;
     }
 
+    .artist-card-info strong {
+      font-size: 1rem;
+    }
+
     .contact-cta {
       margin-top: 3rem;
       padding-block: 1.25rem;
@@ -195,14 +197,14 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
     width: min(520px, 60vw) !important;
     height: auto !important;
     max-width: none !important;
-    opacity: 0.1;
+    opacity: 0.38;
     pointer-events: none;
     user-select: none;
     z-index: 0;
   }
 
   .artist-grid {
-    gap: 56px 44px;
+    gap: var(--image-gap);
   }
 
   .contact-cta {
@@ -239,7 +241,8 @@ const artistList = [...artists].sort((a, b) => a.data.name.localeCompare(b.data.
     }
 
     .home-intro-watermark {
-      bottom: 0 !important;
+      right: 1rem !important;
+      bottom: 0.5rem !important;
     }
   }
 </style>

@@ -5,7 +5,7 @@ arbor is an online gallery of artworks, artists and client projects. Built with 
 ## Stack
 
 - Astro (static output), TypeScript and `.astro` components
-- Plain CSS design tokens in `src/styles/global.css`
+-6iii Plain CSS design tokens in `src/styles/global.css`
 - Vanilla TypeScript for all client-side behaviour in `src/scripts/site.ts`
 - Content collections for artworks, artists, projects and site settings
 - Sveltia CMS configured in `public/admin/config.yml`

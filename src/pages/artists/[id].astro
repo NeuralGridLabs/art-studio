@@ -172,4 +172,15 @@ const bio = (artist.body ?? '').replace(/\s+/g, ' ').trim();
   .hover-cover img.is-active {
     opacity: 1;
   }
+
+  @media (max-width: 760px) {
+    .artist-visual {
+      width: min(75%, 18rem);
+      margin-inline: auto;
+    }
+
+    .artist-page .art-grid {
+      gap: 1rem;
+    }
+  }
 </style>
