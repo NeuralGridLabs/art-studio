@@ -5,9 +5,10 @@ import { thumbFor } from '../lib/content';
 interface Props {
   artist: CollectionEntry<'artists'>;
   works: CollectionEntry<'artworks'>[];
+  homepage?: boolean;
 }
 
-const { artist, works } = Astro.props;
+const { artist, works, homepage = false } = Astro.props;
 const images = [
   ...(artist.data.photo ? [artist.data.photo] : []),
   ...works.slice(0, 8).map((work) => thumbFor(work)),
@@ -27,7 +28,7 @@ const images = [
     )}
   </span>
   <span class="artist-card-info">
-    <strong>{artist.data.name}</strong>
+    <strong class:list={{ 'artist-name-home': homepage }}>{artist.data.name}</strong>
   </span>
 </a>
 
@@ -89,5 +90,9 @@ const images = [
 
   .artist-card-info strong {
     color: #c1272d;
+  }
+
+  .artist-card-info strong.artist-name-home {
+    color: var(--ink);
   }
 </style>
